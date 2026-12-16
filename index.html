@@ -432,6 +432,8 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 @media(max-width:430px){ .qrgrid{grid-template-columns:1fr} }
 .qrgrid.three{grid-template-columns:repeat(3,1fr);gap:9px}
 @media(max-width:430px){ .qrgrid.three{grid-template-columns:repeat(3,1fr);gap:7px} .qrgrid.three .qrbox{padding:8px 5px} .qrgrid.three .qrbox b{font-size:11.5px} }
+.qrgrid.four{grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:430px){ .qrgrid.four{grid-template-columns:repeat(4,1fr);gap:6px} .qrgrid.four .qrbox{padding:8px 4px} .qrgrid.four .qrbox b{font-size:11px} .qrgrid.four .qrbox span{font-size:10.5px} }
 .qrbox{text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--field)}
 .qrbox img{display:block;width:100%;max-width:180px;height:auto;margin:0 auto;border-radius:8px;background:#fff;padding:6px}
 .qrbox b{display:block;font-size:13px;margin-top:8px}
@@ -442,10 +444,12 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .qrbox .qlinks a:active{opacity:.7}
 @media(max-width:430px){ .qrbox .qlinks a{font-size:12.5px} }
 .works{display:grid;gap:12px;margin-top:12px}
-@media(min-width:640px){ .works{grid-template-columns:repeat(3,1fr)} }
+@media(min-width:640px){ .works{grid-template-columns:repeat(2,1fr)} }
 .work{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
 .work img{display:block;width:100%;height:148px;object-fit:cover;object-position:top center}
 @media(max-width:430px){ .work img{height:176px} }
+.work a.imglink{display:block;margin:0;line-height:0;cursor:pointer}
+.work a.imglink:active{opacity:.85}
 .work .wb{padding:10px 12px}
 .work b{display:block;font-size:13.5px}
 .work span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:3px}
@@ -2637,14 +2641,18 @@ const A_WORKS = [
     desc:'200 年宜忌，81 项宜、79 项忌；能按日子查，也能按条件择日。',
     url:'https://laohuangli-69899.app.workbuddy.host/?sharecode=JXAEGDXIGA',
     backup:'https://asktai.github.io/LHLXJ', qr:'img/qr-work-laohuangli.png' },
-  { img:'img/work-zhuxiaomiao.png', short:'竹小苗', name:'竹小苗计算出题机',
-    desc:'小学口算 22 种题型，一个 6 位码全班同卷，交卷自动出成绩单。',
-    url:'https://zhuxiaomiao-quiz.app.workbuddy.host/?sharecode=56WSXVD45D',
-    backup:'https://asktai.github.io/KSCTJ/', qr:'img/qr-work-zhuxiaomiao.png' },
+  { img:'img/work-doc-compliance.png', short:'合规审查', name:'文档合规审查助手 · AI合同',
+    desc:'合同、商务文件逐条审查；三色风险分级，红线修订，脱敏与比对。',
+    url:'https://doc-review-web.app.workbuddy.host/?sharecode=FG2OQ3NWPK',
+    backup:'https://asktai.github.io/WDHGSC/', qr:'img/qr-work-doccompliance.png' },
   { img:'img/work-legalcalc.png', short:'计算器', name:'法律计算器大全',
     desc:'45 个计算项，诉讼费、利息、工伤一站算；四套主题，数据不出本机。',
     url:'https://legal-calc-mobile.app.workbuddy.host/?sharecode=XRDPVSG335',
     backup:'https://asktai.github.io/FAJSQDQ', qr:'img/qr-work-legalcalc.png' },
+  { img:'img/work-zhuxiaomiao.png', short:'竹小苗', name:'竹小苗计算出题机',
+    desc:'小学口算 22 种题型，一个 6 位码全班同卷，交卷自动出成绩单。',
+    url:'https://zhuxiaomiao-quiz.app.workbuddy.host/?sharecode=56WSXVD45D',
+    backup:'https://asktai.github.io/KSCTJ/', qr:'img/qr-work-zhuxiaomiao.png' },
 ];
 
 let A_DOCS = null;
@@ -2743,7 +2751,7 @@ async function aAskAI() {
 function renderAbout() {
   const works = A_WORKS.map((w) => `
     <div class="work">
-      <img src="${w.img}" alt="${aEsc(w.name)}">
+      <a class="imglink" href="${w.url}" target="_blank" rel="noopener" aria-label="打开 ${aEsc(w.name)} 主站"><img src="${w.img}" alt="${aEsc(w.name)}"></a>
       <div class="wb">
         <b>${aEsc(w.name)}</b>
         <span>${aEsc(w.desc)}</span>
@@ -2824,11 +2832,10 @@ function renderAbout() {
       </div>
     </div>
 
-    <div class="sect"><h2>用这个工坊做出来的</h2><span class="sub">三件成品，都能直接用</span></div>
+    <div class="sect"><h2>更多作品</h2><span class="sub">知薇工坊制造</span></div>
     <div class="panel">
-      <p class="hint">下面这三个是在工坊里做出来的东西——不是演示，是能打开就用的。</p>
       <div class="works">${works}</div>
-      <div class="qrgrid three" style="margin-top:14px">${qrs}</div>
+      <div class="qrgrid four" style="margin-top:14px">${qrs}</div>
     </div>
 
     <div class="panel" style="text-align:center">
