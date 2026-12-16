@@ -436,6 +436,10 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .qrbox img{display:block;width:100%;max-width:180px;height:auto;margin:0 auto;border-radius:8px;background:#fff;padding:6px}
 .qrbox b{display:block;font-size:13px;margin-top:8px}
 .qrbox span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:2px}
+.qrbox .qlinks{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.qrbox .qlinks a{font-size:11.5px;color:#1a73e8;font-weight:700;text-decoration:none;margin:0}
+.qrbox .qlinks a.alt{color:#1a73e8}
+.qrbox .qlinks a:active{opacity:.7}
 .works{display:grid;gap:12px;margin-top:12px}
 @media(min-width:640px){ .works{grid-template-columns:repeat(3,1fr)} }
 .work{border:1px solid var(--line);border-radius:12px;background:var(--paper);overflow:hidden}
@@ -446,9 +450,6 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .work span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:3px}
 .work a{display:inline-block;margin-top:7px;font-size:11.5px;color:#1a73e8;font-weight:700;word-break:break-all}
 .work a.alt{display:block;margin-top:3px;color:#1a73e8;font-weight:700}
-.work .wlinks{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
-.work a.raw{display:block;margin-top:4px;font-size:10.5px;color:#1a73e8;font-weight:700;word-break:break-all;line-height:1.45}
-.qrbox a.qrlink{display:block;margin-top:7px;font-size:10.5px;color:#1a73e8;font-weight:700;word-break:break-all;line-height:1.45}
 .cmdrow{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line)}
 .cmdrow:last-child{border-bottom:0}
 .cmdrow .k{font-size:11.5px;color:var(--ink-3)}
@@ -2747,10 +2748,6 @@ function renderAbout() {
         <span>${aEsc(w.desc)}</span>
         <a href="${w.url}" target="_blank" rel="noopener">打开看看 →</a>
         ${w.backup ? `<a class="alt" href="${w.backup}" target="_blank" rel="noopener">备用入口 · GitHub</a>` : ''}
-        <div class="wlinks">
-          <a class="raw" href="${w.url}" target="_blank" rel="noopener">主站：${aEsc(w.url.replace(/^https:\/\//, ''))}（点击这里）</a>
-          ${w.backup ? `<a class="raw alt" href="${w.backup}" target="_blank" rel="noopener">备用：${aEsc(w.backup.replace(/^https:\/\//, ''))}（点击这里）</a>` : ''}
-        </div>
       </div>
     </div>`).join('');
 
@@ -2803,24 +2800,27 @@ function renderAbout() {
 
     <div class="sect"><h2>下载</h2><span class="sub">一个在线用，一个装进 WorkBuddy</span></div>
     <div class="panel">
-      <p class="hint">网页版扫了就能用，不装东西；技能包扫码下载，装进 WorkBuddy 或支持技能的平台。二维码下面的地址也能直接点，四个地址都长期不变。</p>
+      <p class="hint">网页版扫了就能用，不装东西；技能包扫码下载，装进 WorkBuddy 或支持技能的平台。</p>
       <div class="qrgrid">
         <div class="qrbox">
           <img src="img/qr-workshop.png" alt="工坊二维码">
           <b>网页版</b>
           <span>打开工坊，在线用<br>可存为书签</span>
-          <a class="qrlink" href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26（点击这里）</a>
+          <div class="qlinks">
+            <a href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">点击访问主站</a>
+            <a class="alt" href="https://asktai.github.io/ZWJNZS/" target="_blank" rel="noopener">备用站 · GitHub</a>
+          </div>
         </div>
         <div class="qrbox">
           <img src="img/qr-download.png" alt="下载页二维码">
           <b>技能包</b>
           <span>装进 WorkBuddy 后说「知薇」<br>别的平台用通用版 zip</span>
-          <a class="qrlink" href="https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26" target="_blank" rel="noopener">zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26（点击这里）</a>
+          <div class="qlinks">
+            <a href="https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26" target="_blank" rel="noopener">点击访问主站</a>
+            <a class="alt" href="https://asktai.github.io/ZWJNZS/dl.html" target="_blank" rel="noopener">备用站 · GitHub</a>
+          </div>
         </div>
       </div>
-      <p class="hint" style="margin-top:10px">GitHub 备用站（主站打不开时走这个，内容相同）：<br>
-        <a href="https://asktai.github.io/ZWJNZS/" target="_blank" rel="noopener" style="color:#1a73e8;font-weight:700;word-break:break-all">asktai.github.io/ZWJNZS（点击这里）</a><br>
-        备用站下载页：<a href="https://asktai.github.io/ZWJNZS/dl.html" target="_blank" rel="noopener" style="color:#1a73e8;font-weight:700;word-break:break-all">asktai.github.io/ZWJNZS/dl.html（点击这里）</a></p>
     </div>
 
     <div class="sect"><h2>用这个工坊做出来的</h2><span class="sub">三件成品，都能直接用</span></div>
