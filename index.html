@@ -446,6 +446,9 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .work span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:3px}
 .work a{display:inline-block;margin-top:7px;font-size:11.5px;color:var(--teal);word-break:break-all}
 .work a.alt{display:block;margin-top:3px;color:var(--ink-3)}
+.work .wlinks{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.work a.raw{display:block;margin-top:4px;font-size:10.5px;color:var(--ink-3);word-break:break-all;line-height:1.45}
+.qrbox a.qrlink{display:block;margin-top:7px;font-size:10.5px;color:var(--teal);word-break:break-all;line-height:1.45}
 .cmdrow{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dashed var(--line)}
 .cmdrow:last-child{border-bottom:0}
 .cmdrow .k{font-size:11.5px;color:var(--ink-3)}
@@ -479,7 +482,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 <header class="topbar">
   <div class="brand"><span class="seal">薇</span><span>知薇工坊</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V15.22.3">V1.3.6</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V15.22.3">V1.3.7</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -548,7 +551,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '向导式技能开发助手',
-  webVer: 'V1.3.6',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V1.3.7',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V15.22.3',    // 判据与流程所依据的技能本体版本
   date: '2026-12-16',
   tagline: '不会写代码，也能做出自己的工具',
@@ -2630,7 +2633,8 @@ const A_FAQ = [
 const A_WORKS = [
   { img:'img/work-laohuangli.png', short:'老皇历', name:'老皇历 · 协纪辨方版',
     desc:'200 年宜忌，81 项宜、79 项忌；能按日子查，也能按条件择日。',
-    url:'https://laohuangli-69899.app.workbuddy.host/?sharecode=JXAEGDXIGA', qr:'img/qr-work-laohuangli.png' },
+    url:'https://laohuangli-69899.app.workbuddy.host/?sharecode=JXAEGDXIGA',
+    backup:'https://asktai.github.io/LHLXJ', qr:'img/qr-work-laohuangli.png' },
   { img:'img/work-zhuxiaomiao.png', short:'竹小苗', name:'竹小苗计算出题机',
     desc:'小学口算 22 种题型，一个 6 位码全班同卷，交卷自动出成绩单。',
     url:'https://zhuxiaomiao-quiz.app.workbuddy.host/?sharecode=56WSXVD45D',
@@ -2638,7 +2642,7 @@ const A_WORKS = [
   { img:'img/work-legalcalc.png', short:'计算器', name:'法律计算器大全',
     desc:'45 个计算项，诉讼费、利息、工伤一站算；四套主题，数据不出本机。',
     url:'https://legal-calc-mobile.app.workbuddy.host/?sharecode=XRDPVSG335',
-    backup:'https://asktai.github.io/legal-calculator/', qr:'img/qr-work-legalcalc.png' },
+    backup:'https://asktai.github.io/FAJSQDQ', qr:'img/qr-work-legalcalc.png' },
 ];
 
 let A_DOCS = null;
@@ -2743,6 +2747,10 @@ function renderAbout() {
         <span>${aEsc(w.desc)}</span>
         <a href="${w.url}" target="_blank" rel="noopener">打开看看 →</a>
         ${w.backup ? `<a class="alt" href="${w.backup}" target="_blank" rel="noopener">备用入口 · GitHub</a>` : ''}
+        <div class="wlinks">
+          <a class="raw" href="${w.url}" target="_blank" rel="noopener">主站：${aEsc(w.url.replace(/^https:\/\//, ''))}</a>
+          ${w.backup ? `<a class="raw alt" href="${w.backup}" target="_blank" rel="noopener">备用：${aEsc(w.backup.replace(/^https:\/\//, ''))}</a>` : ''}
+        </div>
       </div>
     </div>`).join('');
 
@@ -2795,20 +2803,24 @@ function renderAbout() {
 
     <div class="sect"><h2>下载</h2><span class="sub">一个在线用，一个装进 WorkBuddy</span></div>
     <div class="panel">
-      <p class="hint">网页版扫了就能用，不装东西；技能包扫码下载，装进 WorkBuddy 或支持技能的平台。两个地址都长期不变。</p>
+      <p class="hint">网页版扫了就能用，不装东西；技能包扫码下载，装进 WorkBuddy 或支持技能的平台。二维码下面的地址也能直接点，四个地址都长期不变。</p>
       <div class="qrgrid">
         <div class="qrbox">
           <img src="img/qr-workshop.png" alt="工坊二维码">
           <b>网页版</b>
           <span>打开工坊，在线用<br>可存为书签</span>
+          <a class="qrlink" href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26</a>
         </div>
         <div class="qrbox">
           <img src="img/qr-download.png" alt="下载页二维码">
           <b>技能包</b>
           <span>装进 WorkBuddy 后说「知薇」<br>别的平台用通用版 zip</span>
+          <a class="qrlink" href="https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26" target="_blank" rel="noopener">zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26</a>
         </div>
       </div>
-      <p class="hint" style="margin-top:10px">GitHub 备用入口（主站打不开时走这个，内容相同）：<a href="https://asktai.github.io/ZWJNZS/" target="_blank" rel="noopener" style="color:var(--teal);word-break:break-all">asktai.github.io/ZWJNZS</a></p>
+      <p class="hint" style="margin-top:10px">GitHub 备用站（主站打不开时走这个，内容相同）：<br>
+        <a href="https://asktai.github.io/ZWJNZS/" target="_blank" rel="noopener" style="color:var(--teal);word-break:break-all">asktai.github.io/ZWJNZS</a><br>
+        备用站下载页：<a href="https://asktai.github.io/ZWJNZS/dl.html" target="_blank" rel="noopener" style="color:var(--teal);word-break:break-all">asktai.github.io/ZWJNZS/dl.html</a></p>
     </div>
 
     <div class="sect"><h2>用这个工坊做出来的</h2><span class="sub">三件成品，都能直接用</span></div>
