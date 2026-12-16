@@ -2971,5 +2971,18 @@ window.addEventListener('DOMContentLoaded', boot);
 if (document.readyState !== 'loading') boot();
 
 </script>
+<script>
+/* 轻量统计：本页只记一次 page_view，链接点击不记（语义归下载页）。
+   复用上面内联 SDK 的 ensureCloud()，写入知薇云应用 stats_events 表；任何失败静默，不影响页面。 */
+(function(){
+  function track(){
+    try{
+      ensureCloud().database.from('stats_events').insert({event:'page_view'}).then(function(){},function(){});
+    }catch(e){}
+  }
+  if(document.readyState==='complete') track();
+  else window.addEventListener('load',track);
+})();
+</script>
 </body>
 </html>

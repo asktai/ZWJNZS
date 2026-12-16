@@ -231,5 +231,53 @@
   bindCopy('copybtn2');
 })();
 </script>
+<script>
+/* 轻量统计：页面打开 + 三种包点击。SDK 异步加载，任何失败都不影响下载。
+   数据写入知薇自己的云应用 stats_events 表（page_view / dl_skill / dl_workbuddy / dl_universal）。 */
+(function(){
+  var ENDPOINT='https://zhiwei-workshop.app.workbuddy.host';
+  var PK='wbpk_6sFB01S3Zvj4I8n32c3Kap_g7MFytS03dhj1jbiUVTplM9BkAzPX3DB';
+  var pending=[], cloud=null;
+  function send(ev){
+    try{
+      if(!cloud) return false;
+      cloud.database.from('stats_events').insert({event:ev}).then(function(){},function(){});
+      return true;
+    }catch(e){ return false; }
+  }
+  function track(ev){
+    if(send(ev)) return;
+    pending.push(ev);
+    if(pending.length>20) pending.shift();
+  }
+  function boot(){
+    var s=document.createElement('script');
+    s.src='https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js';
+    s.async=true;
+    s.onload=function(){
+      try{
+        var W=window.WorkBuddyCloud;
+        if(!W||!W.createWorkBuddyCloud) return;
+        cloud=W.createWorkBuddyCloud({endpoint:ENDPOINT,publishableKey:PK});
+        var q=pending; pending=[];
+        for(var i=0;i<q.length;i++) send(q[i]);
+      }catch(e){}
+    };
+    s.onerror=function(){};
+    document.head.appendChild(s);
+  }
+  track('page_view');
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a.dl'):null;
+    if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('.skill')>-1) track('dl_skill');
+    else if(h.indexOf('universal')>-1) track('dl_universal');
+    else if(h.indexOf('.zip')>-1) track('dl_workbuddy');
+  },true);
+  if(document.readyState==='complete') boot();
+  else window.addEventListener('load',boot);
+})();
+</script>
 </body>
 </html>
