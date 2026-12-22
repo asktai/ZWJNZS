@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.1.0';
+  var BUILD = '2.1.1';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -801,7 +801,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.0">V2.1.0</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.0">V2.1.1</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -886,7 +886,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.1.0',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.1.1',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.0.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-21',
   tagline: '不会写代码，也能做出自己的工具',
