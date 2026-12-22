@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.1.2';
+  var BUILD = '2.1.5';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -624,6 +624,13 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .qrbox img{display:block;width:100%;max-width:180px;height:auto;margin:0 auto;border-radius:8px;background:#fff;padding:6px}
 .qrbox b{display:block;font-size:13px;margin-top:8px}
 .qrbox span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:2px}
+.promo-figure{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
+.promo-fig-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+.promo-fig-hd b{font-size:14px;color:var(--ink)}
+.promo-fig-hd span{font-size:11.5px;color:var(--ink-3)}
+.promo-figure>a{display:block;padding:12px;background:#fff}
+.promo-figure>a img{display:block;width:100%;max-width:440px;height:auto;margin:0 auto;border-radius:8px}
+.promo-fig-ft{text-align:center;font-size:11.5px;color:var(--ink-3);padding:0 12px 12px;background:#fff}
 .qrbox .qlinks{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
 .qrbox .qlinks a{font-size:13px;color:#1a73e8;font-weight:700;text-decoration:none;margin:0;line-height:1.5}
 .qrbox .qlinks a.alt{color:#1a73e8}
@@ -801,7 +808,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.0">V2.1.2</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.0">V2.1.5</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -886,7 +893,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.1.2',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.1.5',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.0.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-21',
   tagline: '不会写代码，也能做出自己的工具',
@@ -4844,15 +4851,6 @@ function renderAbout() {
       </div>
     </div>`).join('');
 
-  const qrItem = (img, name, label) => `
-    <div class="qrbox">
-      <img src="${img}" alt="${aEsc(name)} 二维码">
-      <b>${aEsc(label)}</b>
-      <span>扫码打开</span>
-    </div>`;
-  const qrs = qrItem('img/qr-workshop.png', '知薇工坊', '知薇工坊')
-    + A_WORKS.map((w) => qrItem(w.qr, w.name, w.short)).join('');
-
   mount(`
     <div class="sect"><h2>关于</h2><span class="sub">工坊是什么、怎么来的</span></div>
 
@@ -4921,7 +4919,13 @@ function renderAbout() {
     <div class="sect"><h2>更多作品</h2><span class="sub">知薇工坊制造</span></div>
     <div class="panel">
       <div class="works">${works}</div>
-      <div class="qrgrid three" style="margin-top:14px">${qrs}</div>
+      <div class="promo-figure">
+        <div class="promo-fig-hd"><b>一张图看懂五个工具</b><span>推广海报 · 可保存转发</span></div>
+        <a href="img/promo-poster.png" target="_blank" rel="noopener" aria-label="打开推广海报大图">
+          <img src="img/promo-poster.png" alt="知薇工坊推广海报：五个工具一句话介绍＋五个二维码">
+        </a>
+        <div class="promo-fig-ft">点图看大图，长按可保存／转发</div>
+      </div>
     </div>
 
     <div class="panel" style="text-align:center">
