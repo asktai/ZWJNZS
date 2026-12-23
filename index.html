@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.2.5';
+  var BUILD = '2.2.6';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -731,18 +731,18 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .lh-dl-ttl{font-size:13.5px;font-weight:800;color:var(--teal);line-height:1.5;margin-bottom:2px}
 .lh-dl .hint{margin:0 0 8px}
 .lh-dl .qrgrid{margin-top:0}
-/* 关于页分享卡内 WorkBuddy 邀请推广块（照截图蓝框横排卡） */
+/* 关于页分享卡内 WorkBuddy 邀请推广块（整块配色随四主题，二维码保留白底保扫码率） */
 .wb-inv{display:flex;gap:16px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;
-  background:transparent;border:1px solid var(--line);border-radius:11px;color:#1F2937;box-sizing:border-box}
-.wb-inv-qr{width:108px;height:108px;flex:0 0 108px;background:#fff;border:1px solid #E5E7EB;border-radius:6px;padding:3px;box-sizing:border-box}
+  background:transparent;border:1px solid var(--line);border-radius:11px;color:var(--ink);box-sizing:border-box}
+.wb-inv-qr{width:108px;height:108px;flex:0 0 108px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px;box-sizing:border-box}
 .wb-inv-body{flex:1;min-width:0}
-.wb-inv-ttl{display:block;font-size:16px;font-weight:800;color:#1F2937;line-height:1.4}
-.wb-inv-desc{font-size:12.5px;line-height:1.7;color:#6B7280;margin:5px 0 11px}
+.wb-inv-ttl{display:block;font-size:16px;font-weight:800;color:var(--ink);line-height:1.4}
+.wb-inv-desc{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:5px 0 11px}
 .wb-inv-acts{display:flex;gap:9px;flex-wrap:wrap}
 .wb-inv-go,.wb-inv-cp{border-radius:7px;font:700 13px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   padding:9px 15px;text-decoration:none;cursor:pointer;white-space:nowrap}
-.wb-inv-go{background:#1E6FE8;color:#fff;border:1px solid #1E6FE8}
-.wb-inv-cp{background:#fff;color:#1E6FE8;border:1px solid #2F7CF6}
+.wb-inv-go{background:var(--teal);color:var(--on-gold);border:1px solid var(--teal)}
+.wb-inv-cp{background:var(--paper);color:var(--teal);border:1px solid var(--teal)}
 .wb-inv-go:active,.wb-inv-cp:active{transform:scale(.98)}
 @media(max-width:430px){ .wb-inv{gap:11px;padding:11px 12px;flex-wrap:wrap} .wb-inv-qr{width:104px;height:104px;flex-basis:104px} .wb-inv-body{flex:1 1 160px} .wb-inv-ttl{font-size:14.5px} .wb-inv-go,.wb-inv-cp{font-size:12.5px;padding:8px 12px} }
 @media(max-width:430px){ .lh-card{gap:11px;padding:12px;flex-wrap:wrap} .lh-qr{width:140px;height:140px;flex-basis:140px} .lh-info{flex:1 1 150px} .lh-acts .btn{font-size:12px;padding:6px 11px} }
@@ -830,7 +830,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.3">V2.2.5</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.3">V2.2.6</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -915,7 +915,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.2.5',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.2.6',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.0.3',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
