@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.2.4';
+  var BUILD = '2.2.5';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -733,7 +733,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .lh-dl .qrgrid{margin-top:0}
 /* 关于页分享卡内 WorkBuddy 邀请推广块（照截图蓝框横排卡） */
 .wb-inv{display:flex;gap:16px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;
-  background:transparent;border:1.5px solid #2F7CF6;border-radius:11px;color:#1F2937;box-sizing:border-box}
+  background:transparent;border:1px solid var(--line);border-radius:11px;color:#1F2937;box-sizing:border-box}
 .wb-inv-qr{width:108px;height:108px;flex:0 0 108px;background:#fff;border:1px solid #E5E7EB;border-radius:6px;padding:3px;box-sizing:border-box}
 .wb-inv-body{flex:1;min-width:0}
 .wb-inv-ttl{display:block;font-size:16px;font-weight:800;color:#1F2937;line-height:1.4}
@@ -830,7 +830,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.3">V2.2.4</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.3">V2.2.5</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -915,7 +915,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.2.4',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.2.5',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.0.3',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
