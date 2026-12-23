@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.2.1';
+  var BUILD = '2.2.2';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -729,6 +729,20 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .lh-dl-ttl{font-size:13.5px;font-weight:800;color:var(--teal);line-height:1.5;margin-bottom:2px}
 .lh-dl .hint{margin:0 0 8px}
 .lh-dl .qrgrid{margin-top:0}
+/* 关于页分享卡内 WorkBuddy 邀请推广块（照截图蓝框横排卡） */
+.wb-inv{display:flex;gap:16px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;
+  background:#fff;border:1.5px solid #2F7CF6;border-radius:11px;color:#1F2937;box-sizing:border-box}
+.wb-inv-qr{width:108px;height:108px;flex:0 0 108px;background:#fff;border:1px solid #E5E7EB;border-radius:6px;padding:3px;box-sizing:border-box}
+.wb-inv-body{flex:1;min-width:0}
+.wb-inv-ttl{display:block;font-size:16px;font-weight:800;color:#1F2937;line-height:1.4}
+.wb-inv-desc{font-size:12.5px;line-height:1.7;color:#6B7280;margin:5px 0 11px}
+.wb-inv-acts{display:flex;gap:9px;flex-wrap:wrap}
+.wb-inv-go,.wb-inv-cp{border-radius:7px;font:700 13px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  padding:9px 15px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.wb-inv-go{background:#1E6FE8;color:#fff;border:1px solid #1E6FE8}
+.wb-inv-cp{background:#fff;color:#1E6FE8;border:1px solid #2F7CF6}
+.wb-inv-go:active,.wb-inv-cp:active{transform:scale(.98)}
+@media(max-width:430px){ .wb-inv{gap:11px;padding:11px 12px;flex-wrap:wrap} .wb-inv-qr{width:104px;height:104px;flex-basis:104px} .wb-inv-body{flex:1 1 160px} .wb-inv-ttl{font-size:14.5px} .wb-inv-go,.wb-inv-cp{font-size:12.5px;padding:8px 12px} }
 @media(max-width:430px){ .lh-card{gap:11px;padding:12px;flex-wrap:wrap} .lh-qr{width:140px;height:140px;flex-basis:140px} .lh-info{flex:1 1 150px} .lh-acts .btn{font-size:12px;padding:6px 11px} }
 /* 分享文案任选弹层（照老黄历 openSharePanel） */
 .shmask{position:fixed;inset:0;z-index:80;background:rgba(18,14,10,.42);display:flex;align-items:flex-end;justify-content:center}
@@ -814,7 +828,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.3">V2.2.1</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.0.3">V2.2.2</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -899,7 +913,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.2.1',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.2.2',      // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.0.3',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -4917,6 +4931,17 @@ function renderAbout() {
               <a href="https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26" target="_blank" rel="noopener">点击访问主站</a>
               <a class="alt" href="https://asktai.github.io/ZWJNZS/dl.html" target="_blank" rel="noopener">备用站 · GitHub</a>
             </div>
+          </div>
+        </div>
+      </div>
+      <div class="wb-inv">
+        <canvas id="wbInvQR" class="wb-inv-qr" width="220" height="220" aria-label="WorkBuddy 邀请二维码"></canvas>
+        <div class="wb-inv-body">
+          <b class="wb-inv-ttl">WorkBuddy · 注册领 2000 积分</b>
+          <p class="wb-inv-desc">我帮你，轻松搞定工作大小事。扫码或点按钮，用邀请链接注册即可。</p>
+          <div class="wb-inv-acts">
+            <a class="wb-inv-go" href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener">用邀请链接注册 →</a>
+            <button type="button" class="wb-inv-cp" id="wbInvCopy">复制链接</button>
           </div>
         </div>
       </div>
@@ -9385,6 +9410,28 @@ function bindAboutShareCard() {
   if (cp) cp.onclick = () => lhOpenTexts();
   const zp = document.getElementById('lhZip');
   if (zp) zp.onclick = () => { window.open(LH_DL_URL, '_blank', 'noopener'); };
+  // WorkBuddy 邀请推广：黑白方块二维码（照截图）＋复制邀请链接
+  const wbLink = document.querySelector('.wb-inv-go');
+  const wbUrl = wbLink ? wbLink.href : 'https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65';
+  const wbQr = document.getElementById('wbInvQR');
+  if (wbQr && typeof qrcode === 'function') {
+    const c = wbQr.getContext('2d');
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, wbQr.width, wbQr.height);
+    try {
+      const qr = qrcode(0, 'M');
+      qr.addData(wbUrl); qr.make();
+      const n = qr.getModuleCount(), qz = 4;
+      const cell = wbQr.width / (n + qz * 2);
+      c.fillStyle = '#000000';
+      for (let r = 0; r < n; r++) {
+        for (let col = 0; col < n; col++) {
+          if (qr.isDark(r, col)) c.fillRect((col + qz) * cell, (r + qz) * cell, cell + 0.35, cell + 0.35);
+        }
+      }
+    } catch (e) {}
+  }
+  const wbCp = document.getElementById('wbInvCopy');
+  if (wbCp) wbCp.onclick = () => copyText(wbUrl, wbCp);
 }
 
 function bindSkillShareCard() {
