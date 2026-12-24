@@ -3,90 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>下载 · 知薇技能精灵</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e2a47">
+<meta name="description" content="知薇技能精灵多版本下载：网页在线版、主包 .skill / .zip、通用版 zip、豆包插件 zip 与安卓版 V1.0.0 预留位，地址固定、换版本不换链接。">
+<title>下载 · 知薇技能精灵技能包（V16.0.13）</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   :root{
-    --bg:#EEF7F2;      /* 月白 */
-    --ink:#314A43;     /* 绿灰 */
-    --pri:#579572;     /* 蛋白石绿 */
-    --acc:#1BA784;     /* 竹绿 */
-    --aux:#22A2C3;     /* 海青 */
-    --line:#D6E6DE;
+    --bg:#f3efe4;          /* 宣纸底 */
+    --bg-soft:#fffdf8;     /* 卡片纸白 */
+    --ink:#0f2740;         /* 藏蓝墨 */
+    --ink-2:#31485f;
+    --muted:#6f7e90;
+    --pri:#14395d;         /* 深藏蓝：主按钮 */
+    --pri-deep:#0c2238;
+    --gold:#b38a3d;        /* 品牌金 */
+    --gold-deep:#8a6426;
+    --gold-2:#d9b672;
+    --line:#e2d8c5;
+    --line-2:#d8cfbb;
   }
   html,body{max-width:100%;overflow-x:hidden}
   body{
-    background:var(--bg);color:var(--ink);line-height:1.7;
-    font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(900px 460px at 8% -8%, #e8dfc8 0%, rgba(232,223,200,0) 62%),
+      radial-gradient(760px 440px at 102% -2%, #d5e3e9 0%, rgba(213,227,233,0) 58%),
+      var(--bg);
+    color:var(--ink);line-height:1.7;
+    font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     min-height:100vh;overflow-wrap:anywhere;word-break:normal;
+    padding-top:calc(53px + env(safe-area-inset-top));
+    padding-bottom:calc(80px + env(safe-area-inset-bottom));
   }
   .wrap{max-width:720px;width:100%;margin:0 auto;padding:0 20px 48px;box-sizing:border-box}
 
   /* 微信提示条 */
-  .wxbar{background:#FFF8E1;border-bottom:1px solid #F0DFA8;color:#6B5410;font-size:13.5px;padding:11px 20px;line-height:1.6}
+  .wxbar{background:#fbf3de;border-bottom:1px solid #e6d3a6;color:#6b4c12;font-size:13.5px;padding:11px 20px;line-height:1.6}
   .wxbar[hidden]{display:none !important}
-  .wxbar b{color:#4F3E08}
+  .wxbar b{color:#4f3708}
 
-  header{padding:44px 0 26px;text-align:center}
-  .badge{display:inline-block;border:1px solid var(--pri);color:var(--pri);border-radius:999px;
-    font-size:11.5px;letter-spacing:2px;padding:4px 14px;margin-bottom:18px}
-  h1{font-size:27px;font-weight:800;letter-spacing:.5px;line-height:1.35;overflow-wrap:anywhere}
-  h1 em{font-style:normal;color:var(--acc)}
-  .sub{margin-top:12px;font-size:14px;color:#5C7A70;overflow-wrap:anywhere}
+  header{padding:28px 0 26px;text-align:center}
+  .verline{margin-top:8px;font-size:12.5px;color:var(--muted);letter-spacing:.3px;overflow-wrap:anywhere}
+  h1{font-family:"Songti SC","Noto Serif SC","Noto Serif CJK SC","STSong",Georgia,serif;font-size:29px;font-weight:800;letter-spacing:.5px;line-height:1.35;overflow-wrap:anywhere}
+  h1 em{font-style:normal;color:var(--gold-deep)}
+  .sub{margin-top:12px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+  .footlink{color:var(--pri);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(20,57,93,.35)}
 
-  .dls{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:26px}
-  .dl{display:block;min-width:0;text-decoration:none;text-align:center;border-radius:16px;padding:17px 14px;
-    background:var(--pri);color:#fff;box-shadow:0 10px 24px rgba(87,149,114,.26)}
-  .dl.alt{background:var(--pri)}
-  .dl.uni{background:var(--aux);color:#fff;box-shadow:0 10px 24px rgba(34,162,195,.26)}
+  .dls{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr;gap:12px;margin-top:22px}
+  /* 六张卡：网页在线版置顶、安卓版 V1.0.0 预留垫底，绿色系由深到浅渐变，统一尺寸与高度 */
+  .dl{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:152px;
+    min-width:0;text-decoration:none;text-align:center;border-radius:16px;padding:18px 14px;
+    background:linear-gradient(155deg,#154437,#225A49);color:#fff;
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 10px 24px rgba(21,68,55,.22);
+    text-shadow:0 1px 2px rgba(8,32,25,.16)}
+  .dl.skill{background:linear-gradient(155deg,#256B55,#37836A);box-shadow:0 10px 24px rgba(37,107,85,.22)}
+  .dl.alt{background:linear-gradient(155deg,#37806A,#4B977C);box-shadow:0 10px 24px rgba(55,128,106,.20)}
+  .dl.uni{background:linear-gradient(155deg,#6AB899,#92D2B5);color:#123B2E;box-shadow:0 10px 24px rgba(106,184,153,.20);text-shadow:none}
+  .dl.dou{background:linear-gradient(155deg,#A3DCC3,#D2EFE0);color:#123B2E;box-shadow:0 10px 24px rgba(163,220,195,.20);text-shadow:none}
+  .dl.android{background:linear-gradient(155deg,#C6ECDD,#EDF9F3);color:#123B2E;box-shadow:0 10px 24px rgba(198,236,221,.20);text-shadow:none;border-color:rgba(18,59,46,.14)}
   .dl:active{transform:scale(.985)}
-  .dl em{display:block;font-style:normal;font-size:11px;letter-spacing:1.4px;opacity:.85;margin-bottom:3px}
-  .dl b{display:block;font-size:17px;font-weight:800}
-  .dl span{display:block;font-size:11.5px;opacity:.82;margin-top:5px;font-weight:400;letter-spacing:0;overflow-wrap:anywhere}
-  .dl.uni span{opacity:.82;color:#fff}
+  .dl em{display:block;font-style:normal;font-size:12px;letter-spacing:1px;opacity:1;margin-bottom:5px;color:inherit;line-height:1.4}
+  .dl b{display:block;font-size:20px;font-weight:800;color:inherit;line-height:1.3;letter-spacing:.2px}
+  .dl span{display:block;font-size:12.5px;opacity:1;margin-top:7px;font-weight:500;line-height:1.55;letter-spacing:0;overflow-wrap:anywhere;color:inherit}
+  /* 微信指引：关键操作红色加粗＋浅红底，强化显示 */
+  h2.wx-h{color:#b3261e}
+  h2.wx-h::before{background:#c0392b}
+  .wx-tip{margin-top:0;border:1px solid #f0c4be;border-left:4px solid #c0392b;border-radius:10px;
+    background:#fdf1ef;padding:12px 14px;font-size:12.5px;color:#5a352f;text-align:left;line-height:1.85}
+  .wx-tip p+p{margin-top:7px}
+  .wx-tip code{background:#fff;border-color:#ebc6c0;color:#a12c22}
+  .wx-tip .key{color:#b3261e;font-weight:800;font-size:13.5px;background:#fbe2de;border-radius:7px;padding:6px 9px}
 
-  .note{margin-top:16px;font-size:12.5px;color:#5C7A70;text-align:center;line-height:1.85}
+  .note{margin-top:16px;font-size:12.5px;color:var(--muted);text-align:center;line-height:1.85}
   .note b{color:var(--ink)}
 
-  h2{font-size:16px;margin:34px 0 12px;display:flex;align-items:center;gap:9px}
-  h2::before{content:"";width:5px;height:17px;border-radius:3px;background:var(--acc)}
+  h2{font-family:"Songti SC","Noto Serif SC","Noto Serif CJK SC","STSong",Georgia,serif;font-size:17px;margin:34px 0 12px;display:flex;align-items:center;gap:9px}
+  h2::before{content:"";width:5px;height:17px;border-radius:3px;background:var(--gold)}
   ol.steps{list-style:none;counter-reset:s}
   ol.steps li{counter-increment:s;position:relative;padding:10px 0 10px 34px;font-size:14px;
-    border-bottom:1px dashed var(--line);color:#40594F}
+    border-bottom:1px dashed var(--line);color:var(--ink-2)}
   ol.steps li:last-child{border-bottom:0}
   ol.steps li::before{content:counter(s);position:absolute;left:0;top:10px;width:23px;height:23px;
-    border-radius:50%;background:var(--pri);color:#fff;font-size:12.5px;font-weight:800;
+    border-radius:50%;background:linear-gradient(160deg,#18395c,var(--pri-deep));color:#f3dfb5;font-size:12.5px;font-weight:800;
     display:grid;place-items:center}
   ol.steps b{color:var(--ink)}
-  code{background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px;overflow-wrap:anywhere}
+  code{background:var(--bg-soft);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px;overflow-wrap:anywhere}
 
-  .copybtn{width:100%;margin-top:14px;border:1.5px solid var(--pri);background:#fff;color:var(--pri);
+  .copybtn{width:100%;margin-top:14px;border:1.5px solid var(--pri);background:var(--bg-soft);color:var(--pri);
     border-radius:12px;padding:12px;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer}
-  .copybtn.ok{background:#E7F5EE;color:var(--ink)}
+  .copybtn.ok{background:#eee3cc;color:var(--ink)}
 
-  footer{text-align:center;padding:34px 20px 10px;color:#7C9A8E;font-size:12px;line-height:1.9}
+  /* 分享按钮：系统分享优先，不支持则复制链接 */
+  .sharebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:22px;
+    border:1.5px solid var(--pri);background:var(--bg-soft);color:var(--pri);border-radius:14px;
+    padding:13px 14px;font-size:15px;font-weight:800;font-family:inherit;line-height:1.4;cursor:pointer;
+    box-shadow:0 4px 14px rgba(15,39,64,.10)}
+  .sharebtn svg{flex:0 0 auto;color:var(--gold-deep)}
+  .sharebtn:active{transform:scale(.985)}
+  .sharebtn.ok{background:#eee3cc;color:var(--ink)}
+  .sharemsg{margin-top:8px;font-size:12px;color:var(--muted);text-align:center;line-height:1.7;overflow-wrap:anywhere}
+  .sharemsg[hidden]{display:none !important}
+
+  footer{text-align:center;padding:34px 20px 10px;color:var(--muted);font-size:12px;line-height:1.9}
+
+  /* 固定顶栏：返回主页常驻左上 */
+  .topbar{position:fixed;left:0;right:0;top:0;z-index:60;background:rgba(243,239,228,.94);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+    padding-top:env(safe-area-inset-top)}
+  .topbar .in{max-width:720px;margin:0 auto;height:52px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .barhome{display:inline-flex;align-items:center;gap:3px;flex:0 0 auto;height:34px;padding:0 14px;border-radius:999px;
+    background:rgba(179,138,61,.10);border:1.5px solid var(--gold);color:var(--gold-deep);font-size:13.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+  .barhome:active{background:#eee3cc}
+  .bart{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 固定底栏：返回主页通栏按钮常驻底部 */
+  .botbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(243,239,228,.94);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--line);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .botbar .in{max-width:720px;margin:0 auto}
+  .bothome{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:46px;border-radius:13px;
+    background:linear-gradient(160deg,#18395c,var(--pri-deep));color:#fff8e8;font-size:14.5px;font-weight:800;text-decoration:none;
+    box-shadow:0 8px 20px rgba(12,34,56,.24)}
+  .bothome:active{transform:scale(.99)}
 
   /* 微信内点下载后的指引层 */
-  .mask{position:fixed;inset:0;background:rgba(20,48,40,.55);display:flex;align-items:center;
+  .mask{position:fixed;inset:0;background:rgba(15,39,64,.55);display:flex;align-items:center;
     justify-content:center;padding:22px;z-index:99}
   .mask[hidden]{display:none !important}
-  .box{background:#fff;border-radius:20px;padding:24px 20px 18px;max-width:360px;width:100%;
-    box-shadow:0 18px 50px rgba(0,0,0,.26)}
-  .box h3{font-size:17.5px;line-height:1.45;margin-bottom:4px}
-  .box p.tip{font-size:12.5px;color:#5C7A70;line-height:1.65;margin-top:10px}
+  .box{background:var(--bg-soft);border:1px solid rgba(179,138,61,.35);border-radius:20px;padding:24px 20px 18px;max-width:360px;width:100%;
+    box-shadow:0 18px 50px rgba(8,20,35,.28)}
+  .box h3{font-family:"Songti SC","Noto Serif SC","Noto Serif CJK SC","STSong",Georgia,serif;font-size:18px;line-height:1.45;margin-bottom:4px}
+  .box p.tip{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:10px}
   .box .arrow{text-align:right;margin-bottom:2px}
   .box ol.steps{margin-top:8px}
-  .box .close{width:100%;margin-top:16px;border:0;background:var(--pri);color:#fff;border-radius:12px;
+  .box .close{width:100%;margin-top:16px;border:0;background:linear-gradient(160deg,#18395c,var(--pri-deep));color:#fff8e8;border-radius:12px;
     padding:13px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer}
+  .box .copybtn{margin-top:10px}
 
   @media (min-width:700px){
     .dls{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-    .dl.uni{grid-column:1 / -1}
-    h1{font-size:32px}
+    h1{font-size:34px}
   }
 </style>
 </head>
 <body>
+
+<div class="topbar">
+  <div class="in">
+    <a class="barhome" href="./index.html?sharecode=A2MHVOWR26" aria-label="返回知薇工坊主页">← 主页</a>
+    <span class="bart">知薇技能精灵 · 下载页</span>
+  </div>
+</div>
 
 <div class="wxbar" id="wxbar" hidden>
   <b>微信里下不了文件。</b>点右上角「⋯」→「在浏览器打开」，再点下面的按钮即可。地址会自动带过去。
@@ -94,59 +162,91 @@
 
 <div class="wrap">
   <header>
-    <div class="badge">WORKBUDDY SKILL</div>
-    <h1>知薇技能精灵<br><em>最新版</em></h1>
+    <h1>知薇技能精灵<br><em>最新版技能包</em></h1>
+    <p class="verline">知薇技能精灵 网页版 V2.4.11 ｜ 基于技能内核 V16.0.13</p>
     <p class="sub">需求书、教材、规范、体检四件咬合，把「想做一个工具」变成「做出来了，而且站得住」</p>
   </header>
 
+  <button class="sharebtn" id="sharebtn" type="button">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+    <span>分享本页 · 发给朋友</span>
+  </button>
+  <p class="sharemsg" id="sharemsg" role="status" aria-live="polite" hidden></p>
+
   <div class="dls">
-    <a class="dl" href="./downloads/zhiwei-skill-genie.skill" download="知薇技能精灵_V16.0.3_20261223_(zhiwei-skill-genie).skill">
+    <a class="dl web" href="./index.html?sharecode=A2MHVOWR26" target="_blank" rel="noopener">
+      <em>网页在线版 · 免安装</em>
+      <b>知薇技能精灵 V2.4.11</b>
+      <span>直接打开网页版，做技能、写规范 · 网页版 V2.4.11</span>
+    </a>
+    <a class="dl skill" href="./downloads/zhiwei-skill-genie.skill" download="知薇技能精灵_V16.0.13_20261225_(zhiwei-skill-genie).skill">
       <em>一键导入 · .skill</em>
       <b>下载技能包</b>
-      <span>知薇技能精灵_V16.0.3_20261223_(zhiwei-skill-genie).skill · 约 1.7 MB</span>
+      <span>知薇技能精灵_V16.0.13_20261225_(zhiwei-skill-genie).skill · 约 1.7 MB</span>
     </a>
-    <a class="dl alt" href="./downloads/zhiwei-skill-genie.zip" download="知薇技能精灵_V16.0.3_20261223_(zhiwei-skill-genie).zip">
+    <a class="dl alt" href="./downloads/zhiwei-skill-genie.zip" download="知薇技能精灵_V16.0.13_20261225_(zhiwei-skill-genie).zip">
       <em>WorkBuddy 版 · .zip</em>
       <b>下载技能包</b>
-      <span>知薇技能精灵_V16.0.3_20261223_(zhiwei-skill-genie).zip · 约 1.7 MB</span>
+      <span>知薇技能精灵_V16.0.13_20261225_(zhiwei-skill-genie).zip · 约 1.7 MB</span>
     </a>
-    <a class="dl uni" href="./downloads/zhiwei-skill-genie-universal.zip" download="知薇技能精灵_V16.0.3_20261223_(zhiwei-skill-genie)_通用版.zip">
+    <a class="dl uni" href="./downloads/zhiwei-skill-genie-universal.zip" download="知薇技能精灵_V16.0.13_20261225_(zhiwei-skill-genie)_通用版.zip">
       <em>通用版 · 不含同名 .skill</em>
       <b>下载通用版 zip</b>
-      <span>知薇技能精灵_V16.0.3_20261223_(zhiwei-skill-genie)_通用版.zip · 只允许放一个文件的环境用这个 · 约 1.7 MB</span>
+      <span>知薇技能精灵_V16.0.13_20261225_(zhiwei-skill-genie)_通用版.zip · 只允许放一个文件的环境用这个 · 约 1.7 MB</span>
+    </a>
+    <a class="dl dou" href="./downloads/zhiwei-skill-genie-doubao.zip" download="知薇技能精灵_V16.0.13_20261225_(zhiwei-skill-genie)_豆包插件版.zip">
+      <em>豆包插件版 · .zip</em>
+      <b>下载豆包插件 zip</b>
+      <span>知薇技能精灵_V16.0.13_20261225_(zhiwei-skill-genie)_豆包插件版.zip · 豆包插件形态（plugin.json ＋ skills/）· 约 1.7 MB</span>
+    </a>
+    <a class="dl android" href="./index.html?sharecode=A2MHVOWR26" data-action="android-soon" role="button">
+      <em>安卓版 · 预留位</em>
+      <b>安卓 App V1.0.0</b>
+      <span>敬请期待 · 先用网页在线版</span>
     </a>
   </div>
 
   <p class="note">
-    <b>三个文件内容一模一样</b>，只是扩展名与用途不同。<br>
+    <b>前三个文件内容一模一样</b>，只是扩展名与用途不同。<b>豆包插件版</b>按官方 plugin.json＋skills/ 结构另出。<br>
+    保存到本地时自动用上面的<b>中文正式包名</b>；若从 GitHub Release 下载（附件名受平台限制为英文），对应中文名即本页所列四个。<br>
     按钮永远是<b>最新版</b>，地址不会变——<b>收藏本页即可</b>，以后不用再找码。
   </p>
 
-  <h2>装法三步</h2>
+  <h2>安装方法</h2>
   <ol class="steps">
     <li><b>.skill 版</b>：把它直接拖进 WorkBuddy 窗口，或放进技能目录。</li>
-    <li><b>zip 版</b>：解压后应得到一个名为 <code>zhiwei-skill-genie</code> 的文件夹，在 WorkBuddy 里「本地导入」该文件夹。</li>
+    <li><b>主包 .zip</b>：解压后应得到一个名为 <code>zhiwei-skill-genie</code> 的文件夹，在 WorkBuddy 里「本地导入」该文件夹。</li>
+    <li><b>通用版 .zip</b>：包内 <code>SKILL.md</code> 的 <code>name</code> 一行改为英文 <code>zhiwei-skill-genie</code>，适配只接受英文技能名的平台；解压后导入 <code>zhiwei-skill-genie</code> 文件夹。</li>
+    <li><b>豆包插件 .zip</b>：给豆包开放平台的「插件」形态上传；包内是 <code>plugin.json</code> ＋ <code>skills/zhiwei-skill-genie/</code>。</li>
     <li>装完后说一句「知薇知薇，帮我做个技能」或「体检这个包」，它就会接上。</li>
   </ol>
 
-  <h2>在微信里？先切浏览器</h2>
-  <p class="note" style="text-align:left;margin-top:0">
-    微信内置浏览器不允许直接下载 <code>.skill</code>／<code>.zip</code>——这不是本页的问题，是微信的限制，绕不过去。<br>
-    点右上角「⋯」→「在浏览器打开」，同一页再点按钮就能下。
-  </p>
+  <h2 class="wx-h">在微信里？先切浏览器</h2>
+  <div class="wx-tip">
+    <p>微信内置浏览器不允许直接下载 <code>.skill</code>／<code>.zip</code>——这不是本页的问题，是微信的限制，绕不过去。</p>
+    <p class="key">点右上角「⋯」→「在浏览器打开」，同一页再点按钮就能下。</p>
+  </div>
   <button class="copybtn" id="copybtn" type="button">复制本页链接（发到电脑用）</button>
 
   <footer>
-    本页不收集任何信息
+    知薇技能精灵 网页版 V2.4.11&nbsp;&nbsp;｜&nbsp;&nbsp;基于技能内核 V16.0.13<br>
+    本页地址固定，换版本不换链接 · 技能包日期 2026-12-25 · 本页不收集任何信息<br>
+    <a class="footlink" href="./index.html?sharecode=A2MHVOWR26">← 返回知薇工坊主页，直接做技能</a>
   </footer>
+</div>
+
+<div class="botbar">
+  <div class="in">
+    <a class="bothome" href="./index.html?sharecode=A2MHVOWR26">← 返回知薇工坊主页</a>
+  </div>
 </div>
 
 <div class="mask" id="mask" hidden>
   <div class="box" role="dialog" aria-modal="true">
     <div class="arrow">
       <svg viewBox="0 0 120 40" width="92" height="30" aria-hidden="true">
-        <path d="M6 34 C 34 34, 66 30, 100 10" fill="none" stroke="#579572" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 6"/>
-        <path d="M100 10 l -12 1 M100 10 l -3 11" fill="none" stroke="#579572" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M6 34 C 34 34, 66 30, 100 10" fill="none" stroke="#b38a3d" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="7 6"/>
+        <path d="M100 10 l -12 1 M100 10 l -3 11" fill="none" stroke="#b38a3d" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
     </div>
     <h3>微信里下不了，先切浏览器</h3>
@@ -161,6 +261,15 @@
   </div>
 </div>
 
+<div class="mask" id="androidMask" hidden>
+  <div class="box" role="dialog" aria-modal="true">
+    <h3>安卓版 V1.0.0 敬请期待</h3>
+    <p class="tip">安卓 App 正在开发中，这里先预留入口。现在可打开免安装的网页在线版，做技能、写规范一样用。</p>
+    <button class="close" id="androidGo" type="button">打开网页在线版</button>
+    <button class="copybtn" id="androidClose" type="button">知道了</button>
+  </div>
+</div>
+
 <script>
 (function () {
   var ua = navigator.userAgent || '';
@@ -168,6 +277,7 @@
   var blocked = /MicroMessenger|wxwork|DingTalk|Weibo|QQ\//i.test(ua);
   var bar = document.getElementById('wxbar');
   var mask = document.getElementById('mask');
+  var androidMask = document.getElementById('androidMask');
 
   function showMask() {
     if (!mask) return;
@@ -179,11 +289,44 @@
     mask.setAttribute('hidden', '');
     mask.style.display = 'none';
   }
+  function showAndroid() {
+    if (!androidMask) return;
+    androidMask.removeAttribute('hidden');
+    androidMask.style.display = 'flex';
+  }
+  function hideAndroid() {
+    if (!androidMask) return;
+    androidMask.setAttribute('hidden', '');
+    androidMask.style.display = 'none';
+  }
   hideMask();
+  hideAndroid();
+
+  // 固定入口与固定分享码：主站 dl.html 与本页同域；换版本只换文件，不换地址
+  var SHARE_FALLBACK = 'https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26';
+  var HOME_URL = './index.html?sharecode=A2MHVOWR26';
+  function pageShareCode() {
+    var m = /[?&]sharecode=([A-Za-z0-9]+)/.exec(location.search || '');
+    return m ? m[1] : 'A2MHVOWR26';
+  }
+  function pageUrl() {
+    if (/^https?:$/.test(location.protocol)) {
+      return location.origin + location.pathname + '?sharecode=' + encodeURIComponent(pageShareCode());
+    }
+    return SHARE_FALLBACK;
+  }
+
+  // 下载直链也带上当前 sharecode（宿主对静态资源按码放行；页面在浏览器里打开时自动拼）
+  Array.prototype.forEach.call(document.querySelectorAll('a.dl:not(.web):not(.android)'), function (a) {
+    var href = a.getAttribute('href') || '';
+    if (/^https?:/i.test(href)) return;
+    var join = href.indexOf('?') >= 0 ? '&' : '?';
+    a.setAttribute('href', href + join + 'sharecode=' + encodeURIComponent(pageShareCode()));
+  });
 
   if (blocked) {
     if (bar) { bar.removeAttribute('hidden'); bar.style.display = 'block'; }
-    document.querySelectorAll('a.dl').forEach(function (a) {
+    document.querySelectorAll('a.dl:not(.web):not(.android)').forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();     // 微信里点了也下不了，直接给指引，别让用户以为按钮坏了
         showMask();
@@ -191,48 +334,118 @@
     });
   }
 
+  // 安卓版 V1.0.0 预留位：点开轻提示，引导先用网页在线版
+  Array.prototype.forEach.call(document.querySelectorAll('[data-action="android-soon"]'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      showAndroid();
+    });
+  });
+
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t) return;
-    if (t.closest && t.closest('.close')) { hideMask(); return; }
+    if (t.closest && t.closest('#androidMask')) {
+      if (t.closest('#androidClose')) { hideAndroid(); return; }
+      if (t.closest('#androidGo')) {
+        hideAndroid();
+        location.href = HOME_URL;
+        return;
+      }
+      if (t === androidMask) hideAndroid();
+      return;
+    }
+    if (t.closest && t.closest('#mask .close')) { hideMask(); return; }
     if (t === mask) { hideMask(); return; }
   }, false);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') hideMask();
+    if (e.key === 'Escape') { hideMask(); hideAndroid(); }
   }, false);
+
+  function legacyCopy(text, ok, fail) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-9999px'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var done = false;
+    try { done = document.execCommand('copy'); } catch (err) { done = false; }
+    document.body.removeChild(ta);
+    if (done) ok(); else if (fail) fail();
+  }
+  function copyText(text, ok, fail) {
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok).catch(function () { legacyCopy(text, ok, fail); });
+    } else { legacyCopy(text, ok, fail); }
+  }
 
   function bindCopy(id) {
     var btn = document.getElementById(id);
     if (!btn) return;
     btn.addEventListener('click', function () {
-      var url = location.origin + location.pathname;
+      var url = pageUrl();
       var done = function () {
         var old = btn.textContent;
         btn.textContent = '已复制，去浏览器粘贴打开';
         btn.classList.add('ok');
         setTimeout(function () { btn.textContent = old; btn.classList.remove('ok'); }, 2600);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
-        navigator.clipboard.writeText(url).then(done).catch(fallback);
-      } else { fallback(); }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = url;
-        ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); }
-        catch (err) { alert('复制失败，请长按地址栏手动复制：' + url); }
-        document.body.removeChild(ta);
-      }
+      var fail = function () { alert('复制失败，请长按地址栏手动复制：' + url); };
+      copyText(url, done, fail);
     });
   }
   bindCopy('copybtn');
   bindCopy('copybtn2');
+
+  function bindShare() {
+    var btn = document.getElementById('sharebtn');
+    var msg = document.getElementById('sharemsg');
+    if (!btn) return;
+    var label = btn.querySelector('span');
+    var origin = label ? label.textContent : '分享本页 · 发给朋友';
+    var timer = null;
+    function reset(later) {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (label) label.textContent = origin;
+        btn.classList.remove('ok');
+        if (msg) { msg.hidden = true; msg.textContent = ''; }
+      }, later || 3200);
+    }
+    function copied() {
+      btn.classList.add('ok');
+      if (label) label.textContent = '已复制链接，去粘贴发给朋友';
+      if (msg) { msg.textContent = '微信里也可点右上角「⋯」→「发送给朋友」'; msg.hidden = false; }
+      reset();
+    }
+    function failed() {
+      if (label) label.textContent = '复制失败，请长按地址栏复制';
+      if (msg) { msg.textContent = pageUrl(); msg.hidden = false; }
+      reset(5000);
+    }
+    btn.addEventListener('click', function () {
+      var url = pageUrl();
+      var data = {
+        title: '知薇技能精灵 · 技能包下载',
+        text: '知薇技能精灵技能包：.skill / .zip / 通用版 / 豆包插件版，点开下载页就能装。',
+        url: url
+      };
+      if (navigator.share) {
+        navigator.share(data).catch(function (err) {
+          if (err && err.name === 'AbortError') return;  // 用户主动取消，不复制
+          copyText(url, copied, failed);
+        });
+      } else {
+        copyText(url, copied, failed);
+      }
+    });
+  }
+  bindShare();
 })();
 </script>
 <script>
-/* 轻量统计：页面打开 + 三种包点击。SDK 异步加载，任何失败都不影响下载。
-   数据写入知薇自己的云应用 stats_events 表（page_view / dl_skill / dl_workbuddy / dl_universal）。 */
+/* 轻量统计：页面打开 + 四种包点击。SDK 异步加载，任何失败都不影响下载。
+   数据写入知薇自己的云应用 stats_events 表（page_view / dl_skill / dl_workbuddy / dl_universal / dl_doubao）。 */
 (function(){
   var ENDPOINT='https://zhiwei-workshop.app.workbuddy.host';
   var PK='wbpk_6sFB01S3Zvj4I8n32c3Kap_g7MFytS03dhj1jbiUVTplM9BkAzPX3DB';
@@ -272,6 +485,7 @@
     var h=a.getAttribute('href')||'';
     if(h.indexOf('.skill')>-1) track('dl_skill');
     else if(h.indexOf('universal')>-1) track('dl_universal');
+    else if(h.indexOf('doubao')>-1) track('dl_doubao');
     else if(h.indexOf('.zip')>-1) track('dl_workbuddy');
   },true);
   if(document.readyState==='complete') boot();
