@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FDFBF7">
+<meta name="theme-color" content="#FBF1EF">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>推广注册 WorkBuddy · 知薇技能精灵</title>
 <style>
@@ -43,7 +43,7 @@ body{margin:0;background:var(--cream);color:var(--ink);
 /* 关于页分享卡内 WorkBuddy 邀请推广块（整块配色随四主题，二维码保留白底保扫码率） */
 .wb-inv{display:flex;gap:16px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;
   background:transparent;border:1px solid var(--line);border-radius:11px;color:var(--ink);box-sizing:border-box}
-.wb-inv-qr{width:108px;height:108px;flex:0 0 108px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px;box-sizing:border-box}
+.wb-inv-qr{width:108px;height:108px;flex:0 0 108px;background:#fff;border:.5px solid var(--line);border-radius:2px;padding:0;box-sizing:border-box;display:block;object-fit:contain}
 .wb-inv-body{flex:1;min-width:0}
 .wb-inv-ttl{display:block;font-size:16px;font-weight:800;color:var(--ink);line-height:1.4}
 .wb-inv-desc{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:5px 0 11px}
@@ -65,7 +65,7 @@ body{margin:0;background:var(--cream);color:var(--ink);
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
-<body>
+<body data-theme="blossom">
 <div class="wrap">
   <div class="top">
     <a class="back" href="./index.html?sharecode=A2MHVOWR26">← 返回知薇工坊</a>
@@ -75,7 +75,7 @@ body{margin:0;background:var(--cream);color:var(--ink);
   <div class="panel">
     <div class="sect"><h2>WorkBuddy 邀请注册</h2><span class="sub">取自知薇技能精灵 · 关于页分享卡</span></div>
     <div class="wb-inv">
-      <canvas id="wbInvQR" class="wb-inv-qr" width="220" height="220" aria-label="WorkBuddy 邀请二维码"></canvas>
+      <img id="wbInvQR" class="wb-inv-qr" src="img/qr-workbuddy-invite.png" alt="WorkBuddy 邀请二维码">
       <div class="wb-inv-body">
         <b class="wb-inv-ttl">WorkBuddy · 注册领 2000 积分</b>
         <p class="wb-inv-desc">我帮你，轻松搞定工作大小事。扫码或点按钮，用邀请链接注册即可。</p>
@@ -89,7 +89,7 @@ body{margin:0;background:var(--cream);color:var(--ink);
     <p class="hint">扫码与按钮指向同一条邀请链接；注册完成后回到知薇工坊，登录即可使用免费 AI 额度。</p>
   </div>
   <div class="foot">
-    知薇技能精灵 网页版 V2.12.1 ｜ 基于技能内核 V16.4.0<br>
+    知薇技能精灵 网页版 V2.12.9 ｜ 基于技能内核 V16.4.0<br>
     <a href="./index.html?sharecode=A2MHVOWR26">回到知薇工坊主页</a>
   </div>
 </div>
@@ -99,7 +99,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 (function () {
-  var THEMES = ['', 'paper', 'blossom', 'night'];
+  var THEMES = ['blossom', 'paper', '', 'night'];   // 首项＝默认海棠；''＝水绿基色
   var t = new URLSearchParams(location.search).get('t');
   if (THEMES.indexOf(t) >= 0) document.body.dataset.theme = t;
   document.getElementById('themeBtn').onclick = function () {
@@ -113,26 +113,51 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     el.textContent = s; el.classList.add('show');
     clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('show'); }, 2300);
   }
-  /* 与关于页 1:1 相同的黑白方块二维码绘制（静区 4 模块） */
+  /* 工坊码绘制函数（保留备用）；WorkBuddy 邀请码用官方原版 PNG：img/qr-workbuddy-invite.png */
+  var SH_FONT = '"PingFang SC","Microsoft YaHei",sans-serif';
+  function rrect(ctx, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r); ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h); ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
+  }
+  function shareQR(ctx, url, x, y, size, qz) {
+    var qr = qrcode(0, 'H');
+    qr.addData(url); qr.make();
+    var n = qr.getModuleCount();
+    if (qz === undefined) qz = 1;
+    var cell = size / (n + qz * 2), color = '#10989C', dotR = cell * 0.5;
+    var dot = function (c, r) {
+      ctx.beginPath();
+      ctx.arc(x + (c + qz + 0.5) * cell, y + (r + qz + 0.5) * cell, dotR, 0, Math.PI * 2);
+      ctx.fill();
+    };
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(x, y, size, size);
+    ctx.fillStyle = color;
+    var inFinder = function (r, c) { return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7); };
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (qr.isDark(r, c) && !inFinder(r, c)) dot(c, r);
+    }
+    var finder = function (r0, c0) {
+      var fx = x + (c0 + qz) * cell, fy = y + (r0 + qz) * cell, fs = 7 * cell;
+      ctx.strokeStyle = color; ctx.lineWidth = cell;
+      rrect(ctx, fx + cell / 2, fy + cell / 2, fs - cell, fs - cell, cell * 0.4); ctx.stroke();
+      ctx.fillStyle = color;
+      rrect(ctx, fx + 2 * cell, fy + 2 * cell, 3 * cell, 3 * cell, cell * 0.24); ctx.fill();
+    };
+    finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
+    var box = cell * 9, cx = x + size / 2, cy = y + size / 2;
+    ctx.fillStyle = '#FFFFFF';
+    rrect(ctx, cx - box / 2, cy - box / 2, box, box, cell * 2); ctx.fill();
+    ctx.font = '700 ' + Math.round(cell * 6.4) + 'px ' + SH_FONT;
+    ctx.fillStyle = '#8E2944';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('薇', cx, cy + cell * 0.3);
+  }
   var wbLink = document.querySelector('.wb-inv-go');
   var wbUrl = wbLink ? wbLink.href : 'https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65';
-  var wbQr = document.getElementById('wbInvQR');
-  if (wbQr && typeof qrcode === 'function') {
-    var c = wbQr.getContext('2d');
-    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, wbQr.width, wbQr.height);
-    try {
-      var qr = qrcode(0, 'M');
-      qr.addData(wbUrl); qr.make();
-      var n = qr.getModuleCount(), qz = 4;
-      var cell = wbQr.width / (n + qz * 2);
-      c.fillStyle = '#000000';
-      for (var r = 0; r < n; r++) {
-        for (var col = 0; col < n; col++) {
-          if (qr.isDark(r, col)) c.fillRect((col + qz) * cell, (r + qz) * cell, cell + 0.35, cell + 0.35);
-        }
-      }
-    } catch (e) {}
-  }
   var wbCp = document.getElementById('wbInvCopy');
   wbCp.onclick = function () {
     var done = function () { toast('邀请链接已复制'); };

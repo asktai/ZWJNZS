@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.1';
+  var BUILD = '2.12.9';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -26,7 +26,7 @@
 <meta name="description" content="把「想做一个工具」变成「做出来了，而且站得住」：需求书五要素、技能体检、0—20 步流程（九组）。">
 <style>
 /* 知薇工坊 · 样式
- * 四套主题：水绿（默认）／陈宣（陈年旧纸）／海棠（海棠红）／墨竹（深色）。初始基调取自技能卡片：宣纸米底、金线、墨字、青为点睛。
+ * 四套主题：海棠（默认，海棠红）／水绿／陈宣（陈年旧纸）／墨竹（深色）。初始基调取自技能卡片：宣纸米底、金线、墨字、青为点睛。
  * 移动优先（微信内打开为主），桌面端居中留白。
  */
 
@@ -634,7 +634,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .qrgrid.four{grid-template-columns:repeat(4,1fr);gap:8px}
 @media(max-width:430px){ .qrgrid.four{grid-template-columns:repeat(4,1fr);gap:6px} .qrgrid.four .qrbox{padding:8px 4px} .qrgrid.four .qrbox b{font-size:11px} .qrgrid.four .qrbox span{font-size:10.5px} }
 .qrbox{text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--field)}
-.qrbox img{display:block;width:100%;max-width:180px;height:auto;margin:0 auto;border-radius:8px;background:#fff;padding:6px}
+.qrbox img{display:block;width:100%;max-width:180px;height:auto;margin:0 auto;border-radius:2px;border:.5px solid var(--line);background:#fff;padding:0}
 .qrbox b{display:block;font-size:13px;margin-top:8px}
 .qrbox span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:2px}
 .promo-figure{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
@@ -729,7 +729,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 /* 关于页「分享知薇技能精灵」紧凑卡（照老黄历）：左二维码＋右标题/说明/三按钮＋卡底小字 */
 .lh-share{background:var(--soft)}
 .lh-card{display:flex;gap:14px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
-.lh-qr{width:140px;height:140px;flex:0 0 140px;border-radius:7px;border:1px solid var(--line);background:#fff;padding:3px}
+.lh-qr{width:140px;height:140px;flex:0 0 140px;border-radius:2px;border:.5px solid var(--line);background:#fff;padding:0}
 .lh-info{flex:1;min-width:0}
 .lh-title{display:block;font-size:14px;font-weight:700;color:var(--teal);line-height:1.4;margin-bottom:6px}
 .lh-desc{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:0 0 11px}
@@ -745,7 +745,8 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 /* 关于页分享卡内 WorkBuddy 邀请推广块（整块配色随四主题，二维码保留白底保扫码率） */
 .wb-inv{display:flex;gap:16px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;
   background:transparent;border:1px solid var(--line);border-radius:11px;color:var(--ink);box-sizing:border-box}
-.wb-inv-qr{width:108px;height:108px;flex:0 0 108px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:3px;box-sizing:border-box}
+.lh-share>.wb-inv{margin-top:0;margin-bottom:14px}
+.wb-inv-qr{width:108px;height:108px;flex:0 0 108px;background:#fff;border:.5px solid var(--line);border-radius:2px;padding:0;box-sizing:border-box;display:block;object-fit:contain}
 .wb-inv-body{flex:1;min-width:0}
 .wb-inv-ttl{display:block;font-size:16px;font-weight:800;color:var(--ink);line-height:1.4}
 .wb-inv-desc{font-size:12.5px;line-height:1.7;color:var(--ink-2);margin:5px 0 11px}
@@ -1002,18 +1003,18 @@ body[data-theme="night"] .hsh-dl-btns button.pri{color:var(--on-gold,#16211B)}
 </style>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
-<body data-theme="jade">
+<body data-theme="blossom">
 
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.4.0">V2.12.1</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.4.0">V2.12.9</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
+        <button data-t="blossom" class="on" type="button"><i style="background:#FBF1EF"></i>海棠</button>
         <button data-t="jade" type="button"><i style="background:#EEF7F2"></i>水绿</button>
         <button data-t="paper" type="button"><i style="background:#EDE0C4"></i>陈宣</button>
-        <button data-t="blossom" type="button"><i style="background:#FBF1EF"></i>海棠</button>
         <button data-t="night" type="button"><i style="background:#161E1A"></i>墨竹</button>
       </div>
     </div>
@@ -1094,7 +1095,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.1',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.9',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.4.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -1832,7 +1833,7 @@ function maybeShowInviteGuide() {
       <button class="wig-x" type="button" data-wig-close="dismissed" aria-label="关闭">×</button>
       <div class="sect"><h2>推广注册 WorkBuddy</h2><span class="sub">首次使用 · 可关闭</span></div>
       <div class="wb-inv" style="margin-top:10px">
-        <canvas id="wigQR" class="wb-inv-qr" width="220" height="220" aria-label="WorkBuddy 邀请二维码"></canvas>
+        <img id="wigQR" class="wb-inv-qr" src="img/qr-workbuddy-invite.png" alt="WorkBuddy 邀请二维码">
         <div class="wb-inv-body">
           <b class="wb-inv-ttl">WorkBuddy · 注册领 2000 积分</b>
           <p class="wb-inv-desc">我帮你，轻松搞定工作大小事。扫码或点按钮，用邀请链接注册即可。</p>
@@ -1849,20 +1850,6 @@ function maybeShowInviteGuide() {
   box.querySelectorAll('[data-wig-close]').forEach((el) => {
     el.addEventListener('click', () => closeInviteGuide(el.getAttribute('data-wig-close')));
   });
-  const qrc = document.getElementById('wigQR');
-  if (qrc && typeof qrcode === 'function') {
-    const c = qrc.getContext('2d');
-    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, qrc.width, qrc.height);
-    try {
-      const qr = qrcode(0, 'M');
-      qr.addData(WB_INVITE_LINK); qr.make();
-      const n = qr.getModuleCount(), qz = 4, cell = qrc.width / (n + qz * 2);
-      c.fillStyle = '#000000';
-      for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) {
-        if (qr.isDark(r, col)) c.fillRect((col + qz) * cell, (r + qz) * cell, cell + 0.35, cell + 0.35);
-      }
-    } catch (e) { /* 二维码画不出来也不影响按钮 */ }
-  }
 }
 
 /* 厂商回来的错误体是 JSON，直接怼进去会出现「。：{...}」这种双标点，
@@ -4338,7 +4325,7 @@ const A_FEATURES = [
   { t:'逆向反推需求书', w:'网页', d:'同一个拖拽框，反过来把包拆成需求书草稿：读 frontmatter、章节、references、scripts，缺什么就标什么。' },
   { t:'五步入门', w:'网页', d:'定要做什么 → 起名写说明 → 拆步骤配判据 → 说清不做什么 → 装进去体检。每步讲为什么、怎么做、最容易错在哪。' },
   { t:'全部 20 步', w:'网页', d:'九组菜单、编号 0—20，每步带「该看哪份」和「判据一句话」。不是流水线，是按手上东西挑一条。' },
-  { t:'四套主题', w:'网页', d:'水绿／陈宣／海棠／墨竹。对比度都在 WCAG AA 以上，选过就记住；分享链接可用 ?theme= 或 &t= 短码带主题，页级链接带 &p=页 与 #/页。' },
+  { t:'四套主题', w:'网页', d:'海棠（默认）／水绿／陈宣／墨竹。对比度都在 WCAG AA 以上，选过就记住；分享链接可用 ?theme= 或 &t= 短码带主题，页级链接带 &p=页 与 #/页。' },
   { t:'体检记录', w:'网页', d:'登录后体检结论存账号下，随时回看历史。不登录也能体检，只是记录不归到自己名下。' },
   { t:'开发全流程四件', w:'技能', d:'需求书定做什么、教材带你做出来、规范定做到什么程度、体检量成品站不站得住。四件独立又咬合。' },
   { t:'规范判据', w:'技能', d:'上游是《开发工程规范》V4.10.2，十九组清单的母本。这里的判断口径全部来自它，不另立标准。' },
@@ -5352,6 +5339,18 @@ function renderAbout() {
 
     <div class="sect"><h2>分享知薇技能精灵</h2><span class="sub">分享图 · 26 套文案 · 技能包</span></div>
     <div class="panel lh-share">
+      <div class="wb-inv">
+        <img id="wbInvQR" class="wb-inv-qr" src="img/qr-workbuddy-invite.png" alt="WorkBuddy 邀请二维码">
+        <div class="wb-inv-body">
+          <b class="wb-inv-ttl">WorkBuddy · 注册领 2000 积分</b>
+          <p class="wb-inv-desc">我帮你，轻松搞定工作大小事。扫码或点按钮，用邀请链接注册即可。</p>
+          <div class="wb-inv-acts">
+            <a class="wb-inv-go" href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener">用邀请链接注册 →</a>
+            <button type="button" class="wb-inv-cp" id="wbInvCopy">复制链接</button>
+          </div>
+          <p class="wb-inv-url">邀请链接：<a href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener">https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65</a></p>
+        </div>
+      </div>
       <div class="lh-card">
         <canvas id="lhShareQR" class="lh-qr" width="280" height="280" aria-label="知薇工坊网页版二维码"></canvas>
         <div class="lh-info">
@@ -5387,18 +5386,6 @@ function renderAbout() {
               <a class="alt" href="https://asktai.github.io/ZWJNZS/dl.html" target="_blank" rel="noopener">备用站 · GitHub</a>
             </div>
           </div>
-        </div>
-      </div>
-      <div class="wb-inv">
-        <canvas id="wbInvQR" class="wb-inv-qr" width="220" height="220" aria-label="WorkBuddy 邀请二维码"></canvas>
-        <div class="wb-inv-body">
-          <b class="wb-inv-ttl">WorkBuddy · 注册领 2000 积分</b>
-          <p class="wb-inv-desc">我帮你，轻松搞定工作大小事。扫码或点按钮，用邀请链接注册即可。</p>
-          <div class="wb-inv-acts">
-            <a class="wb-inv-go" href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener">用邀请链接注册 →</a>
-            <button type="button" class="wb-inv-cp" id="wbInvCopy">复制链接</button>
-          </div>
-          <p class="wb-inv-url">邀请链接：<a href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener">https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65</a></p>
         </div>
       </div>
     </div>
@@ -8918,7 +8905,7 @@ function paintANav() {
 }
 
 /* ── 分享：链接／系统分享／多规格分享图／二维码卡／PDF／打包／历史／文案 ──
- * 链接＝本站＋sharecode；非默认主题带 &t=（j/p/b/n），默认主题不带；旧 &theme= 全名仍认。
+ * 链接＝本站＋sharecode；非默认主题带 &t=（j/p/b/n），默认主题（海棠）不带；旧 &theme= 全名仍认。
  * 分享图按规格现画：方图 1:1、竖图 3:4、长图 9:16、A4 单；另有一张独立二维码卡。
  * 二维码用内联 qrcode-generator（MIT 许可），不联网；码永远纯白底青绿圆点码、静区 4 模块。
  * PDF 单页自写（A4，内嵌 A4 单的 JPEG）；「打印」走系统打印窗口，可在弹窗里存 PDF。
@@ -9023,7 +9010,7 @@ function scopeHint(p) {
 const SHARE_PAL = {
   jade:    { bg:'#EEF7F2', ink:'#2E2A25', sub:'#5B534A', card:'#FFFFFF', accent:'#4A7C74', on:'#FFFFFF', line:'#CFE0DA' },
   paper:   { bg:'#EDE0C4', ink:'#2E2A25', sub:'#5B534A', card:'#FFFDF8', accent:'#B8894A', on:'#FFFFFF', line:'#DCCBAA' },
-  blossom: { bg:'#FBF1EF', ink:'#2E2A25', sub:'#5B534A', card:'#FFFFFF', accent:'#4A7C74', on:'#FFFFFF', line:'#EBD6D2' },
+  blossom: { bg:'#FBF1EF', ink:'#2E2A25', sub:'#5B534A', card:'#FFFFFF', accent:'#B23A55', on:'#FFFFFF', line:'#EBD6D2' },
   night:   { bg:'#161E1A', ink:'#EDEFEA', sub:'#A9B8AE', card:'#1F2A24', accent:'#7FBF9A', on:'#10201A', line:'#2E3B34' },
 };
 /* 分享图色板：与推广页共用 PM_PALS 20 套。默认「主题色」跟随网页主题（保留原联动与 &t= 短码），其余色板可点选。 */
@@ -9049,14 +9036,14 @@ function rrect(ctx, x, y, w, h, r) {
   ctx.arcTo(x, y, x + w, y, r);
   ctx.closePath();
 }
-/* 分享图二维码：青绿圆点码＋圆角定位角＋中心「薇」字，与 img/qr-workshop.png 同款；
-   纠错 H 级，保证中心字遮挡下仍可识别；码色固定 #10989C，不随分享图色板变动。 */
-function shareQR(ctx, url, x, y, size) {
+/* 全站二维码统一款：青绿圆点码＋圆角定位角＋中心白底深海棠红「薇」字＋静区 1 模块极窄留白；
+   纠错 H 级，保证中心字遮挡下仍可识别；码色固定 #10989C，中心字色 #8E2944，不随主题或分享图色板变动。 */
+function shareQR(ctx, url, x, y, size, qz) {
   const qr = qrcode(0, 'H');
   qr.addData(url);
   qr.make();
   const n = qr.getModuleCount();
-  const qz = 4;                                   // 静区 4 模块
+  if (qz === undefined) qz = 1;                   // 全站统一静区 1 模块（极窄留白）；可显式传 4 放宽
   const cell = size / (n + qz * 2);
   const color = '#10989C';
   const dotR = cell * 0.5;                        // 圆点半径（相邻相切）
@@ -9083,10 +9070,10 @@ function shareQR(ctx, url, x, y, size) {
   };
   finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
   const box = cell * 9, cx = x + size / 2, cy = y + size / 2;
-  ctx.fillStyle = color;
+  ctx.fillStyle = '#FFFFFF';
   rrect(ctx, cx - box / 2, cy - box / 2, box, box, cell * 2); ctx.fill();
   ctx.font = '700 ' + Math.round(cell * 6.4) + 'px ' + SH_FONT;
-  ctx.fillStyle = '#FFFFFF';
+  ctx.fillStyle = '#8E2944';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('薇', cx, cy + cell * 0.3);
 }
@@ -9628,7 +9615,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.1'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.9'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.4.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -9778,7 +9765,7 @@ function sldClose() {
       c.fillStyle = P.onGrad; c.fillText(t, x + 26, y + 15);
       x += w + 16;
     }
-    var cy = 640, ch = 500;
+    var cy = 640, ch = 560;
     c.save(); c.shadowColor = 'rgba(0,0,0,.16)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
     rr(c, 84, cy, W - 168, ch, 32); c.fillStyle = P.cream; c.fill(); c.restore();
     c.fillStyle = P.accent; c.fillRect(140, cy + 58, 10, 52);
@@ -9790,23 +9777,23 @@ function sldClose() {
       '四包下载：.skill / .zip / 通用版 / 豆包插件'
     ];
     for(var j = 0; j < items.length; j++){
-      var iy = cy + 152 + j * 96;
+      var iy = cy + 150 + j * 100;
       c.fillStyle = P.tickBg; c.beginPath(); c.arc(164, iy + 22, 19, 0, Math.PI * 2); c.fill();
       c.strokeStyle = P.tickFg; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
       c.beginPath(); c.moveTo(155, iy + 22); c.lineTo(161, iy + 29); c.lineTo(174, iy + 15); c.stroke();
       c.fillStyle = P.cardText; c.font = F(700, 32); c.fillText(items[j], 208, iy);
     }
-    var qy = 1180, qh = 580;
+    var qy = 1248, qh = 420;
     c.save(); c.shadowColor = 'rgba(0,0,0,.18)'; c.shadowBlur = 30; c.shadowOffsetY = 10;
     rr(c, 84, qy, W - 168, qh, 32); c.fillStyle = P.qrBg; c.fill(); c.restore();
-    if(q){ c.fillStyle = P.qrBg; c.fillRect(140, qy + 56, 320, 320); c.drawImage(q, 140, qy + 56, 320, 320); }
-    c.fillStyle = P.accentDeep; c.font = F(900, 46); c.fillText('扫码即用', 516, qy + 74);
-    c.fillStyle = P.cardText; c.font = F(800, 36); c.fillText('无需下载安装', 516, qy + 140);
-    c.fillStyle = P.cardSub; c.font = F(500, 26); c.fillText('微信 / 浏览器扫一扫', 516, qy + 210);
-    c.fillStyle = P.cardSub; c.font = F(500, 26); c.fillText('直接打开网页版', 516, qy + 250);
-    c.strokeStyle = P.line; c.lineWidth = 2; c.beginPath(); c.moveTo(140, qy + 414); c.lineTo(W - 140, qy + 414); c.stroke();
+    if(q){ c.fillStyle = P.qrBg; c.fillRect(140, qy + 50, 240, 240); c.drawImage(q, 140, qy + 50, 240, 240); }
+    c.fillStyle = P.accentDeep; c.font = F(900, 46); c.fillText('扫码即用', 428, qy + 66);
+    c.fillStyle = P.cardText; c.font = F(800, 36); c.fillText('无需下载安装', 428, qy + 134);
+    c.fillStyle = P.cardSub; c.font = F(500, 26); c.fillText('微信 / 浏览器扫一扫', 428, qy + 202);
+    c.fillStyle = P.cardSub; c.font = F(500, 26); c.fillText('直接打开网页版', 428, qy + 242);
+    c.strokeStyle = P.line; c.lineWidth = 2; c.beginPath(); c.moveTo(140, qy + 322); c.lineTo(W - 140, qy + 322); c.stroke();
     c.textAlign = 'center'; c.fillStyle = P.cardMeta; c.font = F(400, 26);
-    c.fillText('固定地址：zhiwei-workshop.app.workbuddy.host', W / 2, qy + 446);
+    c.fillText('固定地址：zhiwei-workshop.app.workbuddy.host', W / 2, qy + 350);
     c.fillStyle = P.gradSub; c.font = F(500, 26);
     c.fillText('知薇工坊  ·  网页版 ' + ver() + '  ｜  基于技能内核 ' + kernelVer(), W / 2, 1810);
     c.fillStyle = P.gradTop; c.font = F(700, 24);
@@ -10756,7 +10743,7 @@ function bindAboutShareCard() {
   const qrCv = document.getElementById('lhShareQR');
   if (qrCv) {
     const c = qrCv.getContext('2d'); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, qrCv.width, qrCv.height);
-    try { shareQR(c, SHARE_BASE, 4, 4, qrCv.width - 8); } catch (e) {}
+    try { shareQR(c, SHARE_BASE, 0, 0, qrCv.width, 1); } catch (e) {}
   }
   const mk = document.getElementById('lhMakeImg');
   if (mk) mk.onclick = () => { location.hash = '#/share'; };
@@ -10764,26 +10751,9 @@ function bindAboutShareCard() {
   if (cp) cp.onclick = () => { location.hash = '#/share'; };
   const zp = document.getElementById('lhZip');
   if (zp) zp.onclick = () => { location.hash = '#/share'; };
-  // WorkBuddy 邀请推广：黑白方块二维码（照截图）＋复制邀请链接
+  // WorkBuddy 邀请推广：官方原版二维码 PNG＋复制邀请链接
   const wbLink = document.querySelector('.wb-inv-go');
   const wbUrl = wbLink ? wbLink.href : 'https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65';
-  const wbQr = document.getElementById('wbInvQR');
-  if (wbQr && typeof qrcode === 'function') {
-    const c = wbQr.getContext('2d');
-    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, wbQr.width, wbQr.height);
-    try {
-      const qr = qrcode(0, 'M');
-      qr.addData(wbUrl); qr.make();
-      const n = qr.getModuleCount(), qz = 4;
-      const cell = wbQr.width / (n + qz * 2);
-      c.fillStyle = '#000000';
-      for (let r = 0; r < n; r++) {
-        for (let col = 0; col < n; col++) {
-          if (qr.isDark(r, col)) c.fillRect((col + qz) * cell, (r + qz) * cell, cell + 0.35, cell + 0.35);
-        }
-      }
-    } catch (e) {}
-  }
   const wbCp = document.getElementById('wbInvCopy');
   if (wbCp) wbCp.onclick = () => copyText(wbUrl, wbCp);
 }
@@ -11032,7 +11002,7 @@ function route() {
 
 /* ── 主题皮肤：四套＝三套取自 K7 色卡库 ＋ 一套自调深色（墨竹） ── */
 const THEME_KEY = 'zw_theme';
-const THEMES = ['jade', 'paper', 'blossom', 'night'];   // 首位＝默认
+const THEMES = ['blossom', 'jade', 'paper', 'night'];   // 首位＝默认（海棠）
 const THEME_BG = { paper: '#EDE0C4', jade: '#EEF7F2', blossom: '#FBF1EF', night: '#161E1A' };
 function setTheme(t) {
   if (!THEMES.includes(t)) t = THEMES[0];          // localStorage 里残留旧名（如 palace）时回落
