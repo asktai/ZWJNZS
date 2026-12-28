@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.12';
+  var BUILD = '2.12.17';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -634,8 +634,12 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .qrgrid.four{grid-template-columns:repeat(4,1fr);gap:8px}
 @media(max-width:430px){ .qrgrid.four{grid-template-columns:repeat(4,1fr);gap:6px} .qrgrid.four .qrbox{padding:8px 4px} .qrgrid.four .qrbox b{font-size:11px} .qrgrid.four .qrbox span{font-size:10.5px} }
 .qrbox{text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--field)}
-.qrbox img{display:block;width:100%;max-width:180px;height:auto;margin:0 auto;border-radius:2px;border:.5px solid var(--line);background:#fff;padding:0}
+.qrbox img,.qrbox canvas.qr-canvas{display:block;width:100%;max-width:180px;height:auto;margin:0 auto;border-radius:2px;border:.5px solid var(--line);background:#fff;padding:0}
 .qrbox b{display:block;font-size:13px;margin-top:8px}
+.qrbox .qr-codes{display:flex;justify-content:center;align-items:flex-start;gap:10px}
+.qrbox .qr-code-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.qrbox .qr-code-item>canvas.qr-canvas,.qrbox .qr-code-item>img{width:100%;max-width:100px;height:auto}
+.qrbox .qr-code-cap{font-size:10.5px;font-weight:800;color:var(--ink-3);line-height:1.2}
 .qrbox span{display:block;font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:2px}
 .promo-figure{margin-top:16px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--field)}
 .promo-fig-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line)}
@@ -742,6 +746,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .lh-dl-ttl{font-size:13.5px;font-weight:800;color:var(--teal);line-height:1.5;margin-bottom:2px}
 .lh-dl .hint{margin:0 0 8px}
 .lh-dl .qrgrid{margin-top:0}
+.lh-dl .qrbox span{font-size:10.5px}
 /* 关于页分享卡内 WorkBuddy 邀请推广块（整块配色随四主题，二维码保留白底保扫码率） */
 .wb-inv{display:flex;gap:16px;align-items:center;width:100%;margin-top:14px;padding:14px 16px;
   background:transparent;border:1px solid var(--line);border-radius:11px;color:var(--ink);box-sizing:border-box}
@@ -999,7 +1004,16 @@ body[data-theme="night"] .hsh-dl-btns button.pri{color:var(--on-gold,#16211B)}
 .theme-sw{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:9px 6px;cursor:pointer;font:inherit;font-size:12px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .theme-sw.on{border-color:var(--teal);background:var(--teal-soft);color:var(--gold-deep);font-weight:700}
 .theme-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px}
-@media(max-width:430px){.me-fields{grid-template-columns:1fr}.me-card{padding:13px}.theme-grid{gap:6px}.me-qr-canvas{width:116px;height:116px}}
+.me-lang-row{padding:10px 0 2px;border-top:1px solid var(--line)}
+.me-lang-label{font-size:12.5px;color:var(--ink-2);margin-bottom:7px}
+.me-lang-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.me-lang-opt{position:relative;appearance:none;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:9px;padding:8px 6px;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.me-lang-opt b{font-size:12.5px;font-weight:700}
+.me-lang-opt em{font-size:10px;font-style:normal;color:var(--ink-3);letter-spacing:.3px}
+.me-lang-opt.on{border-color:var(--teal);background:var(--teal-soft);color:var(--gold-deep)}
+.me-lang-opt.on em{color:var(--gold-deep)}
+.me-lang-opt.on::after{content:'✓';position:absolute;top:4px;right:6px;font-size:10px;font-weight:800;color:var(--gold-deep)}
+@media(max-width:430px){.me-fields{grid-template-columns:1fr}.me-card{padding:13px}.theme-grid{gap:6px}.me-qr-canvas{width:116px;height:116px}.me-lang-opts{gap:5px}.me-lang-opt{padding:7px 3px}.me-lang-opt b{font-size:11.5px}.me-lang-opt em{font-size:9px}}
 </style>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
@@ -1008,7 +1022,7 @@ body[data-theme="night"] .hsh-dl-btns button.pri{color:var(--on-gold,#16211B)}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.5.0">V2.12.12</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.5.0">V2.12.17</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1095,7 +1109,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.12',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.17',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.5.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -5369,18 +5383,18 @@ function renderAbout() {
         <p class="hint">网页版扫了就能用，不装东西；技能包扫码下载，装进 WorkBuddy 或支持技能的平台。</p>
         <div class="qrgrid">
           <div class="qrbox">
-            <img src="img/qr-workshop.png" alt="工坊二维码">
+            <div class="qr-codes"><div class="qr-code-item"><canvas class="qr-canvas" id="qrWebCanvas" width="900" height="900" role="img" aria-label="工坊二维码"></canvas><span class="qr-code-cap">主站</span></div><div class="qr-code-item"><img src="img/qr-workshop-bak.png" alt="备用站网页版二维码"><span class="qr-code-cap">备用站</span></div></div>
             <b>网页版</b>
-            <span>打开工坊，在线用<br>可存为书签</span>
+            <span>打开工坊，在线用 可存为书签</span>
             <div class="qlinks">
               <a href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">点击访问主站</a>
               <a class="alt" href="https://asktai.github.io/ZWJNZS/" target="_blank" rel="noopener">备用站 · GitHub</a>
             </div>
           </div>
           <div class="qrbox">
-            <img src="img/qr-download.png" alt="下载页二维码">
+            <div class="qr-codes"><div class="qr-code-item"><canvas class="qr-canvas" id="qrDlCanvas" width="900" height="900" role="img" aria-label="下载页二维码"></canvas><span class="qr-code-cap">主站</span></div><div class="qr-code-item"><img src="img/qr-download-bak.png" alt="备用站下载页二维码"><span class="qr-code-cap">备用站</span></div></div>
             <b>技能包</b>
-            <span>装进 WorkBuddy 后说「知薇」<br>别的平台用通用版 zip</span>
+            <span>装进 WorkBuddy 后说「知薇」 别的平台用通用版 zip</span>
             <div class="qlinks">
               <a href="https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26" target="_blank" rel="noopener">点击访问主站</a>
               <a class="alt" href="https://asktai.github.io/ZWJNZS/dl.html" target="_blank" rel="noopener">备用站 · GitHub</a>
@@ -9038,6 +9052,29 @@ function rrect(ctx, x, y, w, h, r) {
 }
 /* 全站二维码统一款：青绿圆点码＋圆角定位角＋中心白底深海棠红「薇」字＋静区 1 模块极窄留白；
    纠错 H 级，保证中心字遮挡下仍可识别；码色固定 #10989C，中心字色 #8E2944，不随主题或分享图色板变动。 */
+/* 七彩圆点码：红橙紫绿青蓝渐变骨架＋左上定位角随四主题，中心块按整图固定比例（25% 白底＋17.5% 海棠红「薇」，不随模块数缩放）；技能包码（dl.html）走暖橙→紫→玫红渐变 */
+const QR_THEME = {
+  blossom: { center:'#B23A55', on:'#FFFFFF', finder1:'#D92B2B' },
+  jade:    { center:'#44765C', on:'#FFFFFF', finder1:'#2E9E5B' },
+  paper:   { center:'#5F6B4A', on:'#FFFFFF', finder1:'#C25E1A' },
+  night:   { center:'#57C99E', on:'#10201A', finder1:'#E85D4A' }
+};
+const QR_RAINBOW = ['#D92B2B','#E86A00','#8E24AA','#2E9E5B','#10989C','#1E64D8'];
+const QR_SKILL   = ['#F07C00','#F05A28','#D92B5B','#B2208A','#8E24AA','#6A1B9A'];
+function qrHexRgb(h) {
+  h = String(h).replace('#','');
+  return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+}
+function qrGrad(stops, t) {
+  t = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+  const i = Math.min(stops.length - 2, Math.floor(t)), f = t - i;
+  const a = qrHexRgb(stops[i]), b = qrHexRgb(stops[i + 1]);
+  return 'rgb(' + a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(',') + ')';
+}
+function qrTheme() {
+  const t = (document.body && document.body.getAttribute('data-theme')) || (typeof shareTheme === 'function' ? shareTheme() : 'blossom');
+  return QR_THEME[t] || QR_THEME.blossom;
+}
 function shareQR(ctx, url, x, y, size, qz) {
   const qr = qrcode(0, 'H');
   qr.addData(url);
@@ -9045,7 +9082,10 @@ function shareQR(ctx, url, x, y, size, qz) {
   const n = qr.getModuleCount();
   if (qz === undefined) qz = 1;                   // 全站统一静区 1 模块（极窄留白）；可显式传 4 放宽
   const cell = size / (n + qz * 2);
-  const color = '#10989C';
+  const isSkill = /dl\.html/i.test(String(url || ''));
+  const stops = isSkill ? QR_SKILL : QR_RAINBOW;
+  const th = qrTheme();
+  const finders = [th.finder1, isSkill ? '#8E24AA' : '#1E64D8', isSkill ? '#D92B5B' : '#2E9E5B'];
   const dotR = cell * 0.5;                        // 圆点半径（相邻相切）
   const dot = (c, r) => {
     ctx.beginPath();
@@ -9054,28 +9094,36 @@ function shareQR(ctx, url, x, y, size, qz) {
   };
   ctx.fillStyle = '#FFFFFF';
   ctx.fillRect(x, y, size, size);
-  ctx.fillStyle = color;
   const inFinder = (r, c) => (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
-      if (qr.isDark(r, c) && !inFinder(r, c)) dot(c, r);
+      if (qr.isDark(r, c) && !inFinder(r, c)) {
+        ctx.fillStyle = qrGrad(stops, (0.62 * c + 0.38 * r) / (n - 1));
+        dot(c, r);
+      }
     }
   }
-  const finder = (r0, c0) => {
+  const finder = (r0, c0, color) => {
     const fx = x + (c0 + qz) * cell, fy = y + (r0 + qz) * cell, fs = 7 * cell;
     ctx.strokeStyle = color; ctx.lineWidth = cell;
     rrect(ctx, fx + cell / 2, fy + cell / 2, fs - cell, fs - cell, cell * 0.4); ctx.stroke();
     ctx.fillStyle = color;
     rrect(ctx, fx + 2 * cell, fy + 2 * cell, 3 * cell, 3 * cell, cell * 0.24); ctx.fill();
   };
-  finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
-  const box = cell * 9, cx = x + size / 2, cy = y + size / 2;
-  ctx.fillStyle = '#FFFFFF';
-  rrect(ctx, cx - box / 2, cy - box / 2, box, box, cell * 2); ctx.fill();
-  ctx.font = '700 ' + Math.round(cell * 6.4) + 'px ' + SH_FONT;
-  ctx.fillStyle = '#8E2944';
+  finder(0, 0, finders[0]); finder(0, n - 7, finders[1]); finder(n - 7, 0, finders[2]);
+  const box = size * 0.25, cx = x + size / 2, cy = y + size / 2;
+  rrect(ctx, cx - box / 2, cy - box / 2, box, box, size * 0.05);
+  ctx.fillStyle = '#FFFFFF'; ctx.fill();
+  ctx.strokeStyle = '#EAC7D0'; ctx.lineWidth = size * 0.004; ctx.stroke();
+  ctx.font = '700 ' + Math.round(size * 0.175) + 'px ' + SH_FONT;
+  ctx.fillStyle = '#B23A55';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText('薇', cx, cy + cell * 0.3);
+  ctx.fillText('薇', cx, cy + size * 0.008);
+}
+function drawAboutQRs() {
+  const web = document.getElementById('qrWebCanvas'), dl = document.getElementById('qrDlCanvas');
+  if (web && typeof shareQR === 'function') shareQR(web.getContext('2d'), 'https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26', 0, 0, web.width);
+  if (dl && typeof shareQR === 'function') shareQR(dl.getContext('2d'), 'https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26', 0, 0, dl.width);
 }
 function shCard(ctx, P, x, y, w, h, r) {
   ctx.fillStyle = P.card; rrect(ctx, x, y, w, h, r); ctx.fill();
@@ -9615,7 +9663,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.12'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.17'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.5.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -10882,6 +10930,14 @@ function renderMeTab() {
       <section class="me-card"><h2>外观与关于 <span class="m-badge">四主题</span></h2>
         <p class="desc">主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）。</p>
         <div class="theme-grid">${themeBtns}</div>
+        <div class="me-lang-row no-tr">
+          <div class="me-lang-label">界面语言</div>
+          <div class="me-lang-opts">
+            <button type="button" class="me-lang-opt${LANG === 'zh' ? ' on' : ''}" data-me-lang="zh"><b>简体中文</b><em>ZH-CN</em></button>
+            <button type="button" class="me-lang-opt${LANG === 'hant' ? ' on' : ''}" data-me-lang="hant"><b>繁體中文</b><em>ZH-Hant</em></button>
+            <button type="button" class="me-lang-opt${LANG === 'en' ? ' on' : ''}" data-me-lang="en"><b>English</b><em>EN</em></button>
+          </div>
+        </div>
         <div class="me-kv"><span>版本</span><b>网页版 ${esc(APP_INFO.webVer)} ｜ 基于技能内核 ${esc(APP_INFO.version)}</b></div>
         <div class="me-kv"><span>内核</span><b>知薇技能精灵 · guided-skill-writing</b></div>
         <div class="me-kv"><span>额度</span><b>匿名本机每日 ${ANON_DAILY_MAX} 次 · 登录每账号每日 ${CLOUD_DAILY_MAX} 次 · 自带 Key 不限次</b></div>
@@ -10890,6 +10946,7 @@ function renderMeTab() {
     </div>
   `);
   bindMeTab();
+  applyLang();
 }
 function bindMeTab() {
   const say = (html) => { const el = $('#meAiMsg'); if (el) el.innerHTML = html; };
@@ -10923,6 +10980,9 @@ function bindMeTab() {
   };
   document.querySelectorAll('[data-me-theme]').forEach((b) => {
     b.onclick = () => { setTheme(b.getAttribute('data-me-theme')); renderMeTab(); };
+  });
+  document.querySelectorAll('[data-me-lang]').forEach((b) => {
+    b.onclick = () => { setLang(b.getAttribute('data-me-lang')); renderMeTab(); };
   });
   document.querySelectorAll('[data-me-act]').forEach((b) => {
     b.onclick = async () => {
@@ -10999,6 +11059,216 @@ function route() {
   /* 手机端「更多」承载这些页：进这些页时让「更多」格也高亮，不再六格都不亮 */
   const mb = $('#moreBtn');
   if (mb) mb.classList.toggle('on', ['learn','design','promo','teach','store','ainav','about'].indexOf(name) >= 0);
+  applyLang();
+}
+
+/* ── 界面语言：简 / 繁 / EN（照搬知薇法律调查助手 DOM 文本转换结构） ──
+ * 状态存 localStorage zw_lang，三页共用；分享链接不带语言参数。
+ * 繁体逐字映射表 LANG_T2 按样板线上留空（简 / 繁 / EN 结构与样板一致，英文按工坊三页文案补词表）。
+ */
+const LANG_KEY = 'zw_lang';
+function normLang(e) {
+  e = String(e || '').toLowerCase();
+  return e === 'hant' || e === 'zh-hant' || e === 'tw' ? 'hant' : e === 'en' ? 'en' : 'zh';
+}
+let LANG = 'zh';
+try { LANG = normLang(localStorage.getItem(LANG_KEY)); } catch (e) {}
+const LANG_T2 = '';   // 简繁逐字映射表：与样板线上配置一致留空
+let LANG_T2_MAP = null;
+function langT2Map() {
+  if (!LANG_T2_MAP) {
+    LANG_T2_MAP = {};
+    String(LANG_T2 || '').split('|').forEach((x) => { if (x.length >= 2) LANG_T2_MAP[x.charAt(0)] = x.slice(1); });
+  }
+  return LANG_T2_MAP;
+}
+function langHant(t) {
+  const m = langT2Map();
+  let out = '', s = String(t == null ? '' : t);
+  for (let i = 0; i < s.length; i++) { const c = s.charAt(i); out += m[c] || c; }
+  return out;
+}
+const LANG_EN = {
+  "知薇工坊·知薇技能精灵":"Zhiwei Workshop · Zhiwei Skill Genie",
+  "知薇技能精灵":"Zhiwei Skill Genie",
+  "知薇工坊":"Zhiwei Workshop",
+  "网页自身版本；判据取自技能本体 V16.5.0":"Web version; based on skill kernel V16.5.0",
+  "主题皮肤":"Theme","界面语言":"Language","语言（简 / 繁 / 英）":"Language (Simplified / Traditional / EN)",
+  "主题":"Theme","海棠":"Blossom","水绿":"Jade","陈宣":"Paper","墨竹":"Ink Bamboo",
+  "登录":"Sign in","退出登录":"Sign out","用 WorkBuddy 账号登录":"Sign in with WorkBuddy",
+  "分享给朋友":"Share with friends","分享":"Share",
+  "问AI":"Ask AI","挖需求":"Discover","写技能":"Build","体检":"Check","我的":"Me","更多":"More",
+  "学做":"Learn","设计":"Design","推广":"Promo","教程":"Guide","归档":"Archive","AI导航":"AI Directory","关于":"About",
+  "回首页":"Home","回到首页":"Back to home",
+  "账号与本机记录":"Account & Local Data","已登录":"Signed in","未登录":"Signed out",
+  "主题、模型 Key、每日 AI 计数与当前设置存在本机浏览器，换设备不带走；体检结论按账号隔离存在云端。":"Theme, API key, daily AI count and settings stay in this browser; check results are stored in the cloud per account.",
+  "WorkBuddy 账号":"WorkBuddy account","未登录（可用匿名免费体验）":"Not signed in (anonymous free trial available)",
+  "今日免费额度":"Free quota today","今日免费还剩":"Free left today","当前模型通道":"Model channel",
+  "你的 Key，不限次":"(your key, unlimited)","免费通道":"Free channel",
+  "去体检 · 看记录":"Run check · History","去归档":"Open archive","清空本机记录":"Clear local data",
+  "清空只动本机分享历史与临时草稿；主题、API 配置与今日额度不动，已分享出去的链接也不受影响。":"Clearing only removes local share history and drafts; theme, API settings, today's quota and shared links are untouched.",
+  "AI 模型接入 · 配置我的 API":"AI Model · Configure My API","已配置":"Configured","未配置":"Not configured",
+  "未登录每人每天本机免费 5 次，登录每账号每天免费 20 次；配自己的 OpenAI 兼容模型免登录、不限次。凭证只存本机，测试连接由服务端透传、不落盘。":"Anonymous: 5 free runs/day on this device; signed in: 20/day per account. Bring your own OpenAI-compatible model for unlimited use without signing in. Credentials stay local; connection test is proxied and never stored.",
+  "接口地址（Base URL）":"Base URL","模型名称":"Model name","API Key":"API Key",
+  "仅保存在本机 localStorage；要看图请填多模态模型":"Stored only in local localStorage; use a multimodal model for image input",
+  "温度（0–1，越低越严谨）":"Temperature (0–1, lower is stricter)","超时（秒，5–60）":"Timeout (s, 5–60)",
+  "附加系统提示词（可选，追加到每次 AI 调用）":"Extra system prompt (optional, appended to every AI call)",
+  "如：仅依据给定文本作答，标注待核实项，不臆造事实":"e.g. Answer only from the given text; flag items to verify; do not invent facts",
+  "保存并启用":"Save & enable","测试连接":"Test connection","清除":"Clear",
+  "已启用你的 API：":"Your API is active:","测试中…":"Testing…",
+  "接口地址、模型名称、API Key 三项都要填。":"Base URL, model name and API Key are all required.",
+  "接口地址要以 http:// 或 https:// 开头。":"Base URL must start with http:// or https://",
+  "先填齐三项再测。":"Fill in all three fields first.",
+  "正在发一个只要 1 个 token 的最小请求…":"Sending a minimal 1-token request…",
+  "连得通：Key、端点、跨域都没问题。点「保存并启用」即可。":"Connected: key, endpoint and CORS all work. Click Save & enable.",
+  "已改用免费通道":"Switched back to the free channel",
+  "固定入口":"Permanent Entry","地址固定":"Fixed URL",
+  "这是对外发布的正式入口。以后版本迭代、重新发布，这个地址和二维码都不变，已经发出去的码继续扫得开。":"This is the official public entry. The URL and QR code stay unchanged across releases, so shared codes keep working.",
+  "知薇工坊固定入口二维码":"QR code for Zhiwei Workshop permanent entry",
+  "微信扫一扫，直接打开":"Scan with WeChat to open","复制链接":"Copy link","保存二维码":"Save QR code","打开分享页":"Open share page",
+  "外观与关于":"Appearance & About","四主题":"4 themes",
+  "主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）。":"The theme applies to the page and exported share cards / posters / reports.",
+  "版本":"Version","网页版":"Web version","网页版 ":"Web version ","网页版，":"Web version, ","基于技能内核":"Based on skill kernel","内核":"Kernel","额度":"Quota",
+  "匿名本机每日 5 次 · 登录每账号每日 20 次 · 自带 Key 不限次":"Anonymous 5/day on device · Signed in 20/day per account · Own key unlimited",
+  "问 AI、AI 向导、机械体检审读共用免费额度；不上传、不追踪，查询与配置默认只在本机。":"Ask AI, AI guide and checklist review share the free quota; nothing is uploaded or tracked, queries and settings stay local by default.",
+  "简体中文":"Simplified Chinese","繁體中文":"Traditional Chinese","English":"English",
+  "下载 · 知薇技能精灵技能包（V16.5.0）":"Download · Zhiwei Skill Genie Package (V16.5.0)",
+  "知薇技能精灵 · 下载页":"Zhiwei Skill Genie · Download","← 主页":"← Home",
+  "← 返回知薇工坊主页":"← Back to Zhiwei Workshop","← 返回知薇工坊主页，直接做技能":"← Back to Workshop to build skills",
+  "微信里下不了文件。":"Files cannot be downloaded inside WeChat.",
+  "点右上角「⋯」→「在浏览器打开」，再点下面的按钮即可。地址会自动带过去。":"Tap ⋯ → Open in Browser, then tap a download button below. The URL carries over automatically.",
+  "最新版技能包":"Latest skill package",
+  "需求书、教材、规范、体检四件咬合，把「想做一个工具」变成「做出来了，而且站得住」":"PRD, tutorial, spec and check work together to turn an idea into a working, solid tool",
+  "分享本页 · 发给朋友":"Share this page · Send to friends","网页在线版 · 免安装":"Web app · No install",
+  "直接打开网页版，做技能、写规范":"Open the web app to build skills and specs",
+  "一键导入 · .skill":"One-click import · .skill","下载技能包":"Download package",
+  "WorkBuddy 版 · .zip":"WorkBuddy edition · .zip","通用版 · 不含同名 .skill":"Universal edition · no .skill file",
+  "下载通用版 zip":"Download universal zip","只允许放一个文件的环境用这个":"For environments that allow only one file",
+  "平铺根目录版 · 千问 / 豆包技能 / KIMI":"Flat root edition · Qwen / Doubao Skill / KIMI",
+  "下载平铺版 zip":"Download flat zip","ZIP 根目录直接见 SKILL.md":"SKILL.md sits directly at the ZIP root",
+  "豆包插件版 · .zip":"Doubao plugin edition · .zip","下载豆包插件 zip":"Download Doubao plugin zip",
+  "豆包插件形态（plugin.json ＋ skills/）":"Doubao plugin layout (plugin.json + skills/)",
+  "安卓版 · 预留位":"Android edition · Reserved","安卓 App V1.0.0":"Android App V1.0.0",
+  "敬请期待 · 先用网页在线版":"Coming soon · Use the web app for now",
+  "前三个文件内容一模一样":"The first three files are byte-for-byte identical",
+  "，只是扩展名与用途不同。":", only the extension and use case differ.",
+  "与通用版同内容、只去掉 ZIP 外层":"Same content as Universal, without the outer ZIP folder",
+  "目录，供千问／豆包技能／KIMI 上传；":"folder, for uploading to Qwen / Doubao Skill / KIMI;",
+  "按官方 plugin.json＋skills/ 结构另出。":"Built separately in the official plugin.json + skills/ layout.",
+  "保存到本地时自动用上面的":"Saved locally with the official Chinese name above","中文正式包名":"official Chinese package name",
+  "；若从 GitHub Release 下载（附件名受平台限制为英文），对应中文名即本页所列五个。":"; GitHub Release attachments use English names due to platform limits, mapped to the five Chinese names listed here.",
+  "按钮永远是":"Buttons always serve the","最新版":"latest version","，地址不会变——":", the URL never changes —",
+  "收藏本页即可":"just bookmark this page","，以后不用再找码。":"and you will never need to hunt for the code again.",
+  "安装方法":"How to install","：把它直接拖进 WorkBuddy 窗口，或放进技能目录。":": drag it into the WorkBuddy window, or place it in the skills folder.",
+  "主包 .zip":"Main .zip","：解压后应得到一个名为":": unzip to get a folder named",
+  "的文件夹，在 WorkBuddy 里「本地导入」该文件夹。":"then use Local Import in WorkBuddy on that folder.",
+  "通用版 .zip":"Universal .zip","一行改为英文":"line changed to English",
+  "，适配只接受英文技能名的平台；解压后导入":"for platforms that require English skill names; unzip and import",
+  "文件夹（如 Kimi Code CLI 放":"folder (for Kimi Code CLI, put it under",
+  "平铺根目录版 .zip":"Flat root .zip",
+  "：给千问办公「扩展 → 技能 → 上传技能」、千问 AI 平台自定义 Skill、豆包开放平台「技能」形态或 KIMI 网页／桌面端上传；ZIP 根目录直接是":": upload to Qwen Office (Extensions → Skills → Upload), Qwen AI custom Skill, Doubao open platform Skills, or KIMI web/desktop; SKILL.md is directly at the ZIP root",
+  "别解压后重套文件夹":"Do not unzip and re-wrap in a folder",
+  "豆包插件 .zip":"Doubao plugin .zip","：给豆包开放平台的「插件」形态上传；包内是":": upload to the Plugin section of Doubao open platform; contains",
+  "装完后说一句「知薇知薇，帮我做个技能」或「体检这个包」，它就会接上。":"After installing, say \"Zhiwei, help me build a skill\" or \"Check this package\" to start.",
+  "在微信里？先切浏览器":"In WeChat? Switch to a browser",
+  "微信内置浏览器不允许直接下载":"WeChat's built-in browser blocks direct downloads of",
+  "——这不是本页的问题，是微信的限制，绕不过去。":"— this is a WeChat restriction, not a page issue, and cannot be bypassed.",
+  "在浏览器里点同一个下载按钮":"Tap the same download button in the browser",
+  "切过去之后就不会再弹这个提示，直接能下。":"Once switched, this notice will not appear and downloads work directly.",
+  "我知道了":"Got it","知道了":"Got it","复制本页链接（发到电脑用）":"Copy this page link (for desktop)",
+  "本页地址固定，换版本不换链接 · 技能包日期 2026-12-25 · 本页不收集任何信息":"Fixed URL, same link across versions · package date 2026-12-25 · no data collected",
+  "微信里下不了，先切浏览器":"Downloads blocked in WeChat — switch to a browser",
+  "选「":"Select \"","在浏览器打开":"Open in Browser","」":"\"",
+  "安卓版 V1.0.0 敬请期待":"Android V1.0.0 coming soon",
+  "安卓 App 正在开发中，这里先预留入口。现在可打开免安装的网页在线版，做技能、写规范一样用。":"The Android app is in development; this slot is reserved. Use the no-install web app for now.",
+  "打开网页在线版":"Open web app",
+  "推广注册 WorkBuddy · 知薇技能精灵":"Invite to WorkBuddy · Zhiwei Skill Genie",
+  "推广注册 WorkBuddy":"Invite friends to WorkBuddy","← 返回知薇工坊":"← Back to Zhiwei Workshop",
+  "换主题":"Switch theme","WorkBuddy 邀请注册":"WorkBuddy invite",
+  "取自知薇技能精灵 · 关于页分享卡":"From Zhiwei Skill Genie · About share card",
+  "WorkBuddy · 注册领 2000 积分":"WorkBuddy · Get 2,000 credits on signup",
+  "我帮你，轻松搞定工作大小事。扫码或点按钮，用邀请链接注册即可。":"I help you get work done easily. Scan the QR or tap the button to sign up with the invite link.",
+  "用邀请链接注册 →":"Sign up with invite link →","邀请链接：":"Invite link:",
+  "扫码与按钮指向同一条邀请链接；注册完成后回到知薇工坊，登录即可使用免费 AI 额度。":"The QR and button point to the same invite link; after signing up, return to Zhiwei Workshop and sign in for free AI quota.",
+  "回到知薇工坊主页":"Back to Zhiwei Workshop"
+};
+const LANG_EN_KEYS = Object.keys(LANG_EN).sort((a, b) => b.length - a.length);
+function langEn(e) {
+  if (!e || !/[\u4e00-\u9fff]/.test(e)) return e;
+  const t = String(e).trim();
+  if (LANG_EN[t]) return String(e).replace(t, LANG_EN[t]);
+  let a = String(e);
+  for (let i = 0; i < LANG_EN_KEYS.length; i++) {
+    const s = LANG_EN_KEYS[i];
+    if (s.length >= 4 && a.indexOf(s) !== -1) a = a.split(s).join(LANG_EN[s]);
+  }
+  return a;
+}
+function langWalk(root) {
+  if (!root || LANG === 'zh') return;
+  const fn = LANG === 'hant' ? langHant : langEn;
+  try {
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), nodes = [];
+    for (let n; n = tw.nextNode();) nodes.push(n);
+    nodes.forEach((n) => {
+      const p = n.parentNode;
+      if (p && p.nodeName !== 'SCRIPT' && p.nodeName !== 'STYLE' && p.nodeName !== 'TEXTAREA' &&
+          (!p.closest || !p.closest('.no-tr,[data-no-tr]'))) {
+        const o = n.nodeValue, v = fn(o);
+        if (v !== o) n.nodeValue = v;
+      }
+    });
+    const els = root.querySelectorAll ? root.querySelectorAll('[placeholder],[aria-label],[title]') : [];
+    Array.prototype.forEach.call(els, (el) => {
+      ['placeholder', 'aria-label', 'title'].forEach((a) => {
+        const o = el.getAttribute(a);
+        if (o && !el.closest('.no-tr,[data-no-tr]')) { const v = fn(o); if (v !== o) el.setAttribute(a, v); }
+      });
+    });
+  } catch (e) {}
+}
+const LANG_SHELL_ORIG = [], LANG_SHELL_ATTR = [];
+function applyLang() {
+  document.documentElement.setAttribute('lang', LANG === 'en' ? 'en' : LANG === 'hant' ? 'zh-Hant' : 'zh-CN');
+  if (!LANG_SHELL_ORIG.length) {
+    try {
+      ['header.topbar', '.tabbar'].forEach((sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return;
+        const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+        for (let n; n = tw.nextNode();) {
+          if (n.nodeValue && n.nodeValue.trim() && (!n.parentNode.closest || !n.parentNode.closest('.no-tr,[data-no-tr]'))) {
+            n._orig = n.nodeValue; LANG_SHELL_ORIG.push(n);
+          }
+        }
+        Array.prototype.forEach.call(el.querySelectorAll('[placeholder],[aria-label],[title]'), (a) => {
+          const o = {};
+          ['placeholder', 'aria-label', 'title'].forEach((k) => { const v = a.getAttribute(k); if (v) o[k] = v; });
+          if (Object.keys(o).length) { a._origLangAttr = o; LANG_SHELL_ATTR.push(a); }
+        });
+      });
+    } catch (e) {}
+  }
+  LANG_SHELL_ORIG.forEach((n) => { if (n._orig != null) n.nodeValue = n._orig; });
+  LANG_SHELL_ATTR.forEach((a) => { const o = a._origLangAttr; if (o) Object.keys(o).forEach((k) => a.setAttribute(k, o[k])); });
+  if (LANG !== 'zh') langWalk(document.body);
+  document.querySelectorAll('[data-me-lang]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-me-lang') === LANG));
+}
+function setLang(v) {
+  LANG = normLang(v);
+  try { localStorage.setItem(LANG_KEY, LANG); } catch (e) {}
+  applyLang();
+}
+/* 弹层与页内动态块 newNode 插入后补翻译（只监听 childList，文本替换不会回环触发） */
+if (typeof MutationObserver !== 'undefined') {
+  new MutationObserver((records) => {
+    if (LANG === 'zh') return;
+    records.forEach((r) => {
+      Array.prototype.forEach.call(r.addedNodes, (n) => {
+        if (n.nodeType === 1 && (!n.closest || !n.closest('.no-tr,[data-no-tr]'))) langWalk(n);
+      });
+    });
+  }).observe(document.body, { childList: true, subtree: true });
 }
 
 /* ── 主题皮肤：四套＝三套取自 K7 色卡库 ＋ 一套自调深色（墨竹） ── */
@@ -11014,6 +11284,7 @@ function setTheme(t) {
   document.querySelectorAll('#themeMenu button').forEach((b) => {
     b.classList.toggle('on', b.getAttribute('data-t') === t);
   });
+  try { if (typeof drawAboutQRs === 'function') drawAboutQRs(); } catch (e) {}
 }
 (function initTheme() {
   let t = THEMES[0];
