@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.26';
+  var BUILD = '2.12.30';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -677,9 +677,13 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .about-kv-list{margin-top:14px}
 .about-kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-2)}
 .about-kv b{color:var(--ink);font-weight:700;text-align:right}
-.about-list{margin:11px 0 0;padding-left:18px;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
-.about-list li{margin:0 0 8px}
-.about-list li:last-child{margin-bottom:0}
+.about-note{margin:10px 0 0;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.about-intro{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.about-intro>b{display:block;font-size:12.5px;color:var(--ink);font-weight:800}
+.about-intro-list{margin:6px 0 0;padding-left:18px;font-size:12.5px;line-height:1.75;color:var(--ink-2)}
+.about-intro-list li{margin:0 0 6px}
+.about-intro-list li:last-child{margin-bottom:0}
+.about-intro-list b{color:var(--ink);font-weight:700}
 .qsearch{position:relative;margin-top:10px}
 .qsearch input{width:100%;padding:9px 12px;font:inherit;font-size:13px;border:1px solid var(--line);
   border-radius:9px;background:var(--field);color:var(--ink);outline:none}
@@ -738,20 +742,20 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .sk-sh-dl-ttl{font-size:13.5px;font-weight:800;color:var(--teal);line-height:1.5;margin-bottom:2px}
 /* 关于页「分享本技能」横卡（v2.11.5 1:1 复刻骨架，配色随工坊四主题） */
 .lh-share{background:var(--paper)}
-.lh-share .wbpromo-wrap{margin-bottom:14px}
-.lh-share .wbpromo{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--field)}
-.lh-share .wbpromo-qr{flex:0 0 auto;width:96px;height:96px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;align-items:center;justify-content:center}
-.lh-share .wbpromo-qr img{width:100%;height:100%;display:block;object-fit:contain}
-.lh-share .wbpromo-tx{min-width:0;flex:1}
-.lh-share .wbpromo-tx b{display:block;font-size:14px;font-weight:800;color:var(--ink);line-height:1.4}
-.lh-share .wbpromo-tx span{display:block;font-size:12px;color:var(--ink-2);line-height:1.6;margin-top:4px}
-.lh-share .wbpromo-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
-.lh-share .wbpromo-go,.lh-share .wbpromo-copy{font:700 12.5px/1.2 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:8px 12px;border-radius:8px;text-decoration:none;cursor:pointer;white-space:nowrap}
-.lh-share .wbpromo-go{background:var(--teal);color:var(--on-gold);border:1px solid var(--teal)}
-.lh-share .wbpromo-copy{background:var(--paper);color:var(--teal);border:1px solid var(--teal)}
-.lh-share .wb-inv-url{font-size:11.5px;line-height:1.5;color:var(--ink-3);margin:8px 0 0;word-break:break-all}
-.lh-share .wb-inv-url a{color:var(--teal);text-decoration:none}
-.lh-share .wb-inv-url a:hover{text-decoration:underline}
+.wb-inv-card .wbpromo-wrap{margin-bottom:0}
+.wb-inv-card .wbpromo{display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--field)}
+.wb-inv-card .wbpromo-qr{flex:0 0 auto;width:96px;height:96px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;display:flex;align-items:center;justify-content:center}
+.wb-inv-card .wbpromo-qr img{width:100%;height:100%;display:block;object-fit:contain}
+.wb-inv-card .wbpromo-tx{min-width:0;flex:1}
+.wb-inv-card .wbpromo-tx b{display:block;font-size:14px;font-weight:800;color:var(--ink);line-height:1.4}
+.wb-inv-card .wbpromo-tx span{display:block;font-size:12px;color:var(--ink-2);line-height:1.6;margin-top:4px}
+.wb-inv-card .wbpromo-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.wb-inv-card .wbpromo-go,.wb-inv-card .wbpromo-copy{font:700 12.5px/1.2 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;padding:8px 12px;border-radius:8px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.wb-inv-card .wbpromo-go{background:var(--teal);color:var(--on-gold);border:1px solid var(--teal)}
+.wb-inv-card .wbpromo-copy{background:var(--paper);color:var(--teal);border:1px solid var(--teal)}
+.wb-inv-card .wb-inv-url{font-size:11.5px;line-height:1.5;color:var(--ink-3);margin:8px 0 0;word-break:break-all}
+.wb-inv-card .wb-inv-url a{color:var(--teal);text-decoration:none}
+.wb-inv-card .wb-inv-url a:hover{text-decoration:underline}
 .lh-share .ksshr-info{min-width:0;margin-top:14px}
 .lh-share .ksshr-info b{display:block;font-size:14px;color:var(--teal);line-height:1.4}
 .lh-share .ksshr-info p{margin:3px 0 0;font-size:12px;color:var(--ink-2);line-height:1.65}
@@ -778,7 +782,7 @@ body[data-theme="night"]{       /* 墨竹 · 深色系（自设计，不取自�
 .lh-share .ksshr-btns button.pri{background:var(--teal);border-color:var(--teal);color:var(--on-gold)}
 .lh-share .ksshr-note{margin:9px 0 0;font-size:11px;color:var(--ink-3);line-height:1.6}
 .lh-share .ksshr-note b{color:var(--ink-2)}
-@media(max-width:430px){.lh-share .wbpromo{gap:10px;padding:10px}.lh-share .wbpromo-qr{width:80px;height:80px}.lh-share .qrgrid.two .qrbox{flex-wrap:wrap}.lh-share .qrgrid.two .qrinfo{flex:1 1 180px}.lh-share .qrgrid.two .qrow-act{flex-wrap:wrap}}
+@media(max-width:430px){.wb-inv-card .wbpromo{gap:10px;padding:10px}.wb-inv-card .wbpromo-qr{width:80px;height:80px}.lh-share .qrgrid.two .qrbox{flex-wrap:wrap}.lh-share .qrgrid.two .qrinfo{flex:1 1 180px}.lh-share .qrgrid.two .qrow-act{flex-wrap:wrap}}
 /* 分享文案任选弹层（照老黄历 openSharePanel） */
 .shmask{position:fixed;inset:0;z-index:80;background:rgba(18,14,10,.42);display:flex;align-items:flex-end;justify-content:center}
 .shmask[hidden]{display:none}
@@ -1037,7 +1041,7 @@ body[data-theme="night"] .hsh-dl-btns button.pri{color:var(--on-gold,#16211B)}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.6.0">V2.12.26</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.6.0">V2.12.30</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1124,7 +1128,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.26',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.30',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.6.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -5353,17 +5357,24 @@ function renderAbout() {
           <div class="hint" style="margin:1px 0 0">把「想做一个工具」变成「做出来了」</div>
         </div>
       </div>
+      <div class="zw-author"><span>作者：胡皓</span><a href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">作者主页 <small>↗</small></a></div>
       <div class="about-kv-list">
+        <div class="about-kv"><span>版本</span><b>网页版 ${esc(APP_INFO.webVer)} ｜ 基于技能内核 ${esc(APP_INFO.version)}</b></div>
         <div class="about-kv"><span>内核</span><b>知薇技能精灵 · guided-skill-writing</b></div>
-        <div class="about-kv"><span>版本</span><b>网页 ${esc(APP_INFO.webVer)} ｜ 本体 ${esc(APP_INFO.version)}</b></div>
-        <div class="about-kv"><span>数据</span><b>图 4 规格 × 色 20 套 × 文 26 套 · 五件技能包</b></div>
+        <div class="about-kv"><span>额度</span><b>匿名本机每日 ${ANON_DAILY_MAX} 次 · 登录每账号每日 ${CLOUD_DAILY_MAX} 次 · 自带 Key 不限次</b></div>
+      </div>
+      <p class="about-note">问 AI、AI 向导、机械体检审读共用免费额度；不上传、不追踪，查询与配置默认只在本机。</p>
+      <div class="about-kv-list">
         <div class="about-kv"><span>快照日期</span><b>${esc(APP_INFO.date)}</b></div>
       </div>
-      <ul class="about-list">
-        <li>把「想做一个工具」变成「做出来了」：需求书、教材、规范、体检四件咬合，按 0—20 步做出能装的技能包。</li>
-        <li>原生 .skill、WorkBuddy 中文主包、通用版、平铺根目录版与豆包插件版共五件，下载页按平台取用；二维码扫码打开网页版。</li>
-        <li>不上传、不追踪：不开 AI 时包内容不出本机；开 AI 才按下方「声明」的口径发送。</li>
-      </ul>
+      <div class="about-intro"><b>本作品简介</b>
+        <ul class="about-intro-list">
+          <li><b>是什么</b>：手把手的技能开发向导，把脑子里的想法做成能装的技能包。</li>
+          <li><b>怎么做</b>：需求书、教材、规范、体检四件咬合，按 0—20 步走完，十九组清单量结构。</li>
+          <li><b>交付什么</b>：原生 .skill、WorkBuddy 中文主包、通用版、平铺根目录版、豆包插件版共五件，按平台取用。</li>
+          <li><b>怎么用</b>：网页版打开即用，支持四主题、简繁英；不开 AI 时包内容不出本机。</li>
+        </ul>
+      </div>
     </div>
 
     <div class="sect"><h2>声明</h2><span class="sub">该说在前头的</span></div>
@@ -5377,7 +5388,7 @@ function renderAbout() {
     </div>
 
     <div class="sect"><h2>分享本技能</h2><span class="sub">分享图 · 26 套文案 · 技能包</span></div>
-    <div class="panel lh-share">
+    <div class="panel wb-inv-card">
       <div class="wbpromo-wrap"><div class="wbpromo">
         <a class="wbpromo-qr" href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener" aria-label="打开 WorkBuddy 邀请链接"><img src="img/qr-workbuddy-invite.png" alt="WorkBuddy 邀请二维码"></a>
         <div class="wbpromo-tx"><b>WorkBuddy · 注册领 2000 积分</b>
@@ -5386,11 +5397,9 @@ function renderAbout() {
           <p class="wb-inv-url">邀请链接：<a href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener">https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65</a></p>
         </div>
       </div></div>
-      <div class="zw-author"><span>作者：胡皓</span><a href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">作者主页 <small>↗</small></a></div>
-      <div class="me-kv"><span>版本</span><b>网页版 ${esc(APP_INFO.webVer)} ｜ 基于技能内核 ${esc(APP_INFO.version)}</b></div>
-      <div class="me-kv"><span>内核</span><b>知薇技能精灵 · guided-skill-writing</b></div>
-      <div class="me-kv"><span>额度</span><b>匿名本机每日 ${ANON_DAILY_MAX} 次 · 登录每账号每日 ${CLOUD_DAILY_MAX} 次 · 自带 Key 不限次</b></div>
-      <p class="hint" style="margin-top:10px">问 AI、AI 向导、机械体检审读共用免费额度；不上传、不追踪，查询与配置默认只在本机。</p>
+    </div>
+
+    <div class="panel lh-share">
       <div class="ksshr-info"><b>知薇技能精灵 · 技能包 ${esc(APP_INFO.version)}</b>
         <p>把技能装进 WorkBuddy：说「写一份需求书」「帮我体检这个技能」「做一套推广物料」就能用；不会用还能直接问 AI（查用法、讲步骤、带你去对应功能）。</p>
       </div>
@@ -9689,7 +9698,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.26'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.30'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.6.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -10815,7 +10824,7 @@ function lhOpenTexts() {
 function bindAboutShareCard() {
   drawAboutQRs();
   // WorkBuddy 邀请推广：官方原版二维码 PNG＋复制邀请链接（明文保留）
-  const wbLink = document.querySelector('.lh-share .wbpromo-go');
+  const wbLink = document.querySelector('.wb-inv-card .wbpromo-go');
   const wbUrl = wbLink ? wbLink.href : 'https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65';
   const wbCp = document.getElementById('wbInvCopy');
   if (wbCp) wbCp.onclick = () => copyText(wbUrl, wbCp);
@@ -11176,9 +11185,12 @@ const LANG_EN = {
   "快照日期":"Snapshot date","数据":"Data",
   "把「想做一个工具」变成「做出来了」":"Turn \"I want to build a tool\" into \"it's built\"",
   "图 4 规格 × 色 20 套 × 文 26 套 · 五件技能包":"4 figure specs × 20 color sets × 26 copy sets · 5 skill packages",
-  "把「想做一个工具」变成「做出来了」：需求书、教材、规范、体检四件咬合，按 0—20 步做出能装的技能包。":"Turn \"I want to build a tool\" into \"it's built\": PRD, tutorial, spec and check work together, taking you through steps 0–20 to a ready-to-install skill package.",
-  "原生 .skill、WorkBuddy 中文主包、通用版、平铺根目录版与豆包插件版共五件，下载页按平台取用；二维码扫码打开网页版。":"Five packages: native .skill, WorkBuddy Chinese main, universal, flat-root and Doubao plugin — pick by platform on the download page; scan the QR code to open the web app.",
-  "不上传、不追踪：不开 AI 时包内容不出本机；开 AI 才按下方「声明」的口径发送。":"No upload, no tracking: with AI off, package content stays on your device; with AI on, only the parts described in the disclaimer below are sent.",
+  "本作品简介":"About this work",
+  "是什么":"What it is","怎么做":"How it works","交付什么":"What you get","怎么用":"How to use",
+  "：手把手的技能开发向导，把脑子里的想法做成能装的技能包。":" : a hands-on skill-development guide that turns an idea into an installable skill package.",
+  "：需求书、教材、规范、体检四件咬合，按 0—20 步走完，十九组清单量结构。":" : PRD, tutorial, spec and check work together; walk steps 0–20 and let the 19-group checklist measure the structure.",
+  "：原生 .skill、WorkBuddy 中文主包、通用版、平铺根目录版、豆包插件版共五件，按平台取用。":" : five packages — native .skill, WorkBuddy Chinese main, universal, flat-root and Doubao plugin — pick by platform.",
+  "：网页版打开即用，支持四主题、简繁英；不开 AI 时包内容不出本机。":" : open the web app and go, with 4 themes and ZH/Hant/EN; with AI off, package content stays on your device.",
   "外观与关于":"Appearance & About","外观与语言":"Appearance & Language","四主题 · 简繁英":"4 themes · ZH / Hant / EN","四主题":"4 themes","作者：胡皓":"Author: Hu Hao","作者主页":"Author page",
   "主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）；语言切换同时作用于界面与内容。":"The theme applies to the page and exported share cards / posters / reports (exported assets follow the skin); language switching applies to both the interface and content.",
   "主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）。":"The theme applies to the page and exported share cards / posters / reports.",
