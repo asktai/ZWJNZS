@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.21';
+  var BUILD = '2.12.23';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1036,7 +1036,7 @@ body[data-theme="night"] .hsh-dl-btns button.pri{color:var(--on-gold,#16211B)}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.6.0">V2.12.21</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.6.0">V2.12.23</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1123,7 +1123,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.21',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.23',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.6.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -5410,7 +5410,7 @@ function renderAbout() {
         <button type="button" data-qk="tall">📱 存长图卡片</button>
         <button type="button" data-qk="sq">🖼️ 海报+二维码</button>
       </div>
-      <p class="ksshr-note">知薇技能精灵推广宣传：<b>图 4 规格 × 色 20 套 × 文 26 套</b>任选（方图 / 竖图 / 长图 / A4 单）；图上自带二维码 ＋ 署名 ＋ 双版本号，文案同一批事实、26 种口气按场景自选。「技能包 zip」到下载页拿原生 .skill 与通用 zip；二维码扫码打开网页版。</p>
+      <p class="ksshr-note">知薇技能精灵推广宣传：<b>图 4 规格 × 色 20 套 × 文 26 套</b>任选（方图 / 竖图 / 长图 / A4 单）；图上自带二维码 ＋ 署名 ＋ 双版本号，文案同一批事实、26 种口气按场景自选。「技能包 zip」直接下载通用版技能包；要原生 .skill、平铺根目录版或豆包插件版，可到下载页拿；二维码扫码打开网页版。</p>
       <p class="ksshr-note">下面四个快捷件：<b>复制文本</b>取当前文案、<b>复制分享链接</b>带当前主题短码、<b>存长图卡片</b>竖版 9:16 一张、<b>海报+二维码</b>方图一张——都按当前配色现画，直接发微信 / 朋友圈。</p>
       <div class="zw-author"><span>作者：胡皓</span><a href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">作者主页 <small>↗</small></a></div>
     </div>
@@ -9674,7 +9674,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.21'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.23'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.6.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -10809,7 +10809,13 @@ function bindAboutShareCard() {
   const cp = document.getElementById('lhCopyTexts');
   if (cp) cp.onclick = () => { if (typeof lhOpenTexts === 'function') lhOpenTexts(); else location.hash = '#/share'; };
   const zp = document.getElementById('lhZip');
-  if (zp) zp.onclick = () => { location.href = './dl.html?sharecode=A2MHVOWR26'; };
+  if (zp) zp.onclick = () => {
+    const a = document.createElement('a');
+    a.href = './downloads/zhiwei-skill-genie-universal.zip';
+    a.download = '知薇技能精灵_V16.6.0_20261228_(zhiwei-skill-genie)_通用版.zip';
+    document.body.appendChild(a); a.click(); a.remove();
+    toast('通用版 zip 已开始下载');
+  };
   const flash = (b) => { if (!b) return; const t = b.textContent; b.textContent = '已复制'; setTimeout(() => (b.textContent = t), 1200); };
   const putQR = (blob, name, b) => {
     if (!blob) { toast('二维码生成失败'); return; }
