@@ -89,7 +89,7 @@ body{margin:0;background:var(--cream);color:var(--ink);
     <p class="hint">扫码与按钮指向同一条邀请链接；注册完成后回到知薇工坊，登录即可使用免费 AI 额度。</p>
   </div>
   <div class="foot">
-    知薇技能精灵 网页版 V2.12.20 ｜ 基于技能内核 V16.6.0<br>
+    知薇技能精灵 网页版 V2.12.21 ｜ 基于技能内核 V16.6.0<br>
     <a href="./index.html?sharecode=A2MHVOWR26">回到知薇工坊主页</a>
   </div>
 </div>
@@ -250,7 +250,8 @@ const LANG_EN = {
   "这是对外发布的正式入口。以后版本迭代、重新发布，这个地址和二维码都不变，已经发出去的码继续扫得开。":"This is the official public entry. The URL and QR code stay unchanged across releases, so shared codes keep working.",
   "知薇工坊固定入口二维码":"QR code for Zhiwei Workshop permanent entry",
   "微信扫一扫，直接打开":"Scan with WeChat to open","复制链接":"Copy link","保存二维码":"Save QR code","打开分享页":"Open share page",
-  "外观与关于":"Appearance & About","四主题":"4 themes",
+  "外观与关于":"Appearance & About","外观与语言":"Appearance & Language","四主题 · 简繁英":"4 themes · ZH / Hant / EN","四主题":"4 themes","作者：胡皓":"Author: Hu Hao","作者主页":"Author page",
+  "主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）；语言切换同时作用于界面与内容。":"The theme applies to the page and exported share cards / posters / reports (exported assets follow the skin); language switching applies to both the interface and content.",
   "主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）。":"The theme applies to the page and exported share cards / posters / reports.",
   "版本":"Version","网页版":"Web version","网页版 ":"Web version ","网页版，":"Web version, ","基于技能内核":"Based on skill kernel","内核":"Kernel","额度":"Quota",
   "匿名本机每日 5 次 · 登录每账号每日 20 次 · 自带 Key 不限次":"Anonymous 5/day on device · Signed in 20/day per account · Own key unlimited",
@@ -394,6 +395,7 @@ if (typeof MutationObserver !== 'undefined') {
     });
   }).observe(document.body, { childList: true, subtree: true });
 }
+
 /* 静态页：读取主站同一 zw_lang，自动跟随；本页不设语言入口 */
 applyLang();
 </script>

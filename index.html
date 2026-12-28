@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.20';
+  var BUILD = '2.12.21';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1011,6 +1011,13 @@ body[data-theme="night"] .hsh-dl-btns button.pri{color:var(--on-gold,#16211B)}
 .theme-sw{border:1px solid var(--line);background:var(--field);border-radius:10px;padding:9px 6px;cursor:pointer;font:inherit;font-size:12px;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .theme-sw.on{border-color:var(--teal);background:var(--teal-soft);color:var(--gold-deep);font-weight:700}
 .theme-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px}
+/* 作者与作者主页（照知薇法律调查助手「外观与语言」卡片底部） */
+.zw-author{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.zw-author>span{font-size:12.5px;color:var(--ink-2)}
+.zw-author a{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:12.5px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.zw-author a small{font-weight:500;color:var(--ink-3)}
+.zw-author a:hover{border-color:var(--teal);color:var(--teal)}
+.zw-en-note{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:8px 0 0}
 .me-lang-row{padding:10px 0 2px;border-top:1px solid var(--line)}
 .me-lang-label{font-size:12.5px;color:var(--ink-2);margin-bottom:7px}
 .me-lang-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -1029,7 +1036,7 @@ body[data-theme="night"] .hsh-dl-btns button.pri{color:var(--on-gold,#16211B)}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.6.0">V2.12.20</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.6.0">V2.12.21</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1116,7 +1123,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.20',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.21',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.6.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -5405,6 +5412,7 @@ function renderAbout() {
       </div>
       <p class="ksshr-note">知薇技能精灵推广宣传：<b>图 4 规格 × 色 20 套 × 文 26 套</b>任选（方图 / 竖图 / 长图 / A4 单）；图上自带二维码 ＋ 署名 ＋ 双版本号，文案同一批事实、26 种口气按场景自选。「技能包 zip」到下载页拿原生 .skill 与通用 zip；二维码扫码打开网页版。</p>
       <p class="ksshr-note">下面四个快捷件：<b>复制文本</b>取当前文案、<b>复制分享链接</b>带当前主题短码、<b>存长图卡片</b>竖版 9:16 一张、<b>海报+二维码</b>方图一张——都按当前配色现画，直接发微信 / 朋友圈。</p>
+      <div class="zw-author"><span>作者：胡皓</span><a href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">作者主页 <small>↗</small></a></div>
     </div>
 
     <div class="sect"><h2>更多作品</h2><span class="sub">知薇工坊制造</span></div>
@@ -9666,7 +9674,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.20'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.21'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.6.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -10976,8 +10984,8 @@ function renderMeTab() {
         </div>
       </section>
 
-      <section class="me-card"><h2>外观与关于 <span class="m-badge">四主题</span></h2>
-        <p class="desc">主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）。</p>
+      <section class="me-card"><h2>外观与语言 <span class="m-badge">四主题 · 简繁英</span></h2>
+        <p class="desc">主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）；语言切换同时作用于界面与内容。</p>
         <div class="theme-grid">${themeBtns}</div>
         <div class="me-lang-row no-tr">
           <div class="me-lang-label">界面语言</div>
@@ -10987,6 +10995,8 @@ function renderMeTab() {
             <button type="button" class="me-lang-opt${LANG === 'en' ? ' on' : ''}" data-me-lang="en"><b>English</b><em>EN</em></button>
           </div>
         </div>
+        <p class="zw-en-note no-tr">English UI covers navigation, buttons, section titles and key labels; long-form content and entity notes remain in Chinese for now.</p>
+        <div class="zw-author"><span>作者：胡皓</span><a href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">作者主页 <small>↗</small></a></div>
         <div class="me-kv"><span>版本</span><b>网页版 ${esc(APP_INFO.webVer)} ｜ 基于技能内核 ${esc(APP_INFO.version)}</b></div>
         <div class="me-kv"><span>内核</span><b>知薇技能精灵 · guided-skill-writing</b></div>
         <div class="me-kv"><span>额度</span><b>匿名本机每日 ${ANON_DAILY_MAX} 次 · 登录每账号每日 ${CLOUD_DAILY_MAX} 次 · 自带 Key 不限次</b></div>
@@ -11070,7 +11080,7 @@ const ROUTES = {
   write: renderWrite,       // 写：做出一份能装的包（原 build）
   check: renderCheckPage,   // 检：体检＋记录
   learn: renderLearn,       // 学：仿写／仿做／逆向（收入「更多」菜单）
-  me: renderMeTab,          // 我的：账号记录／AI 模型接入／固定入口／外观与关于
+  me: renderMeTab,          // 我的：账号记录／AI 模型接入／固定入口／外观与语言
   promo: renderPromo,       // 推：推广物料工具（配置单／图 5 类×色 10 套／文 5 种／打包）
   design: renderDesign,     // 设：界面设计（配置单／13 模型／12 皮肤×6 参数／实时预览／导出）
   teach: renderTeachPage,   // 教：教学＋流程
@@ -11175,7 +11185,8 @@ const LANG_EN = {
   "这是对外发布的正式入口。以后版本迭代、重新发布，这个地址和二维码都不变，已经发出去的码继续扫得开。":"This is the official public entry. The URL and QR code stay unchanged across releases, so shared codes keep working.",
   "知薇工坊固定入口二维码":"QR code for Zhiwei Workshop permanent entry",
   "微信扫一扫，直接打开":"Scan with WeChat to open","复制链接":"Copy link","保存二维码":"Save QR code","打开分享页":"Open share page",
-  "外观与关于":"Appearance & About","四主题":"4 themes",
+  "外观与关于":"Appearance & About","外观与语言":"Appearance & Language","四主题 · 简繁英":"4 themes · ZH / Hant / EN","四主题":"4 themes","作者：胡皓":"Author: Hu Hao","作者主页":"Author page",
+  "主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）；语言切换同时作用于界面与内容。":"The theme applies to the page and exported share cards / posters / reports (exported assets follow the skin); language switching applies to both the interface and content.",
   "主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）。":"The theme applies to the page and exported share cards / posters / reports.",
   "版本":"Version","网页版":"Web version","网页版 ":"Web version ","网页版，":"Web version, ","基于技能内核":"Based on skill kernel","内核":"Kernel","额度":"Quota",
   "匿名本机每日 5 次 · 登录每账号每日 20 次 · 自带 Key 不限次":"Anonymous 5/day on device · Signed in 20/day per account · Own key unlimited",
