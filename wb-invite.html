@@ -89,7 +89,7 @@ body{margin:0;background:var(--cream);color:var(--ink);
     <p class="hint">扫码与按钮指向同一条邀请链接；注册完成后回到知薇工坊，登录即可使用免费 AI 额度。</p>
   </div>
   <div class="foot">
-    知薇技能精灵 网页版 V2.12.31 ｜ 基于技能内核 V16.6.0<br>
+    知薇技能精灵 网页版 V2.12.34 ｜ 基于技能内核 V16.7.0<br>
     <a href="./index.html?sharecode=A2MHVOWR26">回到知薇工坊主页</a>
   </div>
 </div>
@@ -216,7 +216,7 @@ const LANG_EN = {
   "知薇工坊·知薇技能精灵":"Zhiwei Workshop · Zhiwei Skill Genie",
   "知薇技能精灵":"Zhiwei Skill Genie",
   "知薇工坊":"Zhiwei Workshop",
-  "网页自身版本；判据取自技能本体 V16.6.0":"Web version; based on skill kernel V16.6.0",
+  "网页自身版本；判据取自技能本体 V16.7.0":"Web version; based on skill kernel V16.7.0",
   "主题皮肤":"Theme","界面语言":"Language","语言（简 / 繁 / 英）":"Language (Simplified / Traditional / EN)",
   "主题":"Theme","海棠":"Blossom","水绿":"Jade","陈宣":"Paper","墨竹":"Ink Bamboo",
   "登录":"Sign in","退出登录":"Sign out","用 WorkBuddy 账号登录":"Sign in with WorkBuddy",
@@ -255,15 +255,15 @@ const LANG_EN = {
   "：手把手的技能开发向导，把脑子里的想法做成能装的技能包。":" : a hands-on skill-development guide that turns an idea into an installable skill package.",
   "：需求书、教材、规范、体检四件咬合，按 0—20 步走完，十九组清单量结构。":" : PRD, tutorial, spec and check work together; walk steps 0–20 and let the 19-group checklist measure the structure.",
   "：原生 .skill、WorkBuddy 中文主包、通用版、平铺根目录版、豆包插件版共五件，按平台取用。":" : five packages — native .skill, WorkBuddy Chinese main, universal, flat-root and Doubao plugin — pick by platform.",
-  "：网页版打开即用，支持四主题、简繁英；不开 AI 时包内容不出本机。":" : open the web app and go, with 4 themes and ZH/Hant/EN; with AI off, package content stays on your device.",
-  "外观与关于":"Appearance & About","外观与语言":"Appearance & Language","四主题 · 简繁英":"4 themes · ZH / Hant / EN","四主题":"4 themes","作者：胡皓":"Author: Hu Hao","作者主页":"Author page",
+  "：网页版打开即用，支持 13 皮肤、简繁英；不开 AI 时包内容不出本机。":" : open the web app and go, with 13 skins and ZH/Hant/EN; with AI off, package content stays on your device.",
+  "外观与关于":"Appearance & About","外观与语言":"Appearance & Language","13 皮肤 · 简繁英":"13 skins · ZH / Hant / EN","13 皮肤":"13 skins","作者：胡皓":"Author: Hu Hao","作者主页":"Author page",
   "主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）；语言切换同时作用于界面与内容。":"The theme applies to the page and exported share cards / posters / reports (exported assets follow the skin); language switching applies to both the interface and content.",
   "主题同时作用于页面与导出的分享卡 / 海报 / 报告（导出产物随皮肤取色）。":"The theme applies to the page and exported share cards / posters / reports.",
   "版本":"Version","网页版":"Web version","网页版 ":"Web version ","网页版，":"Web version, ","基于技能内核":"Based on skill kernel","内核":"Kernel","额度":"Quota",
   "匿名本机每日 5 次 · 登录每账号每日 20 次 · 自带 Key 不限次":"Anonymous 5/day on device · Signed in 20/day per account · Own key unlimited",
   "问 AI、AI 向导、机械体检审读共用免费额度；不上传、不追踪，查询与配置默认只在本机。":"Ask AI, AI guide and checklist review share the free quota; nothing is uploaded or tracked, queries and settings stay local by default.",
   "简体中文":"Simplified Chinese","繁體中文":"Traditional Chinese","English":"English",
-  "下载 · 知薇技能精灵技能包（V16.6.0）":"Download · Zhiwei Skill Genie Package (V16.6.0)",
+  "下载 · 知薇技能精灵技能包（V16.7.0）":"Download · Zhiwei Skill Genie Package (V16.7.0)",
   "知薇技能精灵 · 下载页":"Zhiwei Skill Genie · Download","← 主页":"← Home",
   "← 返回知薇工坊主页":"← Back to Zhiwei Workshop","← 返回知薇工坊主页，直接做技能":"← Back to Workshop to build skills",
   "微信里下不了文件。":"Files cannot be downloaded inside WeChat.",
@@ -321,7 +321,33 @@ const LANG_EN = {
   "我帮你，轻松搞定工作大小事。扫码或点按钮，用邀请链接注册即可。":"I help you get work done easily. Scan the QR or tap the button to sign up with the invite link.",
   "用邀请链接注册 →":"Sign up with invite link →","邀请链接：":"Invite link:",
   "扫码与按钮指向同一条邀请链接；注册完成后回到知薇工坊，登录即可使用免费 AI 额度。":"The QR and button point to the same invite link; after signing up, return to Zhiwei Workshop and sign in for free AI quota.",
-  "回到知薇工坊主页":"Back to Zhiwei Workshop"
+  "回到知薇工坊主页":"Back to Zhiwei Workshop",
+  "皮肤":"Skin",
+  "浅色":"Light",
+  "深色":"Dark",
+  "自定义":"Custom",
+  "经典红":"Classic Red",
+  "海蓝":"Ocean Blue",
+  "青碧":"Teal",
+  "抹茶":"Matcha",
+  "紫罗兰":"Violet",
+  "樱花粉":"Sakura Pink",
+  "琥珀":"Amber",
+  "墨灰":"Slate Gray",
+  "天青":"Celadon",
+  "换主色和背景色调，深色、浅色模式下各有一套；选「自定义」可以自己调颜色":"Change the primary color and background tone — every skin comes in light and dark; pick Custom to tune your own",
+  "自定义颜色":"Custom colors",
+  "正在编辑：":"Editing: ",
+  "浅色版":"light version",
+  "深色版":"dark version",
+  "主色":"Primary",
+  "点缀色":"Accent",
+  "背景":"Background",
+  "文字":"Text",
+  "线色":"Lines",
+  "深色、浅色各存一套，切上面的浅色 / 深色分别调":"Light and dark keep separate sets — switch above to edit the other",
+  "恢复默认":"Reset to default",
+  "已恢复默认自定义颜色":"Custom colors reset to default"
 };
 const LANG_EN_KEYS = Object.keys(LANG_EN).sort((a, b) => b.length - a.length);
 function langEn(e) {

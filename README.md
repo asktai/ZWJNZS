@@ -1,6 +1,6 @@
 # 知薇工坊 H5 · 功能与规范对照
 
-> 网页版 V2.12.31 ｜ 基于技能内核 V16.6.0 ｜ 规范依据：《开发工程规范》DEV-RULES V4.16.15 §5.4.1、§5.4.2
+> 网页版 V2.12.34 ｜ 基于技能内核 V16.7.0 ｜ 规范依据：《开发工程规范》DEV-RULES V4.16.15 §5.4.1、§5.4.2
 >
 > 本文只说这两条规范在本页落在哪、怎么验；条文原文以规范为准。
 
@@ -54,6 +54,10 @@
 5. 传一张图问「图里写了什么」：应用云模型应能读图；自带 Key 的模型不读图时，应给出换多模态模型或去掉图片的提示。
 
 ## 变更记录
+
+- 2026-12-29：V2.12.34 新增「天青」皮肤（主色 `#6FC3C4` 雨过天青、点缀 `#2F8487`；浅/深两套变量由 `output/_gen_skins_v21234.py` 推导并过对比度校核——浅色墨 13.86／主色 4.92／点缀 4.58，深色墨 13.20／主色 7.49／点缀 5.51）：`index.html` 新增 `body[data-theme="sky"][data-mode="light|dark"]` 两段变量（共 26 块）、`SKINS` 把 `sky` 插在「墨灰」后（新九套→旧四套→自定义，共 14 张卡）、`SKIN_NAMES`／`SKIN_META`／`SHARE_TC`（短码 `q`）／`SHARE_TN`／`QR_THEME`／`byShort` 同步；三页词典新增「天青：Celadon」并把「12 皮肤」文案改「13 皮肤」（`design` 页自己的 12 套设计皮肤不动）；网页版四处锚点、`dl.html`／`wb-invite.html`／README 升 V2.12.34，内核 V16.7.0／五件包／`ZW_PACK` 不动，备份 `output/backup/v21233/`。
+- 2026-12-29：V2.12.33 同步技能内核 V16.7.0（新增 `references/20-皮肤面板与配色体系执行卡.md`，AI 推荐方案、非门禁；Step 2 按需加载表加一行；经验库补第 16 源与复盘案例 10.9）：`index.html` 内嵌 `ZW_PACK` 由 38 文件刷到 39 文件（新增 20 号卡，全部取自 V16.7.0 主包，`version` 改 V16.7.0）；三页与 README 的 `V16.6.0`→`V16.7.0`、`V16.6.0_20261228`→`V16.7.0_20261229`（`dl.html` 五卡 `href`/`data-en`/`download` 与可见名、`#lhZip` 的 `name` 常量、词典两键、`<title>`、verline、`APP_INFO.version`、`kernelVer()` 兜底、`#webVer` title）；网页版四处锚点升 V2.12.33；`downloads/` 与 `_gh_ZWJNZS/downloads` 换为 V16.7.0 五件＋五份中文名副本（旧 V16.6.0 中文名副本移除）；备份 `output/backup/v21232/`。
+- 2026-12-29：V2.12.32 学截图「皮肤」面板（AskUserQuestion 定案：四主题不换、全部吸收——13 卡统一面板、12 套全配浅/深双版、自定义全项放开、经验完整入内核）：`index.html` 主题块换为 24 套 `body[data-theme="X"][data-mode="light|dark"]`（原四套保原值、其余 20 套由主色/点缀色按脚本推导并过 AA 校核），新增新 8 套（经典红/海蓝/青碧/抹茶/紫罗兰/樱花粉/琥珀/墨灰；主色取截图、点缀同色系加深）；「我的 → 外观与语言」换成 `.skin-*` 面板（标题＋浅/深分段＋横滑 13 张色卡：圆角卡底＋主色条＋点缀圆点＋选中描边＋下方名称、自定义卡带铅笔）；「自定义」5 项全部放开（主色/点缀/背景/文字/线色，浅深各存 `zw_skin_custom`，JS 注入 `#skinCustomCss` 推导其余变量）；`SKINS/SKIN_DEFAULT=red/SKIN_MODE_DEF/SKIN_META` 新体系、旧 `zw_theme` 值与 `&t=b/j/p/n` 兼容、`&m=d` 传深色、`QR_THEME/SHARE_TC/SHARE_TN` 扩 12 套、`hshPal` 深色判断改 `data-mode`、顶栏四主题菜单打通；默认访客经典红·浅色；三页词典同源新增 25 键并改 3 键，`dl.html`／`wb-invite.html`／README 版本号同步 V2.12.32。内核 V16.6.0 与五件包暂未动。
 
 - 2026-12-29：V2.12.31 用户反馈「在网页版 workbuddy 页面下载时不能保存中文名字」＋AskUserQuestion 选 C「A＋B 双保险」：**A 前端 Blob 下载**——`dl.html` 五张下载卡与主站关于页 `#lhZip` 点击改为先 `fetch` 取回文件成 Blob、再以中文名 `download` 另存（取件失败依次退同名英文路径、直链；微信等五环境拦截逻辑不变；`dl.html` 新增 `.dl.busy` 取件态），并顺手修好 `#lhZip` 直链缺 `sharecode` 在主站会 403 的旧账；**B 文件中文名落盘**——`downloads/` 新增五份中文四段式落盘名副本（与英文名原件逐字节一致，`_gh_ZWJNZS/downloads` 同步），`dl.html` 五张卡 `href` 改指中文名文件并带 `data-en` 兜底；三页四处版本锚点与 README 同步 V2.12.31，内核 V16.6.0、五件包内容与内嵌 `ZW_PACK` 不动，备份 `output/backup/v21230/`。**注**：以后内核升版重打五件包时，须同步更新 `downloads/` 里五份中文名副本（文件名随版本号与日期变）及页面引用。
 
