@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.80';
+  var BUILD = '2.12.84';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -191,6 +191,8 @@ main{max-width:680px;margin:0 auto;padding:18px 16px 44px}
 .btn[disabled]{opacity:.5;cursor:default}
 .btn.ghost{background:var(--paper);color:var(--ink);border-color:var(--line)}
 .btn.teal{background:var(--teal);border-color:var(--teal)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.rand{background:#2A8F7A;border-color:#2A8F7A;color:#fff}
 .btn.block{display:block;width:100%}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 
@@ -1101,7 +1103,7 @@ body[data-mode="light"] .cm-dark{display:none}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.80</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.84</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1188,7 +1190,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.80',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.84',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -5662,7 +5664,7 @@ const PM_TONES = [
   { id: 'P5', name: '俏皮可爱', note: '俏皮可爱：口语＋轻表情，适合年轻受众。' },
   { id: 'P7', name: '政府公文式', note: '政府公文体：说明文体，事实平铺、不夸大。' },
   { id: 'P9', name: '新闻报道式', note: '新闻报道体：记者视角，客观陈述。' },
-  // 新增 29 种风格（T1–T29，各 1 套）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
+  // 新增 31 种风格（T1–T31，各 1 套）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
   { id: 'T1', name: '浪漫式', note: '浪漫式：温柔铺陈，把功能和产出说成一件贴心小事；事实取自配置单。' },
   { id: 'T2', name: '爱情式', note: '爱情式：像告白一样讲产品，先接住痛点再说能做什么；事实取自配置单。' },
   { id: 'T3', name: '鼓舞式', note: '鼓舞式：打气口吻，短句有劲，落点仍是配置单里的产出与边界。' },
@@ -5687,12 +5689,14 @@ const PM_TONES = [
   { id: 'T27', name: '情书式', note: '情书式：温柔真切、以心事口吻讲事实；功能与边界照配置单，不夸大。' },
   { id: 'T28', name: '老太太式', note: '老太太式：家常唠嗑口吻，功能与边界照配置单写实。' },
   { id: 'T29', name: '老大爷式', note: '老大爷式：实在直白的老人口吻，不编数字、不夸大。' },
+  { id: 'T30', name: '泼妇骂街式', note: '泼妇骂街式：情绪激烈、夸张吐槽，事实照配置单，不骂人、不脏话。' },
+  { id: 'T31', name: '江南皮革厂式', note: '江南皮革厂式：借热闹吆喝体节奏，功能与边界照配置单，不编价格优惠。' },
   { id: 'T22', name: '大字报式', note: '大字报式：醒目标题＋分条列举，口号只用配置单原话，不编标语。' },
   { id: 'T23', name: '电影海报式', note: '电影海报式：片名／梗概／看点，事实全部取自配置单。' },
   { id: 'T24', name: '皇帝诏曰式', note: '皇帝诏曰式：仿古戏仿文体，功能与边界照配置单写实。' },
   { id: 'T25', name: '调侃式', note: '调侃式：轻松打趣的口吻，功能与边界照实说。' },
   { id: 'T26', name: '自嘲式', note: '自嘲式：先自嘲再讲事实，不夸大、不编数字。' },
-  { id: 'E', name: '自定义', note: '自己写正文；链接与署名会自动补在末尾，不省。' },
+  { id: 'E', name: '自定义', note: '自定义文风体裁：自定文风名与口吻要求，随机生成／AI 写都按它写；也可手填正文兜底。' },
 ];
 
 /* 示例配置单：知薇技能精灵本技能的推广文案，用来让人一眼看懂怎么填 */
@@ -5707,6 +5711,9 @@ function pmDemoCfg() {
     url2: 'https://zhiwei-workshop.app.workbuddy.host/downloads/?sharecode=A2MHVOWR26',
     qr2: '扫码下载技能包',
     custom: '',
+    toneName: '',
+    toneDesc: '',
+    emotions: [],
     cells: {
       cover: { t: '想做个工具，\n却卡在不会写代码？', lines: '知薇技能精灵：先问清需求，再一步步做成能装的技能包。' },
       pain: { t: '想法很多，落不了地', lines: '需求说不清、步骤拆不开\n做完不知道对不对、拿出去不敢发' },
@@ -5722,17 +5729,18 @@ function pmDemoCfg() {
 function pmBlankCfg() {
   const cells = {};
   PM_CELL_IDS.forEach((id) => { cells[id] = { t: '', lines: '' }; });
-  return { name: '', tagline: '', author: '', ver: 'V1.0.0', url1: '', qr1: '扫码打开', url2: '', qr2: '扫码下载', custom: '', cells };
+  return { name: '', tagline: '', author: '', ver: 'V1.0.0', url1: '', qr1: '扫码打开', url2: '', qr2: '扫码下载', custom: '', toneName: '', toneDesc: '', emotions: [], cells };
 }
 function pmStr(v) { return v == null ? '' : String(v); }
 function pmNormalizeCfg(o) {
   const b = pmBlankCfg();
   if (!o || typeof o !== 'object') return b;
-  ['name', 'tagline', 'author', 'ver', 'url1', 'qr1', 'url2', 'qr2', 'custom'].forEach((k) => { if (o[k] != null) b[k] = pmStr(o[k]); });
+  ['name', 'tagline', 'author', 'ver', 'url1', 'qr1', 'url2', 'qr2', 'custom', 'toneName', 'toneDesc'].forEach((k) => { if (o[k] != null) b[k] = pmStr(o[k]); });
   PM_CELL_IDS.forEach((id) => {
     const c = (o.cells && o.cells[id]) || {};
     b.cells[id] = { t: pmStr(c.t), lines: pmStr(c.lines) };
   });
+  b.emotions = Array.isArray(o.emotions) ? o.emotions.filter((x) => PM_EMOTIONS.some((e) => e.id === x)) : [];
   return b;
 }
 function pmLoadCfg() {
@@ -5797,11 +5805,59 @@ const PM_TONE_GROUPS = [
   ['共鸣', '故事', '提问', '清单', '金句', '成果', '说明', '叙述', '短句', '销售式'],
   ['诗', '词', '赋', '歌', '浪漫式', '爱情式', '鼓舞式', '魅惑式', '蛊惑式', '电影海报式', '情书式'],
   ['文言文', '政府公文式', '政府报告式', '工作总结', '章程式', '函告式', '通知式', '教员语录式', '大字报式', '皇帝诏曰式', '新闻报道式', '宣言式'],
-  ['夸张', '俏皮可爱', '荒诞式', '一本正经式', '一本正经胡说八道式', '前言不搭后语式', '逻辑混乱式', '折价式', '拼夕夕式', '调侃式', '自嘲式', '哲家式', '老太太式', '老大爷式'],
+  ['夸张', '俏皮可爱', '荒诞式', '一本正经式', '一本正经胡说八道式', '前言不搭后语式', '逻辑混乱式', '折价式', '拼夕夕式', '调侃式', '自嘲式', '哲家式', '老太太式', '老大爷式', '泼妇骂街式', '江南皮革厂式'],
   ['自定义'],
 ];
 const PM_TONE_GROUP = {};
 PM_TONE_GROUPS.forEach((g, gi) => g.forEach((n) => { PM_TONE_GROUP[n] = gi; }));
+/* 情感因子：24 种可多选，默认不选；只影响措辞骨架与语气词，配置单事实一字不改 */
+const PM_EMOTIONS = [
+  { id: 'tender', name: '温柔', note: '柔声细语，轻着说', sw: [['先说难处：', '轻轻说说难处：'], ['它怎么解：', '它温柔地接住：'], ['边界说清：', '也柔声说明：']] },
+  { id: 'passion', name: '热血', note: '带劲、往前冲', sw: [['怎么走：', '一路冲：'], ['到头来', '拼下来'], ['照着', '干脆照着']] },
+  { id: 'empathy', name: '共情', note: '先接住难处', sw: [['先说难处：', '先懂你的难处：'], ['它能', '它替你'], ['不过', '话说回来']] },
+  { id: 'nostalgia', name: '怀旧', note: '回望、旧时光口吻', sw: [['到头来', '回过头看'], ['说白了', '想当年啊'], ['它能', '老伙计它能']] },
+  { id: 'humor', name: '幽默', note: '带点笑料', sw: [['先说难处：', '先抖个包袱：'], ['它怎么解：', '救场的是它：'], ['照着', '按比例照着']] },
+  { id: 'healing', name: '治愈', note: '安抚、让人安心', sw: [['先说难处：', '先安安心心说：'], ['边界说清：', '放宽心，边界是：'], ['不过', '没关系，']] },
+  { id: 'urgent', name: '紧迫', note: '别等、马上办', sw: [['先说难处：', '别再拖了：'], ['怎么走：', '现在就走：'], ['到头来', '眼下就得']] },
+  { id: 'restrained', name: '克制', note: '少修饰、留余地', sw: [['先说难处：', '简述问题：'], ['说白了', '简要说'], ['不过', '另需说明']] },
+  { id: 'rousing', name: '激昂', note: '气势拉满', sw: [['怎么走：', '大步走：'], ['到头来', '看吧'], ['它能', '它偏能']] },
+  { id: 'authority', name: '权威', note: '审慎、庄重陈述', sw: [['先说难处：', '兹述问题：'], ['它能', '该产品可'], ['边界说清：', '适用范围说明：']] },
+  { id: 'friendly', name: '亲切', note: '像熟人聊天', sw: [['先说难处：', '跟你说个实在话：'], ['它怎么解：', '它来帮你：'], ['不过', '对了，']] },
+  { id: 'tsundere', name: '傲娇', note: '嘴硬心软', sw: [['它能', '哼，它能'], ['先说难处：', '才不是特意提：'], ['不过', '别误会，']] },
+  { id: 'suspense', name: '悬念', note: '先留个扣子', sw: [['先说难处：', '先卖个关子：'], ['它怎么解：', '答案来了：'], ['到头来', '揭晓']] },
+  { id: 'playful', name: '俏皮', note: '轻快带语气词', sw: [['先说难处：', '铛铛～难处是：'], ['它怎么解：', '它呀这么解：'], ['照着', '随手照着']] },
+  { id: 'solemn', name: '庄重', note: '端正规整', sw: [['先说难处：', '谨述所困：'], ['它能', '此物可'], ['边界说清：', '尚需注意：']] },
+  { id: 'melancholy', name: '伤感', note: '淡淡的怅然', sw: [['到头来', '终究'], ['先说难处：', '说来也怅然：'], ['不过', '只是，']] },
+  { id: 'hopeful', name: '期待', note: '往前看、有盼头', sw: [['先说难处：', '眼下先说：'], ['到头来', '往后看'], ['它能', '它愿意陪着']] },
+  { id: 'contrast', name: '反差', note: '先抑后扬', sw: [['先说难处：', '本以为没法子：'], ['它怎么解：', '偏偏它：'], ['不过', '结果呢，']] },
+  { id: 'rational', name: '理性', note: '只摆事实', sw: [['先说难处：', '问题界定：'], ['它能', '该工具能'], ['边界说清：', '边界界定：']] },
+  { id: 'burn', name: '燃', note: '硬核带劲', sw: [['怎么走：', '火力全开：'], ['到头来', '一路燃到'], ['它能', '硬核的它能']] },
+  { id: 'down', name: '丧', note: '自嘲式低气压', sw: [['先说难处：', '也罢，难处是：'], ['到头来', '算了，'], ['它能', '凑合能靠它']] },
+  { id: 'lazy', name: '慵懒', note: '不急不忙', sw: [['先说难处：', '慢悠悠说说：'], ['照着', '不急不忙照着'], ['它能', '它慢慢能']] },
+  { id: 'sharp', name: '犀利', note: '直截了当', sw: [['先说难处：', '直说：'], ['边界说清：', '但别指望：'], ['它能', '一刀见血的是它']] },
+  { id: 'sincere', name: '真挚', note: '认真掏心窝', sw: [['先说难处：', '认真说：'], ['到头来', '说到底'], ['它能', '真心实意地能']] },
+];
+const PM_EMOTIONS_SORTED = PM_EMOTIONS.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN') || a.id.localeCompare(b.id));
+function pmEmotionNames(list) {
+  const ids = Array.isArray(list) ? list : [];
+  return PM_EMOTIONS.filter((e) => ids.indexOf(e.id) >= 0).map((e) => e.name);
+}
+function pmEmotionDress(s, seed, list) {
+  const ids = Array.isArray(list) ? list : [];
+  if (!ids.length || !s) return s;
+  let rs = ((seed || 0) + 7919) >>> 0;
+  const rnd = (salt) => { rs = (Math.imul(rs, 1664525) + 1013904223 + Math.imul(salt + 1, 2654435761)) >>> 0; return rs / 4294967296; };
+  const active = ids.slice().sort().filter((_, i) => i < 2);
+  let out = s;
+  active.forEach((id, k) => {
+    const e = PM_EMOTIONS.find((x) => x.id === id);
+    if (!e) return;
+    e.sw.forEach((pair, i) => {
+      if (pair[1] !== pair[0]) out = out.split(pair[0]).join(pair[1]);
+    });
+  });
+  return out;
+}
 const PM_TONES_SORTED = PM_TONES.slice().sort((a, b) =>
   (PM_TONE_GROUP[a.name] == null ? 9 : PM_TONE_GROUP[a.name]) - (PM_TONE_GROUP[b.name] == null ? 9 : PM_TONE_GROUP[b.name])
   || a.name.localeCompare(b.name, 'zh-Hans-CN') || a.id.localeCompare(b.id));
@@ -6103,7 +6159,8 @@ function pmCopyBody(C, id) {
   const _rnd = (salt) => { _rs = (Math.imul(_rs, 1664525) + 1013904223 + Math.imul(salt + 1, 2654435761)) >>> 0; return _rs / 4294967296; };
   const rpick = (salt, arr) => arr[Math.floor(_rnd(salt) * arr.length) % arr.length];
   const dress = (s) => {
-    if (RSEED < 0) return s;
+    const es = pmEmotionDress(s, RSEED, C.emotions);
+    if (RSEED < 0) return es;
     const SW = [
       ['该产品', ['该产品', '这个工具', '它']],
       ['主要功能包括：', ['主要功能包括：', '能做的事情有：', '核心功能为：']],
@@ -6127,7 +6184,7 @@ function pmCopyBody(C, id) {
       const a = SW[i][0], b = rpick(200 + i * 7, SW[i][1]);
       if (b !== a) out = out.split(a).join(b);
     }
-    return out;
+    return pmEmotionDress(out, RSEED, C.emotions);
   };
   const c = C.cells || {};
   const cell = (k) => c[k] || {};
@@ -6365,7 +6422,7 @@ function pmCopyBody(C, id) {
     }
     return dress(L.filter((x) => x !== undefined).join('\n'));
   }
-  // 新增 29 种风格（T1–T29）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
+  // 新增 31 种风格（T1–T31）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
   if (/^T\d+$/.test(id)) {
     const name = (C.name || '').trim() || '这个工具';
     const tag = (C.tagline || '').trim();
@@ -6648,8 +6705,46 @@ function pmCopyBody(C, id) {
       if (proof || out) L.push('弄完能落着' + (proof || out) + '，实在。');
       if (edge) L.push('当然了，' + edge + '，这话我得先撂前头。');
       if (end) L.push('', end + '，你自个儿掂量着来。');
+    } else if (n === 30) { // 泼妇骂街式（情绪激烈、夸张吐槽，事实照配置单，不骂人、不脏话）
+      L.push('我可算是把' + name + '给说清楚了！');
+      if (tag) L.push('别跟我扯别的，它就是' + tag + '！');
+      if (pain) L.push('天天被「' + pain + '」折腾，谁受得了啊？！');
+      if (what) L.push('人家' + what + '，偏偏就这么简单！');
+      if (how) L.push('照着' + how + '走一遍，谁还不会啊？！');
+      if (proof || out) L.push('到头来' + (proof || out) + '，摆得明明白白！');
+      if (edge) L.push('当然我也把话撂这儿：' + edge + '，别指望我吹！');
+      if (end) L.push('', end + '，爱用不用！');
+    } else if (n === 31) { // 江南皮革厂式（借热闹吆喝体节奏，不编价格优惠、不写真实品牌或人物）
+      L.push('走过路过别错过，' + name + '来啦！');
+      if (tag) L.push('就一句：' + tag + '！');
+      L.push('========================');
+      if (pain) L.push('还在为「' + pain + '」发愁？别扛着啦！');
+      if (what) L.push('它' + what + '，实打实！');
+      if (how) L.push('怎么弄？' + how + '，一准儿清楚！');
+      if (proof || out) L.push('拿到手就是' + (proof || out) + '！');
+      if (edge) L.push('先说好，' + edge + '，不忽悠人！');
+      L.push('========================');
+      if (end) L.push(end + '，自己看，自己挑！');
     }
     return dress(L.filter((x) => x !== undefined).join('\n'));
+  }
+    if (id === 'E') {
+    const pain = t('pain'), what = t('what'), how = joinArrow('how');
+    const proof = t('proof'), out = joinDot('out'), edge = t('edge'), end = t('end');
+    const tn = (C.toneName || '').trim() || '自定义文风';
+    const td = (C.toneDesc || '').trim();
+    const name = (C.name || '').trim() || '该产品';
+    const tag = (C.tagline || '').trim();
+    const L = ['【' + tn + '】'];
+    if (td) L.push('（' + td + '）');
+    L.push('', name + (tag ? ' —— ' + tag : '') + '。');
+    if (pain) L.push(rpick(41, ['先说难处：', '且看痛点：', '从问题说起：']) + pain + '。');
+    if (what) L.push(rpick(43, ['它怎么解：', '给出的办法：', '于是有它：']) + what + '。');
+    if (how) L.push(rpick(47, ['怎么走：', '上手步骤：', '照着做：']) + how + '。');
+    if (proof || out) L.push(rpick(53, ['能拿到：', '落手是：', '实打实的结果：']) + (proof || out) + '。');
+    if (edge) L.push(rpick(59, ['边界说清：', '也要讲明：', '不夸大：']) + edge + '。');
+    if (end) L.push('', end + '。');
+    return dress(L.join('\n'));
   }
   return '';
 }
@@ -6658,7 +6753,7 @@ function pmCopyText(C, id) {
   const sign = pmSign(C), links = pmLinks(C);
   if (id === 'E') {
     let out = pmStr(C.custom).trim();
-    if (!out) return '（自定义文案还没写：在上面输入框里写下你的正文；链接与署名会自动补在末尾。）';
+    if (!out) out = pmNormTxt(pmCopyBody(C, 'E'));
     const add = [];
     const u1 = pmUrl(C.url1), u2 = pmUrl(C.url2);
     const miss = [];
@@ -6692,7 +6787,11 @@ function pmAiPrompt(C, id) {
   ].join('\n');
   const user = [
     '【配置单事实】', facts.length ? facts.join('\n') : '（配置单目前为空）',
-    '【指定文模板风格】' + t.name + (t.note ? '（' + t.note + '）' : ''),
+    id === 'E'
+      ? '【指定文模板风格】' + ((C.toneName || '').trim() || '自定义文风')
+        + ((C.toneDesc || '').trim() ? '（口吻／体裁要求：' + C.toneDesc.trim() + '）' : '（口吻／体裁要求未填，按配置单事实平实写）')
+      : '【指定文模板风格】' + t.name + (t.note ? '（' + t.note + '）' : ''),
+    '【情感因子】' + (pmEmotionNames(C.emotions).length ? pmEmotionNames(C.emotions).join('、') + '（按这些情绪基调调语气，不新增任何事实）' : '无（按所选文风原样）'),
     '【风格示例（只学语气与结构，不要照抄其中的措辞与事实）】', sample || '（示例为空）',
     '请按上面的规则写正文。'
   ].join('\n');
@@ -6782,15 +6881,22 @@ function renderPromo() {
     <div class="panel">
       <div class="chips slide ten" id="pmTones" style="grid-template-columns:repeat(10,max-content)">${PM_TONES_SORTED.map((t) => `<button class="chip${t.id === PM_TONE ? ' on' : ''}" type="button" data-tn="${t.id}">${t.name}</button>`).join('')}</div>
       <p class="hint" style="margin:8px 0 0" id="pmToneNote"></p>
-      <label class="f" id="pmCustomWrap"${PM_TONE === 'E' ? '' : ' hidden'}><span class="k">自定义正文</span>
-        <span class="w">自己写全文；文案会自动补上链接与署名</span>
+      <div class="sect-line" style="margin-top:14px">情感因子 <span class="sub" id="pmEmoNote">可多选，影响随机生成与 AI 写</span></div>
+      <div class="chips slide ten" id="pmEmotions" style="grid-template-columns:repeat(10,max-content)">${PM_EMOTIONS_SORTED.map((e) => `<button class="chip${(PM.emotions || []).indexOf(e.id) >= 0 ? ' on' : ''}" type="button" data-em="${e.id}" title="${esc(e.note)}">${e.name}</button>`).join('')}</div>
+      <label class="f" id="pmCustomWrap"${PM_TONE === 'E' ? '' : ' hidden'}><span class="k">自定义文风体裁</span>
+        <span class="w">给这套文风起个名字、写清口吻／体裁要求；「随机生成」与「AI 写」都按它来写</span>
+        <input type="text" id="pmToneName" data-pk="toneName" placeholder="文风名，例：相声式／法律意见书式" value="${esc(PM.toneName || '')}">
+        <textarea id="pmToneDesc" rows="3" data-pk="toneDesc" placeholder="体裁与口吻要求，例：先抖包袱再落到功能，事实照配置单，不夸大…">${esc(PM.toneDesc || '')}</textarea>
+      </label>
+      <label class="f" id="pmCustomBodyWrap"${PM_TONE === 'E' ? '' : ' hidden'}><span class="k">自定义正文（可选）</span>
+        <span class="w">留空则由「随机生成」／「AI 写」按上面的自定义文风出稿；填了就直接用你写的全文</span>
         <textarea id="pmCustom" rows="6" data-pk="custom" placeholder="写下你的推广正文…">${esc(PM.custom || '')}</textarea>
       </label>
       <div class="packtxt" id="pmCopy" style="margin-top:10px;white-space:pre-wrap;line-height:1.75"></div>
       <div class="btn-row">
         <button class="btn" id="pmCopyTxt" type="button">复制文案（含链接与署名）</button>
-        <button class="btn teal" id="pmAiWrite" type="button">AI 写</button>
-        <button class="btn ghost" id="pmRandGen" type="button">随机生成</button>
+        <button class="btn rand" id="pmRandGen" type="button">随机生成</button>
+        <button class="btn ink" id="pmAiWrite" type="button">AI 写</button>
         <button class="btn ghost" id="pmAiToCustom" type="button" hidden>填入自定义正文</button>
       </div>
       <p class="hint" id="pmAiNote" style="margin:8px 0 0"></p>
@@ -6841,6 +6947,8 @@ function renderPromo() {
     if ($('#pmToneNote')) $('#pmToneNote').textContent = t.note;
     const wrap = $('#pmCustomWrap');
     if (wrap) wrap.hidden = PM_TONE !== 'E';
+    const bwrap = $('#pmCustomBodyWrap');
+    if (bwrap) bwrap.hidden = PM_TONE !== 'E';
     if ($('#pmCopy')) $('#pmCopy').textContent = PM_AI_TXT || pmCopyText(PM, PM_TONE);
     const toC = $('#pmAiToCustom');
     if (toC) toC.hidden = !PM_AI_TXT;
@@ -6900,6 +7008,8 @@ function renderPromo() {
   $('#pmCfg').addEventListener('input', onCfgInput);
   const cu = $('#pmCustom');
   if (cu) cu.addEventListener('input', onCfgInput);
+  const tw = $('#pmCustomWrap');
+  if (tw) tw.addEventListener('input', onCfgInput);
 
   $('#pmDemoBtn').onclick = () => {
     PM = pmDemoCfg(); pmAiClear(); syncForm(); saveNow(); paint(); paintCopy();
@@ -6996,6 +7106,23 @@ function renderPromo() {
     paintCopy();
     toast('文模板：' + pmTone(PM_TONE).name);
   };
+  const syncEmoUI = () => {
+    const list = PM.emotions || [];
+    document.querySelectorAll('#pmEmotions .chip').forEach((b) => b.classList.toggle('on', list.indexOf(b.getAttribute('data-em')) >= 0));
+    const n = $('#pmEmoNote');
+    if (n) n.textContent = list.length ? '已选：' + pmEmotionNames(list).join('、') + '（影响随机生成与 AI 写）' : '可多选，影响随机生成与 AI 写';
+  };
+  syncEmoUI();
+  $('#pmEmotions').onclick = (e) => {
+    const b = e.target.closest('button[data-em]');
+    if (!b) return;
+    const id = b.getAttribute('data-em'), list = PM.emotions || [];
+    const i = list.indexOf(id);
+    if (i >= 0) list.splice(i, 1); else list.push(id);
+    PM.emotions = list;
+    saveSoon(); syncEmoUI(); pmAiClear(); paintCopy();
+    toast('情感因子：' + (pmEmotionNames(list).join('、') || '无'));
+  };
   $('#pmCopyTxt').onclick = (e) => {
     copyText(PM_AI_TXT || pmCopyText(PM, PM_TONE), e.currentTarget);
     toast('文案（含链接与署名）已复制');
@@ -7007,8 +7134,9 @@ function renderPromo() {
     PM_RAND = s;
     paintCopy();
     const note = $('#pmAiNote');
-    if (note) note.textContent = '已按「' + pmTone(PM_TONE).name + '」随机换一种说法；再点一次继续换。';
-    toast('已随机换一种说法（' + pmTone(PM_TONE).name + '）');
+    const label = PM_TONE === 'E' ? ((PM.toneName || '').trim() || '自定义文风') : pmTone(PM_TONE).name;
+    if (note) note.textContent = '已按「' + label + '」随机换一种说法；再点一次继续换。';
+    toast('已随机换一种说法（' + label + '）');
   };
   $('#pmAiWrite').onclick = async () => {
     PM_RAND = -1;
@@ -10595,7 +10723,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.80'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.84'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
