@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.76';
+  var BUILD = '2.12.78';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1101,7 +1101,7 @@ body[data-mode="light"] .cm-dark{display:none}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.76</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.78</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1188,7 +1188,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.76',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.78',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -5662,7 +5662,7 @@ const PM_TONES = [
   { id: 'P5', name: '俏皮可爱', note: '俏皮可爱：口语＋轻表情，适合年轻受众。' },
   { id: 'P7', name: '政府公文式', note: '政府公文体：说明文体，事实平铺、不夸大。' },
   { id: 'P9', name: '新闻报道式', note: '新闻报道体：记者视角，客观陈述。' },
-  // 新增 26 种风格（T1–T26，各 1 套）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
+  // 新增 27 种风格（T1–T27，各 1 套）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
   { id: 'T1', name: '浪漫式', note: '浪漫式：温柔铺陈，把功能和产出说成一件贴心小事；事实取自配置单。' },
   { id: 'T2', name: '爱情式', note: '爱情式：像告白一样讲产品，先接住痛点再说能做什么；事实取自配置单。' },
   { id: 'T3', name: '鼓舞式', note: '鼓舞式：打气口吻，短句有劲，落点仍是配置单里的产出与边界。' },
@@ -5683,7 +5683,8 @@ const PM_TONES = [
   { id: 'T18', name: '拼夕夕式', note: '拼夕夕式：热闹吆喝的口吻，功能与边界照实说，不编优惠。' },
   { id: 'T19', name: '政府报告式', note: '政府报告式：基本情况／主要工作与成效／边界与下一步，庄重分条，不编数字成效。' },
   { id: 'T20', name: '工作总结', note: '工作总结：开展情况／主要做法／取得结果／不足与后续计划，照配置单写实。' },
-  { id: 'T21', name: '毛主席语录式', note: '语录体短句分条，仅借文体外壳、不拟原话；事实取自配置单。' },
+  { id: 'T21', name: '教员语录式', note: '语录体短句分条，仅借文体外壳、不拟原话；事实取自配置单。' },
+  { id: 'T27', name: '情书式', note: '情书式：温柔真切、以心事口吻讲事实；功能与边界照配置单，不夸大。' },
   { id: 'T22', name: '大字报式', note: '大字报式：醒目标题＋分条列举，口号只用配置单原话，不编标语。' },
   { id: 'T23', name: '电影海报式', note: '电影海报式：片名／梗概／看点，事实全部取自配置单。' },
   { id: 'T24', name: '皇帝诏曰式', note: '皇帝诏曰式：仿古戏仿文体，功能与边界照配置单写实。' },
@@ -5692,27 +5693,27 @@ const PM_TONES = [
   { id: 'E', name: '自定义', note: '自己写正文；链接与署名会自动补在末尾，不省。' },
 ];
 
-/* 示例配置单：一个普通使用者的产品（不是知薇），用来让人一眼看懂怎么填 */
+/* 示例配置单：知薇技能精灵本技能的推广文案，用来让人一眼看懂怎么填 */
 function pmDemoCfg() {
   return {
-    name: '合同到期提醒',
-    tagline: '把合同到期日变成提前提醒',
-    author: '你的名字',
-    ver: 'V1.0.0',
-    url1: 'https://example.com/contract-reminder',
-    qr1: '扫码打开',
-    url2: 'https://example.com/contract-reminder/download',
-    qr2: '扫码下载',
+    name: '知薇技能精灵',
+    tagline: '把「想做一个工具」变成「做出来了」',
+    author: '胡皓',
+    ver: 'V16.7.0',
+    url1: 'https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26',
+    qr1: '扫码打开网页版',
+    url2: 'https://zhiwei-workshop.app.workbuddy.host/downloads/?sharecode=A2MHVOWR26',
+    qr2: '扫码下载技能包',
     custom: '',
     cells: {
-      cover: { t: '合同那么多，\n到期日还记得吗？', lines: '拖进一份合同，自动列出关键日期与提醒节点。' },
-      pain: { t: '到期日藏在附件里', lines: '想起来时，已经过了一周\n漏一次，损失可能比工具贵很多' },
-      what: { t: '自动读合同\n列出关键日期', lines: '上传 PDF／Word，直接读文本\n到期日、付款日、续约日一次列清\n按剩余天数排序，近的在前' },
-      how: { t: '三步就能用', lines: '拖进合同文件\n确认识别出的关键日期\n导出清单或加入日历提醒' },
-      proof: { t: '它不猜，也不含糊', lines: '只读原文写着的日期\n读不出就标「待核对」\n不编不存在的条款' },
-      out: { t: '你会拿到这些', lines: '一张合同关键日期清单\n提前提醒节点\n可直接转发的提醒文案' },
-      edge: { t: '它不做什么', lines: '不替代律师审合同\n不判断条款风险\n不保证识别 100% 准确' },
-      end: { t: '合同到期前，\n该有人提醒你', lines: '打开就能用，免费试 3 份' },
+      cover: { t: '想做个工具，\n却卡在不会写代码？', lines: '知薇技能精灵：先问清需求，再一步步做成能装的技能包。' },
+      pain: { t: '想法很多，落不了地', lines: '需求说不清、步骤拆不开\n做完不知道对不对、拿出去不敢发' },
+      what: { t: '问、写、做、检、推', lines: '五要素问清需求，写成需求书\n按需求书做出可安装的技能包\n体检过关后出推广图与推广文案' },
+      how: { t: '一句话就能开工', lines: '把想法说给知薇听\n确认需求书与边界\n装进 WorkBuddy，按口令调用' },
+      proof: { t: '不猜，也不夸大', lines: '需求书、教材、规范、体检四件咬合\n体检报告逐项列明过关与否\n能做什么写明什么，不编数字' },
+      out: { t: '你会拿到这些', lines: '一份需求书＋一套可安装技能包\n一份体检报告与修订痕迹\n推广图、推广文案与发布说明' },
+      edge: { t: '它不做什么', lines: '不替代专业法律或医疗判断\n不承诺一次生成即零缺陷\n不自动替你发布到外部平台' },
+      end: { t: '把「想做」变成「做出来了」', lines: '下载技能包，装进 WorkBuddy 就能试' },
     },
   };
 }
@@ -5790,7 +5791,18 @@ function pmPal(id, mode) {
   return PM_PALS.find((x) => x.id === id && !x.dyn) || PM_PALS[1];
 }
 function pmFig(id) { return PM_FIGS.find((f) => f.id === id) || PM_FIGS[0]; }
-const PM_TONES_SORTED = PM_TONES.slice().sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN') || a.id.localeCompare(b.id));
+const PM_TONE_GROUPS = [
+  ['共鸣', '故事', '提问', '清单', '金句', '成果', '说明', '叙述', '短句', '销售式'],
+  ['诗', '词', '赋', '歌', '浪漫式', '爱情式', '鼓舞式', '魅惑式', '蛊惑式', '电影海报式', '情书式'],
+  ['文言文', '政府公文式', '政府报告式', '工作总结', '章程式', '函告式', '通知式', '教员语录式', '大字报式', '皇帝诏曰式', '新闻报道式', '宣言式'],
+  ['夸张', '俏皮可爱', '荒诞式', '一本正经式', '一本正经胡说八道式', '前言不搭后语式', '逻辑混乱式', '折价式', '拼夕夕式', '调侃式', '自嘲式', '哲家式'],
+  ['自定义'],
+];
+const PM_TONE_GROUP = {};
+PM_TONE_GROUPS.forEach((g, gi) => g.forEach((n) => { PM_TONE_GROUP[n] = gi; }));
+const PM_TONES_SORTED = PM_TONES.slice().sort((a, b) =>
+  (PM_TONE_GROUP[a.name] == null ? 9 : PM_TONE_GROUP[a.name]) - (PM_TONE_GROUP[b.name] == null ? 9 : PM_TONE_GROUP[b.name])
+  || a.name.localeCompare(b.name, 'zh-Hans-CN') || a.id.localeCompare(b.id));
 function pmTone(id) { return PM_TONES.find((t) => t.id === id) || PM_TONES[0]; }
 
 /* 文字自适应：先整体缩字号，缩到下限还放不下就截断加省略号——任意长度的输入都不溢出 */
@@ -6351,7 +6363,7 @@ function pmCopyBody(C, id) {
     }
     return dress(L.filter((x) => x !== undefined).join('\n'));
   }
-  // 新增 26 种风格（T1–T26）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
+  // 新增 27 种风格（T1–T27）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
   if (/^T\d+$/.test(id)) {
     const name = (C.name || '').trim() || '这个工具';
     const tag = (C.tagline || '').trim();
@@ -6545,7 +6557,7 @@ function pmCopyBody(C, id) {
       L.push('', '四、不足与后续计划');
       if (edge) L.push('仍需留意：' + edge + '。');
       if (end) L.push(end + '。');
-    } else if (n === 21) { // 毛主席语录式（仅借短句分条的语录体外壳，不拟原话、不入政治表述）
+    } else if (n === 21) { // 教员语录式（仅借短句分条的语录体外壳，不拟原话、不入政治表述）
       L.push('『' + name + '』');
       if (tag) L.push('——' + tag);
       L.push('');
@@ -6605,6 +6617,17 @@ function pmCopyBody(C, id) {
       if (proof || out) L.push('最后落手里是' + (proof || out) + '，不多，但实在。');
       if (edge) L.push('先别指望太多：' + edge + '。');
       if (end) L.push(end + '，够了。');
+    } else if (n === 27) { // 情书式
+      L.push('致正在看这封信的你：');
+      L.push('');
+      if (pain) L.push('有些时候，「' + pain + '」让人心里不踏实，我懂。');
+      if (tag) L.push('所以想认真把' + name + '介绍给你——' + tag + '。');
+      else L.push('所以想认真把' + name + '介绍给你。');
+      if (what) L.push('它' + what + '，这件事我愿意替你记着。');
+      if (how) L.push('若你愿意试，就顺着' + how + '慢慢来。');
+      if (proof || out) L.push('到头来，你手上会多出' + (proof || out) + '。');
+      if (edge) L.push('也把话说明白：' + edge + '，不哄你。');
+      if (end) L.push('', end + '。');
     }
     return dress(L.filter((x) => x !== undefined).join('\n'));
   }
@@ -6670,7 +6693,7 @@ function renderPromo() {
     <div class="panel" id="pmCfg">
       <div class="grp">基本信息</div>
       <label class="f"><span class="k">产品名 <em>显示在抬头与页脚</em></span>
-        <input type="text" data-pk="name" value="${esc(PM.name)}" placeholder="例：合同到期提醒">
+        <input type="text" data-pk="name" value="${esc(PM.name)}" placeholder="例：知薇技能精灵">
       </label>
       <label class="f"><span class="k">一句话定位</span>
         <input type="text" data-pk="tagline" value="${esc(PM.tagline)}" placeholder="例：把合同到期日变成提前提醒">
@@ -10552,7 +10575,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.76'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.78'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
