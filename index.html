@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.30';
+  var BUILD = '2.12.31';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1041,7 +1041,7 @@ body[data-theme="night"] .hsh-dl-btns button.pri{color:var(--on-gold,#16211B)}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.6.0">V2.12.30</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.6.0">V2.12.31</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1128,7 +1128,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.30',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.31',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.6.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -9698,7 +9698,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.30'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.31'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.6.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -10834,11 +10834,24 @@ function bindAboutShareCard() {
   if (cp) cp.onclick = () => { if (typeof lhOpenTexts === 'function') lhOpenTexts(); else location.hash = '#/share'; };
   const zp = document.getElementById('lhZip');
   if (zp) zp.onclick = () => {
-    const a = document.createElement('a');
-    a.href = './downloads/zhiwei-skill-genie-universal.zip';
-    a.download = '知薇技能精灵_V16.6.0_20261228_(zhiwei-skill-genie)_通用版.zip';
-    document.body.appendChild(a); a.click(); a.remove();
-    toast('通用版 zip 已开始下载');
+    const name = '知薇技能精灵_V16.6.0_20261228_(zhiwei-skill-genie)_通用版.zip';
+    const sc = (/[?&]sharecode=([A-Za-z0-9]+)/.exec(location.search || '') || [])[1] || 'A2MHVOWR26';
+    const q = '?sharecode=' + encodeURIComponent(sc);
+    const cnUrl = './downloads/' + encodeURIComponent(name) + q;
+    const enUrl = './downloads/zhiwei-skill-genie-universal.zip' + q;
+    const direct = () => {
+      const a = document.createElement('a');
+      a.href = cnUrl; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('通用版 zip 已开始下载');
+    };
+    if (typeof fetch !== 'function' || typeof Blob === 'undefined' || !window.URL || !URL.createObjectURL) { direct(); return; }
+    const pick = (u) => fetch(u, { credentials: 'same-origin' }).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.blob(); });
+    toast('正在准备下载…');
+    pick(cnUrl).catch(() => pick(enUrl)).then((blob) => {
+      saveBlob(blob, name);
+      toast('通用版 zip 已开始下载');
+    }).catch(direct);
   };
   const flash = (b) => { if (!b) return; const t = b.textContent; b.textContent = '已复制'; setTimeout(() => (b.textContent = t), 1200); };
   const putQR = (blob, name, b) => {
