@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.78';
+  var BUILD = '2.12.80';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1101,7 +1101,7 @@ body[data-mode="light"] .cm-dark{display:none}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.78</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.80</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1188,7 +1188,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.78',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.80',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -5662,7 +5662,7 @@ const PM_TONES = [
   { id: 'P5', name: '俏皮可爱', note: '俏皮可爱：口语＋轻表情，适合年轻受众。' },
   { id: 'P7', name: '政府公文式', note: '政府公文体：说明文体，事实平铺、不夸大。' },
   { id: 'P9', name: '新闻报道式', note: '新闻报道体：记者视角，客观陈述。' },
-  // 新增 27 种风格（T1–T27，各 1 套）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
+  // 新增 29 种风格（T1–T29，各 1 套）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
   { id: 'T1', name: '浪漫式', note: '浪漫式：温柔铺陈，把功能和产出说成一件贴心小事；事实取自配置单。' },
   { id: 'T2', name: '爱情式', note: '爱情式：像告白一样讲产品，先接住痛点再说能做什么；事实取自配置单。' },
   { id: 'T3', name: '鼓舞式', note: '鼓舞式：打气口吻，短句有劲，落点仍是配置单里的产出与边界。' },
@@ -5685,6 +5685,8 @@ const PM_TONES = [
   { id: 'T20', name: '工作总结', note: '工作总结：开展情况／主要做法／取得结果／不足与后续计划，照配置单写实。' },
   { id: 'T21', name: '教员语录式', note: '语录体短句分条，仅借文体外壳、不拟原话；事实取自配置单。' },
   { id: 'T27', name: '情书式', note: '情书式：温柔真切、以心事口吻讲事实；功能与边界照配置单，不夸大。' },
+  { id: 'T28', name: '老太太式', note: '老太太式：家常唠嗑口吻，功能与边界照配置单写实。' },
+  { id: 'T29', name: '老大爷式', note: '老大爷式：实在直白的老人口吻，不编数字、不夸大。' },
   { id: 'T22', name: '大字报式', note: '大字报式：醒目标题＋分条列举，口号只用配置单原话，不编标语。' },
   { id: 'T23', name: '电影海报式', note: '电影海报式：片名／梗概／看点，事实全部取自配置单。' },
   { id: 'T24', name: '皇帝诏曰式', note: '皇帝诏曰式：仿古戏仿文体，功能与边界照配置单写实。' },
@@ -5795,7 +5797,7 @@ const PM_TONE_GROUPS = [
   ['共鸣', '故事', '提问', '清单', '金句', '成果', '说明', '叙述', '短句', '销售式'],
   ['诗', '词', '赋', '歌', '浪漫式', '爱情式', '鼓舞式', '魅惑式', '蛊惑式', '电影海报式', '情书式'],
   ['文言文', '政府公文式', '政府报告式', '工作总结', '章程式', '函告式', '通知式', '教员语录式', '大字报式', '皇帝诏曰式', '新闻报道式', '宣言式'],
-  ['夸张', '俏皮可爱', '荒诞式', '一本正经式', '一本正经胡说八道式', '前言不搭后语式', '逻辑混乱式', '折价式', '拼夕夕式', '调侃式', '自嘲式', '哲家式'],
+  ['夸张', '俏皮可爱', '荒诞式', '一本正经式', '一本正经胡说八道式', '前言不搭后语式', '逻辑混乱式', '折价式', '拼夕夕式', '调侃式', '自嘲式', '哲家式', '老太太式', '老大爷式'],
   ['自定义'],
 ];
 const PM_TONE_GROUP = {};
@@ -6363,7 +6365,7 @@ function pmCopyBody(C, id) {
     }
     return dress(L.filter((x) => x !== undefined).join('\n'));
   }
-  // 新增 27 种风格（T1–T27）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
+  // 新增 29 种风格（T1–T29）：外壳按风格放飞，事实仍只取配置单，不编数字、不承诺效果
   if (/^T\d+$/.test(id)) {
     const name = (C.name || '').trim() || '这个工具';
     const tag = (C.tagline || '').trim();
@@ -6628,6 +6630,24 @@ function pmCopyBody(C, id) {
       if (proof || out) L.push('到头来，你手上会多出' + (proof || out) + '。');
       if (edge) L.push('也把话说明白：' + edge + '，不哄你。');
       if (end) L.push('', end + '。');
+    } else if (n === 28) { // 老太太式
+      L.push('哎哟，跟你说啊，' + name + '这玩意儿');
+      L.push(tag ? '就是' + tag + '，可实在了。' : '真是挺实在的。');
+      if (pain) L.push('以前遇到「' + pain + '」，我这心里头啊，急得不行。');
+      if (what) L.push('好在它' + what + '，不用我再瞎忙活。');
+      if (how) L.push('用起来也不难：' + how + '。');
+      if (proof || out) L.push('到头来' + (proof || out) + '，看得见摸得着。');
+      if (edge) L.push('不过话说回来，' + edge + '，咱可得记牢。');
+      if (end) L.push('', end + '，有空你也试试呗。');
+    } else if (n === 29) { // 老大爷式
+      L.push('咳，我说两句啊，' + name + '这个东西');
+      L.push(tag ? '，说白了就是' + tag + '。' : '，倒是挺讲实际。');
+      if (pain) L.push('过去为「' + pain + '」没少犯愁。');
+      if (what) L.push('它能' + what + '，省了不少事。');
+      if (how) L.push('怎么弄？' + how + '，顺顺当当的。');
+      if (proof || out) L.push('弄完能落着' + (proof || out) + '，实在。');
+      if (edge) L.push('当然了，' + edge + '，这话我得先撂前头。');
+      if (end) L.push('', end + '，你自个儿掂量着来。');
     }
     return dress(L.filter((x) => x !== undefined).join('\n'));
   }
@@ -6837,7 +6857,7 @@ function renderPromo() {
     const box = $('#pmSkinCustom');
     if (box) {
       box.hidden = false;
-      const v = dgSkin('custom', bm);
+      const v = dgSkin(PM_PAL, bm);
       box.querySelectorAll('[data-pm-c]').forEach((inp) => {
         const k = inp.getAttribute('data-pm-c');
         if (v[k] && inp.value !== v[k]) inp.value = v[k];
@@ -7266,7 +7286,7 @@ function dgCustInp(k, label, attr, val) {
   return '<label>' + label + '<input type="color" ' + attr + '="' + k + '" value="' + val + '" aria-label="' + label + '"><span class="cust-hex">' + val.toUpperCase() + '</span></label>';
 }
 function pmCustomPanelHTML(attr, bm, show) {
-  const v = dgSkin('custom', bm);
+  const v = dgSkin(PM_PAL, bm);
   const keys = ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'];
   const names = ['主色', '点缀色', '背景', '线色', '正文', '次文字'];
   return '<div class="skin-custom" id="pmSkinCustom"' + (show ? '' : ' hidden') + '>'
@@ -10575,7 +10595,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.78'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.80'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
