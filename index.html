@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.98';
+  var BUILD = '2.12.100';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1149,7 +1149,7 @@ body[data-mode="light"] .cm-dark{display:none}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.98</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.100</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1236,7 +1236,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.98',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.100',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -5445,12 +5445,12 @@ function renderStore() {
 function renderAbout() {
   const works = A_WORKS.map((w) => `
     <div class="work">
-      <a class="imglink" href="${w.url}" target="_blank" rel="noopener" aria-label="打开 ${aEsc(w.name)} 主站"><img src="${w.img}" alt="${aEsc(w.name)}"></a>
+      <a class="imglink" href="${w.url}" target="_self" rel="noopener" aria-label="打开 ${aEsc(w.name)} 主站"><img src="${w.img}" alt="${aEsc(w.name)}"></a>
       <div class="wb">
         <b>${aEsc(w.name)}</b>
         <span>${aEsc(w.desc)}</span>
-        <a href="${w.url}" target="_blank" rel="noopener">打开看看 →</a>
-        ${w.backup ? `<a class="alt" href="${w.backup}" target="_blank" rel="noopener">备用入口 · GitHub</a>` : ''}
+        <a href="${w.url}" target="_self" rel="noopener">打开看看 →</a>
+        ${w.backup ? `<a class="alt" href="${w.backup}" target="_self" rel="noopener">备用入口 · GitHub</a>` : ''}
       </div>
     </div>`).join('');
 
@@ -5465,7 +5465,7 @@ function renderAbout() {
           <div class="hint" style="margin:1px 0 0">把「想做一个工具」变成「做出来了」</div>
         </div>
       </div>
-      <div class="zw-author"><span>作者：胡皓</span><a href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">作者主页 <small>↗</small></a></div>
+      <div class="zw-author"><span>作者：胡皓</span><a href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_self" rel="noopener">作者主页 <small>↗</small></a></div>
       <div class="about-kv-list">
         <div class="about-kv"><span>版本</span><b>网页版 ${esc(APP_INFO.webVer)} ｜ 基于技能内核 ${esc(APP_INFO.version)}</b></div>
         <div class="about-kv"><span>内核</span><b>知薇技能精灵 · guided-skill-writing</b></div>
@@ -5498,11 +5498,11 @@ function renderAbout() {
     <div class="sect"><h2>分享本技能</h2><span class="sub">分享图 · 26 套文案 · 技能包</span></div>
     <div class="panel wb-inv-card">
       <div class="wbpromo-wrap"><div class="wbpromo">
-        <a class="wbpromo-qr" href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener" aria-label="打开 WorkBuddy 邀请链接"><img src="img/qr-workbuddy-invite.png" alt="WorkBuddy 邀请二维码"></a>
+        <a class="wbpromo-qr" href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_self" rel="noopener" aria-label="打开 WorkBuddy 邀请链接"><img src="img/qr-workbuddy-invite.png" alt="WorkBuddy 邀请二维码"></a>
         <div class="wbpromo-tx"><b>WorkBuddy · 注册领 2000 积分</b>
           <span>我帮你，轻松搞定工作大小事。扫码或点按钮，用邀请链接注册即可。</span>
-          <div class="wbpromo-acts"><a class="wbpromo-go" href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener">用邀请链接注册 →</a><button type="button" class="wbpromo-copy" id="wbInvCopy">复制链接</button></div>
-          <p class="wb-inv-url">邀请链接：<a href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_blank" rel="noopener">https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65</a></p>
+          <div class="wbpromo-acts"><a class="wbpromo-go" href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_self" rel="noopener">用邀请链接注册 →</a><button type="button" class="wbpromo-copy" id="wbInvCopy">复制链接</button></div>
+          <p class="wb-inv-url">邀请链接：<a href="https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65" target="_self" rel="noopener">https://www.workbuddy.cn/events/invite?inviteCode=0z6x30fz65</a></p>
         </div>
       </div></div>
     </div>
@@ -5517,8 +5517,8 @@ function renderAbout() {
           <div class="qrcodes"><div class="qrcode-item"><canvas class="qr-canvas" id="qrWebCanvas" width="900" height="900" role="img" aria-label="主站网页版二维码"></canvas><span class="qcode-cap">主站</span></div><div class="qrcode-item"><img src="img/qr-workshop-bak.png" alt="备用站网页版二维码"><span class="qcode-cap">备用站</span></div></div>
           <div class="qrinfo"><b>网页版</b><span>打开工坊，在线用 可存为书签</span>
             <div class="qlinks">
-              <div class="qrow"><div class="qrow-t">主站</div><div class="qrow-act"><a class="qbtn go" href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_blank" rel="noopener">打开主站</a><button type="button" data-cp="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26">复制链接</button><button type="button" data-qrw="qrWebCanvas" data-name="网页版主站">复制二维码</button></div></div>
-              <div class="qrow"><div class="qrow-t">备用站</div><div class="qrow-act"><a class="qbtn go" href="https://asktai.github.io/ZWJNZS/" target="_blank" rel="noopener">打开备用站</a><button type="button" data-cp="https://asktai.github.io/ZWJNZS/">复制链接</button><button type="button" data-qri="img/qr-workshop-bak.png" data-name="网页版备用站">复制二维码</button></div></div>
+              <div class="qrow"><div class="qrow-t">主站</div><div class="qrow-act"><a class="qbtn go" href="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26" target="_self" rel="noopener">打开主站</a><button type="button" data-cp="https://zhiwei-workshop.app.workbuddy.host/?sharecode=A2MHVOWR26">复制链接</button><button type="button" data-qrw="qrWebCanvas" data-name="网页版主站">复制二维码</button></div></div>
+              <div class="qrow"><div class="qrow-t">备用站</div><div class="qrow-act"><a class="qbtn go" href="https://asktai.github.io/ZWJNZS/" target="_self" rel="noopener">打开备用站</a><button type="button" data-cp="https://asktai.github.io/ZWJNZS/">复制链接</button><button type="button" data-qri="img/qr-workshop-bak.png" data-name="网页版备用站">复制二维码</button></div></div>
             </div>
           </div>
         </div>
@@ -5526,8 +5526,8 @@ function renderAbout() {
           <div class="qrcodes"><div class="qrcode-item"><canvas class="qr-canvas" id="qrDlCanvas" width="900" height="900" role="img" aria-label="主站技能包下载页二维码"></canvas><span class="qcode-cap">主站</span></div><div class="qrcode-item"><img src="img/qr-download-bak.png" alt="备用站技能包下载页二维码"><span class="qcode-cap">备用站</span></div></div>
           <div class="qrinfo"><b>技能包</b><span>装进 WorkBuddy 后说「知薇」 别的平台用通用版 zip</span>
             <div class="qlinks">
-              <div class="qrow"><div class="qrow-t">主站</div><div class="qrow-act"><a class="qbtn go" href="https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26" target="_blank" rel="noopener">打开下载页</a><button type="button" data-cp="https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26">复制链接</button><button type="button" data-qrw="qrDlCanvas" data-name="技能包下载页">复制二维码</button></div></div>
-              <div class="qrow"><div class="qrow-t">备用站</div><div class="qrow-act"><a class="qbtn go" href="https://asktai.github.io/ZWJNZS/dl.html" target="_blank" rel="noopener">打开备用站</a><button type="button" data-cp="https://asktai.github.io/ZWJNZS/dl.html">复制链接</button><button type="button" data-qri="img/qr-download-bak.png" data-name="技能包备用站">复制二维码</button></div></div>
+              <div class="qrow"><div class="qrow-t">主站</div><div class="qrow-act"><a class="qbtn go" href="https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26" target="_self" rel="noopener">打开下载页</a><button type="button" data-cp="https://zhiwei-workshop.app.workbuddy.host/dl.html?sharecode=A2MHVOWR26">复制链接</button><button type="button" data-qrw="qrDlCanvas" data-name="技能包下载页">复制二维码</button></div></div>
+              <div class="qrow"><div class="qrow-t">备用站</div><div class="qrow-act"><a class="qbtn go" href="https://asktai.github.io/ZWJNZS/dl.html" target="_self" rel="noopener">打开备用站</a><button type="button" data-cp="https://asktai.github.io/ZWJNZS/dl.html">复制链接</button><button type="button" data-qri="img/qr-download-bak.png" data-name="技能包备用站">复制二维码</button></div></div>
             </div>
           </div>
         </div>
@@ -5552,7 +5552,7 @@ function renderAbout() {
       <div class="works">${works}</div>
       <div class="promo-figure">
         <div class="promo-fig-hd"><b>一张图看懂五个工具</b><span>推广海报 · 可保存转发</span></div>
-        <a href="img/promo-poster.png" target="_blank" rel="noopener" aria-label="打开推广海报大图">
+        <a href="img/promo-poster.png" target="_self" rel="noopener" aria-label="打开推广海报大图">
           <img src="img/promo-poster.png" alt="知薇工坊推广海报：五个工具一句话介绍＋五个二维码">
         </a>
         <div class="promo-fig-ft">点图看大图，长按可保存／转发</div>
@@ -5564,6 +5564,7 @@ function renderAbout() {
     </div>
   `);
   bindAboutShareCard();
+  bindAboutSelfOpen();
 }
 
 /* ══ 八范畴页：问／写／学／推 ══════════════════════════
@@ -10806,7 +10807,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.98'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.100'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -11953,6 +11954,33 @@ function lhOpenTexts() {
     setTimeout(() => { close(); }, 700);
   });
 }
+/* 关于页外链：先在同一个标签页打开；600ms 内未发生导航（宿主拦截）则降级新开页 */
+function zwSelfOpen(url, ev) {
+  if (!url) return;
+  if (ev && (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey)) return;
+  if (ev) ev.preventDefault();
+  var left = false;
+  var onLeave = function () { left = true; };
+  window.addEventListener('pagehide', onLeave, { once: true });
+  window.addEventListener('beforeunload', onLeave, { once: true });
+  try { window.location.assign(url); } catch (e) { /* 交给降级 */ }
+  setTimeout(function () {
+    if (left) return;
+    window.removeEventListener('pagehide', onLeave);
+    window.removeEventListener('beforeunload', onLeave);
+    var w = null;
+    try { w = window.open(url, '_blank'); if (w) w.opener = null; } catch (e) {}
+    toast(w ? '当前页无法打开，已改为新开页' : '当前页无法打开，新开页也被拦截，请长按复制链接');
+  }, 600);
+}
+function bindAboutSelfOpen() {
+  document.querySelectorAll('#view a[target="_self"]').forEach(function (a) {
+    if (a.getAttribute('data-zw-self')) return;
+    a.setAttribute('data-zw-self', '1');
+    a.addEventListener('click', function (e) { zwSelfOpen(a.href, e); });
+  });
+}
+
 function bindAboutShareCard() {
   drawAboutQRs();
   // WorkBuddy 邀请推广：官方原版二维码 PNG＋复制邀请链接（明文保留）
@@ -11966,7 +11994,7 @@ function bindAboutShareCard() {
   if (cp) cp.onclick = () => { if (typeof lhOpenTexts === 'function') lhOpenTexts(); else location.hash = '#/share'; };
   const zp = document.getElementById('lhZip');
   if (zp) zp.onclick = () => {
-    const name = '知薇技能精灵_V16.7.0_20261229_(zhiwei-skill-genie)_通用版.zip';
+    const name = '知薇技能精灵_V16.7.0_20261229_通用版(zhiwei-skill-genie).zip';
     const sc = (/[?&]sharecode=([A-Za-z0-9]+)/.exec(location.search || '') || [])[1] || 'A2MHVOWR26';
     const q = '?sharecode=' + encodeURIComponent(sc);
     const cnUrl = './downloads/' + encodeURIComponent(name) + q;
