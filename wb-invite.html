@@ -89,7 +89,7 @@ body{margin:0;background:var(--cream);color:var(--ink);
     <p class="hint">扫码与按钮指向同一条邀请链接；注册完成后回到知薇工坊，登录即可使用免费 AI 额度。</p>
   </div>
   <div class="foot">
-    知薇技能精灵 网页版 V2.12.103 ｜ 基于技能内核 V16.7.0<br>
+    知薇技能精灵 网页版 V2.12.115 ｜ 基于技能内核 V16.7.0<br>
     <a href="./index.html?sharecode=A2MHVOWR26">回到知薇工坊主页</a>
   </div>
 </div>
@@ -99,7 +99,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 </script>
 <script>
 (function () {
-  var THEMES = ['blossom', 'paper', '', 'night'];   // 首项＝默认海棠；''＝水绿基色
+  var THEMES = ['blossom', 'paper', '', 'night'];   // 首项＝默认海棠；''＝水碧基色
   var t = new URLSearchParams(location.search).get('t');
   if (THEMES.indexOf(t) >= 0) document.body.dataset.theme = t;
   document.getElementById('themeBtn').onclick = function () {
@@ -218,7 +218,7 @@ const LANG_EN = {
   "知薇工坊":"Zhiwei Workshop",
   "网页自身版本；判据取自技能本体 V16.7.0":"Web version; based on skill kernel V16.7.0",
   "主题皮肤":"Theme","界面语言":"Language","语言（简 / 繁 / 英）":"Language (Simplified / Traditional / EN)",
-  "主题":"Theme","海棠":"Blossom","水绿":"Jade","陈宣":"Paper","墨竹":"Ink Bamboo",
+  "主题":"Theme","海棠":"Blossom","水碧":"Water Azure","陈宣":"Paper","墨竹":"Ink Bamboo",
   "登录":"Sign in","退出登录":"Sign out","用 WorkBuddy 账号登录":"Sign in with WorkBuddy",
   "分享给朋友":"Share with friends","分享":"Share",
   "问AI":"Ask AI","挖需求":"Discover","写技能":"Build","体检":"Check","我的":"Me","更多":"More",
@@ -323,7 +323,9 @@ const LANG_EN = {
   "扫码与按钮指向同一条邀请链接；注册完成后回到知薇工坊，登录即可使用免费 AI 额度。":"The QR and button point to the same invite link; after signing up, return to Zhiwei Workshop and sign in for free AI quota.",
   "回到知薇工坊主页":"Back to Zhiwei Workshop",
   "皮肤":"Skin",
-  "浅色":"Light",
+  "日（浅色）":"Day (Light)",
+"夜（深色）":"Night (Dark)",
+"浅色":"Light",
   "深色":"Dark",
   "自定义":"Custom",
   "自定义名称":"Custom name",
@@ -332,34 +334,34 @@ const LANG_EN = {
   "前进":"Forward",
   "预览":"Preview",
   "色卡编辑器":"Color card editor",
-  "经典红":"Classic Red",
+  "朱门红":"Zhu Men Red",
   "海蓝":"Ocean Blue",
   "翠微":"Verdant Hill",
   "紫罗兰":"Violet",
-  "樱花粉":"Sakura Pink",
+  "桃红":"Peach Red",
   "小黄人":"Minion Yellow",
-  "墨灰":"Slate Gray",
+  "彩虹":"Rainbow",
   "天青":"Celadon",
-  "星巴咖":"Mocha Green",
-  "桃粉":"Peach Pink",
+  "沉香":"Agarwood",
+  "柳黄":"Willow Yellow",
   "朱砂痣":"Cinnabar Red",
-  "暖砂":"Warm Sand",
-  "松烟":"Pine Smoke",
-  "深底金":"Deep Gold",
-  "豆绿":"Bean Green",
+  "暮山紫":"Twilight Violet",
+  "孔雀蓝":"Peacock Blue",
+  "王朝":"Han Dynasty",
+  "胭脂翠":"Rouge Jade",
   "白月光":"Moonlight",
-  "青花瓷":"Blue & White",
+  "青瓷":"Qingci Blue",
   "靛蓝":"Indigo Blue",
   "香芋":"Taro Purple",
   "素墨":"Plain Ink",
-  "魅紫":"Charm Purple",
+  "宝莉":"Baoli Purple",
   "紫薇":"Ziwei Purple",
   "暖阳":"Warm Sun",
   "香橙":"Sweet Orange",
   "爱马橙":"Hermes Orange",
   "香奈粉":"Couture Pink",
   "卡宴红":"Cayenne Red",
-  "问界绿":"Wenjie Green",
+  "竹青":"Bamboo Green",
   "钢铁侠":"Iron Man",
   "绿巨人":"Hulk Green",
   "美队长":"Captain Blue",
