@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#FDFBF7">
+<meta name="theme-color" content="#FBF1EF">
 <meta name="format-detection" content="telephone=no">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.100';
+  var BUILD = '2.12.101';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1144,12 +1144,12 @@ body[data-mode="light"] .cm-dark{display:none}
 </style>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
-<body data-theme="red" data-mode="light">
+<body data-theme="blossom" data-mode="light">
 
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.100</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.101</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1236,7 +1236,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.100',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.101',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -10202,7 +10202,7 @@ const QR_THEME = {
   captain: { center:'#1F3D8C', on:'#FFFFFF', finder1:'#1F3D8C' },
   chili:   { center:'#BF4F00', on:'#FFFFFF', finder1:'#BF4F00' }
 };
-QR_THEME.custom = QR_THEME.red;
+QR_THEME.custom = QR_THEME.blossom;
 const QR_RAINBOW = ['#D92B2B','#E86A00','#8E24AA','#2E9E5B','#10989C','#1E64D8'];
 const QR_SKILL   = ['#F07C00','#F05A28','#D92B5B','#B2208A','#8E24AA','#6A1B9A'];
 function qrHexRgb(h) {
@@ -10217,7 +10217,7 @@ function qrGrad(stops, t) {
 }
 function qrTheme() {
   const t = (document.body && document.body.getAttribute('data-theme')) || (typeof shareTheme === 'function' ? shareTheme() : 'blossom');
-  return QR_THEME[t] || QR_THEME.red;
+  return QR_THEME[t] || QR_THEME.blossom;
 }
 function shareQR(ctx, url, x, y, size, qz) {
   const qr = qrcode(0, 'H');
@@ -10807,7 +10807,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.100'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.101'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -12622,7 +12622,7 @@ const DG_CUSTOM_KEY = 'zw_dg_custom';
 const PM_CUSTOM_KEY = 'zw_pm_custom';
 function customKey(scope) { return scope === 'dg' ? DG_CUSTOM_KEY : scope === 'pm' ? PM_CUSTOM_KEY : CUSTOM_KEY; }
 const SKINS = ['red', 'cayenne', 'ironman', 'blossom', 'pink', 'chanel', 'chili', 'hermes', 'orange', 'sunny', 'amber', 'paper', 'hulk', 'green', 'jade', 'wenjie', 'night', 'sky', 'mocha', 'blue', 'captain', 'gray', 'violet', 'ziwei', 'charm', 'taofen', 'zhusha', 'nuansha', 'songyan', 'deepgold', 'doulv', 'moonlight', 'bluewhite', 'dianlan', 'taro', 'sumo'];   // 卡面顺序：按色系穿插（红粉→橙棕→绿青→蓝灰→紫，旧四套已穿插其中）→ 自定义（共 36 套，与 36 张拟定色卡一一对应）
-const SKIN_DEFAULT = 'red';            // 新访客默认：经典红 · 浅色
+const SKIN_DEFAULT = 'blossom';        // 新访客默认：海棠 · 浅色（V2.12.4 原口径，V2.12.101 恢复）
 const SKIN_MODE_DEF = { blossom: 'light', jade: 'light', paper: 'light', night: 'dark' };
 const SKIN_NAMES = { red: '经典红', cayenne: '卡宴红', ironman: '钢铁侠', blossom: '海棠', pink: '樱花粉', chanel: '香奈粉', chili: '小米辣', hermes: '爱马橙', orange: '香橙', sunny: '暖阳', amber: '小黄人', paper: '陈宣', hulk: '绿巨人', green: '抹茶', jade: '水绿', wenjie: '问界绿', night: '墨竹', sky: '天青', mocha: '星巴咖', blue: '海蓝', captain: '美队长', gray: '墨灰', violet: '紫罗兰', ziwei: '紫薇', charm: '魅紫', taofen: '桃粉', zhusha: '朱砂痣', nuansha: '暖砂', songyan: '松烟', deepgold: '深底金', doulv: '豆绿', moonlight: '白月光', bluewhite: '青花瓷', dianlan: '靛蓝', taro: '香芋', sumo: '素墨', custom: '自定义' };
 const SKIN_META = {"red":{"name":"经典红","defMode":"light","light":{"bg":"#FFF2F4","paper":"#FFFFFF","bar":"#D4314C","dot":"#B22940","ink":"#301C20","line":"#FFE7EB"},"dark":{"bg":"#191213","paper":"#281D1F","bar":"#FF4D6B","dot":"#DF7688","ink":"#EFEBEC","line":"#3C2A2D"}},"cayenne":{"name":"卡宴红","defMode":"light","light":{"bg":"#FAF0F1","paper":"#FFFFFF","bar":"#B01B24","dot":"#7F1119","ink":"#301C1E","line":"#F6E4E5"},"dark":{"bg":"#191212","paper":"#281D1E","bar":"#E7646C","dot":"#EC6F78","ink":"#EFEBEB","line":"#3C2A2B"}},"ironman":{"name":"钢铁侠","defMode":"light","light":{"bg":"#FBF1F1","paper":"#FFFFFF","bar":"#C62828","dot":"#957017","ink":"#301C1C","line":"#F8E5E5"},"dark":{"bg":"#191212","paper":"#281D1D","bar":"#E16B6B","dot":"#C9971F","ink":"#EFEBEB","line":"#3C2A2A"}},"blossom":{"name":"海棠","defMode":"light","light":{"bg":"#FBF1EF","paper":"#FFFFFF","bar":"#B23A55","dot":"#B84862","ink":"#3B2A2E","line":"#F0DCDE"},"dark":{"bg":"#191214","paper":"#281D20","bar":"#D2758A","dot":"#CD7E91","ink":"#EFEBEC","line":"#3C2A2E"}},"pink":{"name":"樱花粉","defMode":"light","light":{"bg":"#FEF3F8","paper":"#FFFFFF","bar":"#C63C81","dot":"#B93472","ink":"#301C26","line":"#FDE9F3"},"dark":{"bg":"#191216","paper":"#281D22","bar":"#EE59A2","dot":"#D978A5","ink":"#EFEBED","line":"#3C2A33"}},"chanel":{"name":"香奈粉","defMode":"l","light":{"bg":"#FFF4F8","paper":"#FFFFFF","bar":"#C9386C","dot":"#2E8F86","ink":"#2E1520","line":"#CBE3F5"},"dark":{"bg":"#1D1420","paper":"#2B1F2B","bar":"#F472A3","dot":"#6FE0CB","ink":"#FFF0F6","line":"#5C4A36"}},"chili":{"name":"小米辣","defMode":"l","light":{"bg":"#FFE8E0","paper":"#FFF5F1","bar":"#BF4F00","dot":"#D6301F","ink":"#30241C","line":"#F5C3B0"},"dark":{"bg":"#191512","paper":"#28221D","bar":"#FF6900","dot":"#EA786C","ink":"#EFEDEB","line":"#3C312A"}},"hermes":{"name":"爱马橙","defMode":"l","light":{"bg":"#FBE7D2","paper":"#FFF7EE","bar":"#F37021","dot":"#B34A00","ink":"#2A1206","line":"#E5BE93"},"dark":{"bg":"#21140D","paper":"#322018","bar":"#FF8A3D","dot":"#F07A2E","ink":"#FFF3E8","line":"#463023"}},"orange":{"name":"香橙","defMode":"l","light":{"bg":"#FFF0C2","paper":"#FFFBE9","bar":"#C05000","dot":"#2E7D32","ink":"#2F3A21","line":"#EED388"},"dark":{"bg":"#0F2634","paper":"#193648","bar":"#FFB03A","dot":"#6EE07E","ink":"#F2F6EE","line":"#2A4D62"}},"sunny":{"name":"暖阳","defMode":"light","light":{"bg":"#FEFAF3","paper":"#FFFFFF","bar":"#916A27","dot":"#9E6B10","ink":"#30291C","line":"#FEF6E8"},"dark":{"bg":"#191712","paper":"#28241D","bar":"#F5B442","dot":"#D18E15","ink":"#EFEEEB","line":"#3C362A"}},"amber":{"name":"小黄人","defMode":"l","light":{"bg":"#FFFBEA","paper":"#FFFFFF","bar":"#F2C200","dot":"#2B4C8C","ink":"#2B2410","line":"#F7ECC8"},"dark":{"bg":"#131722","paper":"#202636","bar":"#FFD83D","dot":"#6B96E8","ink":"#F2F1EB","line":"#333B4F"}},"paper":{"name":"陈宣","defMode":"light","light":{"bg":"#EDE0C4","paper":"#F6EDDA","bar":"#5F6B4A","dot":"#8A6526","ink":"#3B2E1F","line":"#D5C4A2"},"dark":{"bg":"#171912","paper":"#24281D","bar":"#8B9B6E","dot":"#C89237","ink":"#EEEFEB","line":"#363C2A"}},"hulk":{"name":"绿巨人","defMode":"light","light":{"bg":"#F5F8F1","paper":"#FFFFFF","bar":"#4D7E27","dot":"#3E6E1C","ink":"#25301C","line":"#ECF3E6"},"dark":{"bg":"#151912","paper":"#22281D","bar":"#67A833","dot":"#63AF2C","ink":"#EDEFEB","line":"#323C2A"}},"green":{"name":"抹茶","defMode":"light","light":{"bg":"#F1FBF5","paper":"#FFFFFF","bar":"#16823E","dot":"#178841","ink":"#1C3024","line":"#E4F8EC"},"dark":{"bg":"#121915","paper":"#1D2821","bar":"#22C55E","dot":"#1EB355","ink":"#EBEFED","line":"#2A3C31"}},"jade":{"name":"水绿","defMode":"light","light":{"bg":"#EEF7F2","paper":"#FFFFFF","bar":"#44765C","dot":"#1BA784","ink":"#314A43","line":"#D5E7DD"},"dark":{"bg":"#121916","paper":"#1D2822","bar":"#5DA27E","dot":"#1CB08B","ink":"#EBEFED","line":"#2A3C33"}},"wenjie":{"name":"问界绿","defMode":"light","light":{"bg":"#F0F7F5","paper":"#FFFFFF","bar":"#1D805B","dot":"#136142","ink":"#1C3029","line":"#E4F1EC"},"dark":{"bg":"#121917","paper":"#1D2824","bar":"#26AB79","dot":"#22AF77","ink":"#EBEFEE","line":"#2A3C35"}},"night":{"name":"墨竹","defMode":"dark","light":{"bg":"#F4FBF9","paper":"#FFFFFF","bar":"#367D62","dot":"#8D7248","ink":"#1C3029","line":"#EBF9F3"},"dark":{"bg":"#161E1A","paper":"#202B25","bar":"#57C99E","dot":"#DDB271","ink":"#E8F1EA","line":"#2E3D35"}},"sky":{"name":"天青","defMode":"light","light":{"bg":"#F6FBFB","paper":"#FFFFFF","bar":"#45797A","dot":"#2E8184","ink":"#1C3030","line":"#EEF8F8"},"dark":{"bg":"#121919","paper":"#1D2728","bar":"#6FC3C4","dot":"#3DAAAE","ink":"#EBEFEF","line":"#2A3C3C"}},"mocha":{"name":"星巴咖","defMode":"light","light":{"bg":"#EEF6F3","paper":"#FFFFFF","bar":"#00704A","dot":"#6F4E37","ink":"#1C3029","line":"#E0EEE9"},"dark":{"bg":"#121917","paper":"#1D2824","bar":"#00AD73","dot":"#BB9377","ink":"#EBEFEE","line":"#2A3C36"}},"blue":{"name":"海蓝","defMode":"light","light":{"bg":"#F2F7FE","paper":"#FFFFFF","bar":"#326ED1","dot":"#2A5FB8","ink":"#1C2430","line":"#E7F0FE"},"dark":{"bg":"#121519","paper":"#1D2128","bar":"#4F8FF7","dot":"#6E98DE","ink":"#EBEDEF","line":"#2A313C"}},"captain":{"name":"美队长","defMode":"light","light":{"bg":"#F0F2F8","paper":"#FFFFFF","bar":"#1F3D8C","dot":"#C62828","ink":"#1C2230","line":"#E4E8F1"},"dark":{"bg":"#121419","paper":"#1D2028","bar":"#6D8CDF","dot":"#E37373","ink":"#EBECEF","line":"#2A2F3C"}},"gray":{"name":"墨灰","defMode":"light","light":{"bg":"#F6F7F9","paper":"#FFFFFF","bar":"#677385","dot":"#5B677A","ink":"#20252C","line":"#EFF1F4"},"dark":{"bg":"#121519","paper":"#1D2128","bar":"#8492A9","dot":"#8A98AD","ink":"#EBEDEF","line":"#2B313B"}},"violet":{"name":"紫罗兰","defMode":"l","light":{"bg":"#EBE0FB","paper":"#F8F2FF","bar":"#964CDC","dot":"#7B3BC4","ink":"#261C30","line":"#D7C2F2"},"dark":{"bg":"#161219","paper":"#231D28","bar":"#B46DF8","dot":"#AB82D9","ink":"#EDEBEF","line":"#332A3C"}},"ziwei":{"name":"紫薇","defMode":"l","light":{"bg":"#F8E6F1","paper":"#FEF6FB","bar":"#8F3FA8","dot":"#66297A","ink":"#2B1C30","line":"#E8C4DC"},"dark":{"bg":"#181219","paper":"#251D28","bar":"#B776CC","dot":"#BE7DD3","ink":"#EEEBEF","line":"#382A3C"}},"charm":{"name":"魅紫","defMode":"l","light":{"bg":"#FBE2F7","paper":"#FFF4FC","bar":"#BD37B3","dot":"#8F2187","ink":"#301C2F","line":"#EFC0E8"},"dark":{"bg":"#191219","paper":"#281D27","bar":"#D567CD","dot":"#DD6AD4","ink":"#EFEBEF","line":"#3C2A3B"}},"taofen":{"name":"桃粉","defMode":"light","light":{"bg":"#FDF1F2","paper":"#FEF9F9","bar":"#D9738A","dot":"#A35668","ink":"#3B262A","line":"#EDCFD5"},"dark":{"bg":"#282627","paper":"#373536","bar":"#E192A4","dot":"#B57886","ink":"#E7E5E5","line":"#423A3C"}},"zhusha":{"name":"朱砂痣","defMode":"light","light":{"bg":"#FBF5F0","paper":"#FDFAF8","bar":"#B02E36","dot":"#842228","ink":"#2A2030","line":"#F0DDD6"},"dark":{"bg":"#272726","paper":"#363635","bar":"#C15C62","dot":"#9D4E53","ink":"#E5E4E6","line":"#433E3C"}},"nuansha":{"name":"暖砂","defMode":"light","light":{"bg":"#EFE0C2","paper":"#F8F1E4","bar":"#A9764B","dot":"#7F5838","ink":"#332B21","line":"#D6BC92"},"dark":{"bg":"#262522","paper":"#353431","bar":"#BC9473","dot":"#997960","ink":"#E7E6E4","line":"#3C3529"}},"songyan":{"name":"松烟","defMode":"light","light":{"bg":"#EDEDEC","paper":"#F7F7F6","bar":"#90836F","dot":"#A29888","ink":"#2C2B29","line":"#A8A6A3"},"dark":{"bg":"#1B1917","paper":"#2B2927","bar":"#B9A88E","dot":"#CABEAA","ink":"#F2EDE6","line":"#3E3933"}},"deepgold":{"name":"深底金","defMode":"light","light":{"bg":"#ECEDEE","paper":"#F6F7F7","bar":"#B18B49","dot":"#BB9E6B","ink":"#2C2B29","line":"#A0A8B3"},"dark":{"bg":"#111C2E","paper":"#222C3D","bar":"#E3B25E","dot":"#EAC586","ink":"#F2EDE3","line":"#2C3D57"}},"doulv":{"name":"豆绿","defMode":"light","light":{"bg":"#F2F4EC","paper":"#F9FAF6","bar":"#7E9360","dot":"#5E6E48","ink":"#2E3627","line":"#D8E0C9"},"dark":{"bg":"#272726","paper":"#363635","bar":"#9AAB83","dot":"#7E8B6D","ink":"#E6E7E5","line":"#3C3F38"}},"moonlight":{"name":"白月光","defMode":"light","light":{"bg":"#F4F8FC","paper":"#FAFCFE","bar":"#4E739C","dot":"#3A5675","ink":"#243447","line":"#DCE6F0"},"dark":{"bg":"#272728","paper":"#363637","bar":"#7592B2","dot":"#617891","ink":"#E5E7E9","line":"#3E4043"}},"bluewhite":{"name":"青花瓷","defMode":"light","light":{"bg":"#F7F9F6","paper":"#FBFCFB","bar":"#1E4E9B","dot":"#163A74","ink":"#16233A","line":"#D3E0F0"},"dark":{"bg":"#272727","paper":"#363636","bar":"#5075B1","dot":"#456190","ink":"#E3E5E7","line":"#3B3F43"}},"dianlan":{"name":"靛蓝","defMode":"light","light":{"bg":"#ECECEE","paper":"#F6F6F7","bar":"#44519F","dot":"#6772AE","ink":"#2B2B2D","line":"#A0A4B9"},"dark":{"bg":"#10152E","paper":"#21253D","bar":"#5768CC","dot":"#818ED9","ink":"#EDF0FA","line":"#2B3463"}},"taro":{"name":"香芋","defMode":"light","light":{"bg":"#F0E7F1","paper":"#F8F4F9","bar":"#9B7BB8","dot":"#7A4FA8","ink":"#322742","line":"#DBC9DD"},"dark":{"bg":"#262526","paper":"#353435","bar":"#B198C8","dot":"#9572B9","ink":"#E6E5E8","line":"#3D383E"}},"sumo":{"name":"素墨","defMode":"light","light":{"bg":"#F4F5F5","paper":"#FAFAFA","bar":"#3E464C","dot":"#2E3439","ink":"#23282C","line":"#D8DCDE"},"dark":{"bg":"#272727","paper":"#363636","bar":"#686F73","dot":"#585D61","ink":"#E5E5E6","line":"#3C3E3E"}}};
@@ -13115,7 +13115,7 @@ const ZW_HIST = { stack: [], idx: -1, limit: 60, timer: 0 };
 function zwHistSnap() {
   let dg = null;
   try { dg = JSON.parse(JSON.stringify(DG)); } catch (e) {}
-  const skin = (typeof curSkin === 'function') ? curSkin() : (document.body.getAttribute('data-theme') || 'red');
+  const skin = (typeof curSkin === 'function') ? curSkin() : (document.body.getAttribute('data-theme') || 'blossom');
   const mode = (typeof curMode === 'function') ? curMode() : (document.body.getAttribute('data-mode') === 'dark' ? 'dark' : 'light');
   return { dg: dg, custom: getCustomCfg('me'), saved: getSavedSkins('me'), dgCustom: getCustomCfg('dg'), dgSaved: getSavedSkins('dg'), pmCustom: getCustomCfg('pm'), pmSaved: getSavedSkins('pm'), skin: skin, mode: mode };
 }

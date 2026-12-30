@@ -1,6 +1,6 @@
 # 知薇工坊 H5 · 功能与规范对照
 
-> 网页版 V2.12.100 ｜ 基于技能内核 V16.7.0 ｜ 规范依据：《开发工程规范》DEV-RULES V4.16.15 §5.4.1、§5.4.2
+> 网页版 V2.12.101 ｜ 基于技能内核 V16.7.0 ｜ 规范依据：《开发工程规范》DEV-RULES V4.16.15 §5.4.1、§5.4.2
 >
 > 本文只说这两条规范在本页落在哪、怎么验；条文原文以规范为准。
 
@@ -55,6 +55,7 @@
 
 ## 变更记录
 
+- 2026-12-30：V2.12.101 恢复默认主题为海棠（用户口令「默认主题是海棠」，AskUserQuestion 定案「改为海棠＋全站兜底统一」）：`SKIN_DEFAULT` 由 `red` 改 `blossom`、`body` 初始 `data-theme` 与 `theme-color` 改海棠浅色 `#FBF1EF`、`QR_THEME.custom`／`qrTheme()` 兜底由 `QR_THEME.red` 改 `QR_THEME.blossom`、`curSkin()` 前兜底 red 改 blossom；分享短码与无效码回落、分享图/二维码/海报兜底随 `SKIN_DEFAULT` 一并落海棠，已保存用户主题不受影响，36 套皮肤与 38 张拟定色卡不变；四处锚点＋三页与 README 升 V2.12.101，内核 V16.7.0 与五件包不动。
 - 2026-12-30：V2.12.100 技能包中文正式名统一加版别后缀并插在日期与括号之间：workbuddy版(.skill/.zip)、通用版、平铺版、豆包插件版，安卓版预留卡与命名规则同步标注；downloads 五份中文名副本、dl.html 五卡 href/download/可见名、主站 #lhZip 与下载说明同步；网页版四处锚点＋三页与 README 升 V2.12.100，内核 V16.7.0 与五件包字节不变。
 
 - 2026-12-30：V2.12.99 关于页与下载页外链优先当前页打开、宿主拦截降级新开页（两轮 AskUserQuestion 定案「关于页＋下载页」「同一标签页直接跳转」「宿主拦截／无法导航即降级」「关于页全部链接含站内图片一起走」「600ms」「降级弹 toast 提示」）：① `renderAbout()` 内 12 处模板 `target="_blank"` 改 `_self`（渲染后 21 个链接），新增 `zwSelfOpen()`／`bindAboutSelfOpen()`，点击先 `location.assign` 并监听 `pagehide`／`beforeunload`，600ms 内未发生导航即 `window.open(url,"_blank")` 降级并 toast 提示；保留修饰键点击原行为；② `dl.html`「打开网页版」加 `data-self-open` 与同构降级脚本及独立提示条；③ `wb-invite.html` 仅同步版本号，其余页面外链未动。
