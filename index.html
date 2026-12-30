@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.84';
+  var BUILD = '2.12.87';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -193,8 +193,15 @@ main{max-width:680px;margin:0 auto;padding:18px 16px 44px}
 .btn.teal{background:var(--teal);border-color:var(--teal)}
 .btn.ink{background:var(--ink);border-color:var(--ink);color:var(--paper)}
 .btn.rand{background:#2A8F7A;border-color:#2A8F7A;color:#fff}
+.emo-pop{position:static;display:inline-block}
+.emo-pop>.btn{padding:11px 13px}
+#pmEmoCnt{font-size:12px;margin-left:5px;opacity:.82}
+.emo-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:40;width:min(430px,calc(100vw - 32px));background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-lg);padding:12px;text-align:left}
+.emo-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.emo-head .btn{padding:5px 10px;font-size:12px}
+.emo-panel .chips.ten{margin-top:6px}
 .btn.block{display:block;width:100%}
-.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn-row{position:relative;display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 
 label.f{display:block;margin:16px 0 0}
 label.f .k{font-size:14px;font-weight:600}
@@ -1086,6 +1093,7 @@ body[data-mode="light"] .cm-dark{display:none}
 .skin-saved-chip .sx{padding:4px 6px;color:var(--ink-3);border-left:1px solid var(--line)}
 #dgColorEditorPanel{padding:12px 14px 14px}
 #dgColorEditorPanel .skin-modes{margin-top:10px}
+.skin-panel .skin-modes{margin-top:10px}
 #dgColorEditorPanel .skin-custom{margin-top:10px}
 .dg-sub{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;font-weight:800;color:var(--ink)}
 .dg-sub::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--gold);flex:0 0 auto}
@@ -1103,7 +1111,7 @@ body[data-mode="light"] .cm-dark{display:none}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.84</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.87</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1190,7 +1198,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.84',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.87',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -6881,8 +6889,6 @@ function renderPromo() {
     <div class="panel">
       <div class="chips slide ten" id="pmTones" style="grid-template-columns:repeat(10,max-content)">${PM_TONES_SORTED.map((t) => `<button class="chip${t.id === PM_TONE ? ' on' : ''}" type="button" data-tn="${t.id}">${t.name}</button>`).join('')}</div>
       <p class="hint" style="margin:8px 0 0" id="pmToneNote"></p>
-      <div class="sect-line" style="margin-top:14px">情感因子 <span class="sub" id="pmEmoNote">可多选，影响随机生成与 AI 写</span></div>
-      <div class="chips slide ten" id="pmEmotions" style="grid-template-columns:repeat(10,max-content)">${PM_EMOTIONS_SORTED.map((e) => `<button class="chip${(PM.emotions || []).indexOf(e.id) >= 0 ? ' on' : ''}" type="button" data-em="${e.id}" title="${esc(e.note)}">${e.name}</button>`).join('')}</div>
       <label class="f" id="pmCustomWrap"${PM_TONE === 'E' ? '' : ' hidden'}><span class="k">自定义文风体裁</span>
         <span class="w">给这套文风起个名字、写清口吻／体裁要求；「随机生成」与「AI 写」都按它来写</span>
         <input type="text" id="pmToneName" data-pk="toneName" placeholder="文风名，例：相声式／法律意见书式" value="${esc(PM.toneName || '')}">
@@ -6897,6 +6903,14 @@ function renderPromo() {
         <button class="btn" id="pmCopyTxt" type="button">复制文案（含链接与署名）</button>
         <button class="btn rand" id="pmRandGen" type="button">随机生成</button>
         <button class="btn ink" id="pmAiWrite" type="button">AI 写</button>
+        <span class="emo-pop" id="pmEmoPop">
+          <button class="btn ghost" id="pmEmoBtn" type="button" aria-expanded="false">情感因子<span id="pmEmoCnt"></span></button>
+          <span class="emo-panel" id="pmEmoPanel" hidden>
+            <span class="emo-head"><b>情感因子（可多选）</b><button class="btn ghost" id="pmEmoReset" type="button">重选</button></span>
+            <span class="hint" id="pmEmoNote" style="margin:4px 0 0">可多选，影响随机生成与 AI 写</span>
+            <div class="chips ten" id="pmEmotions">${PM_EMOTIONS_SORTED.map((e) => `<button class="chip${(PM.emotions || []).indexOf(e.id) >= 0 ? ' on' : ''}" type="button" data-em="${e.id}" title="${esc(e.note)}">${e.name}</button>`).join('')}</div>
+          </span>
+        </span>
         <button class="btn ghost" id="pmAiToCustom" type="button" hidden>填入自定义正文</button>
       </div>
       <p class="hint" id="pmAiNote" style="margin:8px 0 0"></p>
@@ -7109,10 +7123,28 @@ function renderPromo() {
   const syncEmoUI = () => {
     const list = PM.emotions || [];
     document.querySelectorAll('#pmEmotions .chip').forEach((b) => b.classList.toggle('on', list.indexOf(b.getAttribute('data-em')) >= 0));
+    const c = $('#pmEmoCnt'); if (c) c.textContent = list.length ? ' · ' + list.length : '';
     const n = $('#pmEmoNote');
-    if (n) n.textContent = list.length ? '已选：' + pmEmotionNames(list).join('、') + '（影响随机生成与 AI 写）' : '可多选，影响随机生成与 AI 写';
+    if (n) n.textContent = list.length ? '已选：' + pmEmotionNames(list).join('、') + '（可多选，影响随机生成与 AI 写）' : '可多选，影响随机生成与 AI 写';
   };
   syncEmoUI();
+  const setEmoOpen = (open) => {
+    const p = $('#pmEmoPanel'), b = $('#pmEmoBtn');
+    if (p) p.hidden = !open;
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  };
+  $('#pmEmoBtn').onclick = (e) => { e.stopPropagation(); setEmoOpen($('#pmEmoPanel') ? $('#pmEmoPanel').hidden : true); };
+  $('#pmEmoReset').onclick = (e) => {
+    e.stopPropagation();
+    PM.emotions = [];
+    saveSoon(); syncEmoUI(); pmAiClear(); paintCopy();
+    toast('情感因子已清空，可重新选择');
+  };
+  $('#pmEmoPanel').onclick = (e) => { if (e.target.closest('button[data-em]')) e.stopPropagation(); };
+  document.addEventListener('click', (e) => {
+    const pop = $('#pmEmoPop');
+    if (pop && !pop.contains(e.target)) setEmoOpen(false);
+  });
   $('#pmEmotions').onclick = (e) => {
     const b = e.target.closest('button[data-em]');
     if (!b) return;
@@ -10723,7 +10755,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.84'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.87'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -12109,7 +12141,8 @@ function bindMeTab() {
       const sid = b.getAttribute('data-me-skin'), bare = sid.indexOf('zw-') === 0 ? sid.slice(3) : sid;
       if (sid === 'custom') { ME_SKIN_PICK = ''; setSkin('custom', curMode(), true); zwHistPush(); }
       else if (sid !== 'theme' && SKINS.indexOf(bare) >= 0) { ME_SKIN_PICK = ''; setSkin(bare, curMode(), true); zwHistPush(); }
-      else { ME_SKIN_PICK = sid; refreshSkinPanel(); toast('设计页专用配色，仅在设计页生效'); }
+      else { ME_SKIN_PICK = sid; toast('设计页专用配色，仅在设计页生效'); }
+      refreshSkinPanel();
     };
   });
   document.querySelectorAll('[data-skin-mode]').forEach((b) => {
@@ -12117,22 +12150,34 @@ function bindMeTab() {
   });
   document.querySelectorAll('[data-skin-c]').forEach((inp) => {
     inp.oninput = () => {
+      const mode = curMode(), dm = mode === 'dark' ? 'dark' : 'light';
       const cfg = getCustomCfg();
-      cfg[curMode()][inp.getAttribute('data-skin-c')] = inp.value;
+      if (curSkin() !== 'custom' || ME_SKIN_PICK) {
+        const base = dgSkin(ME_SKIN_PICK || meSkinOfCur(), mode === 'dark' ? 'd' : 'l');
+        ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'].forEach((f) => {
+          if (base[f] && /^#[0-9a-fA-F]{6}$/.test(base[f])) cfg[dm][f] = base[f];
+        });
+        ME_SKIN_PICK = '';
+      }
+      cfg[dm][inp.getAttribute('data-skin-c')] = inp.value;
       saveCustomCfg(cfg);
       paintCustomCss(cfg);
+      if (curSkin() !== 'custom') setSkin('custom', mode, true);
       const mt = document.querySelector('meta[name="theme-color"]');
-      if (mt && curSkin() === 'custom') mt.setAttribute('content', cfg[curMode()].bg);
-      updateCustomThumb(); zwHistPush(600);
+      if (mt && curSkin() === 'custom') mt.setAttribute('content', cfg[dm].bg);
+      refreshSkinPanel(); syncSkinAfterCustom(); updateCustomThumb(); zwHistPush(600);
     };
   });
   const skinReset = document.getElementById('skinCustomReset');
   if (skinReset) skinReset.onclick = () => {
+    const mode = curMode();
     const cfg = getCustomCfg();
-    cfg[curMode()] = Object.assign({}, CUSTOM_DEF[curMode()]);
+    cfg[mode] = Object.assign({}, CUSTOM_DEF[mode]);
+    ME_SKIN_PICK = '';
     saveCustomCfg(cfg);
     paintCustomCss(cfg);
-    setSkin(curSkin(), curMode(), false); zwHistPush();
+    setSkin('custom', mode, true);
+    refreshSkinPanel(); syncSkinAfterCustom(); updateCustomThumb(); zwHistPush();
     toast('已恢复默认自定义颜色');
   };
   document.querySelectorAll('[data-me-lang]').forEach((b) => {
@@ -12795,20 +12840,21 @@ function skinPanelHTML() {
   const bm = mode === 'dark' ? 'd' : 'l';
   const onId = ME_SKIN_PICK || meSkinOfCur();
   const cards = DG_SKIN_ROW.map((sid) => dgSkinCardHTML(sid, 'data-me-skin', sid === onId, bm)).join('');
-  const cfg = getCustomCfg()[mode];
-  const inp = (k, label) => '<label>' + esc(label) + '<input type="color" data-skin-c="' + k + '" value="' + cfg[k] + '" aria-label="' + esc(label) + '"></label>';
+  const cv = dgSkin(onId, bm);
+  const inp = (k, label) => dgCustInp(k, esc(label), 'data-skin-c', cv[k]);
+  const title = onId === 'custom' ? getCustomName() : '当前皮肤颜色 · ' + dgSkinLabel(cv);
   return '<div class="skin-panel">'
-    + '<div class="skin-top"><b class="skin-title">皮肤</b>'
+    + '<div class="skin-top"><b class="skin-title">皮肤</b></div>'
+    + '<p class="skin-sub">换主色和背景色调，深色、浅色模式下各有一套；选「自定义」可以自己调颜色</p>'
+    + '<div class="skin-row" id="skinRow" style="grid-template-columns:repeat(10,max-content)" role="radiogroup" aria-label="皮肤">' + cards + '</div>'
     + '<div class="skin-modes" id="skinModes" role="group" aria-label="浅色 / 深色">'
     + '<button type="button" data-skin-mode="light" class="' + (mode === 'light' ? 'on' : '') + '">浅色</button>'
     + '<button type="button" data-skin-mode="dark" class="' + (mode === 'dark' ? 'on' : '') + '">深色</button>'
-    + '</div></div>'
-    + '<p class="skin-sub">换主色和背景色调，深色、浅色模式下各有一套；选「自定义」可以自己调颜色</p>'
-    + '<div class="skin-row" id="skinRow" style="grid-template-columns:repeat(10,max-content)" role="radiogroup" aria-label="皮肤">' + cards + '</div>'
-    + '<div class="skin-custom" id="skinCustom"' + (id === 'custom' ? '' : ' hidden') + '>'
-    + '<div class="skin-custom-head"><span>自定义颜色</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>'
+    + '</div>'
+    + '<div class="skin-custom" id="skinCustom">'
+    + '<div class="skin-custom-head"><span id="skinColorTitle">' + esc(title) + '</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>'
     + '<div class="skin-custom-grid">' + inp('primary', '主色') + inp('accent', '点缀色') + inp('bg', '背景') + inp('line', '线色') + inp('ink', '正文') + inp('ink2', '次文字') + '</div>'
-    + '<div class="skin-custom-foot">' + custBarHTML('me') + '<span>深色、浅色各存一套，切上面的浅色 / 深色分别调</span><button type="button" class="btn ghost" id="skinCustomReset">恢复默认</button></div>'
+    + '<div class="skin-custom-foot">' + custBarHTML('me') + '<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="skinCustomReset">恢复默认</button></div>'
     + '</div></div>';
 }
 function updateCustomThumb() { refreshSkinPanel(); }
@@ -12839,11 +12885,17 @@ function refreshSkinPanel() {
     b.classList.toggle('on', b.getAttribute('data-skin-mode') === mode);
   });
   const box = document.getElementById('skinCustom');
-  if (box) box.hidden = id !== 'custom';
-  const cfg = getCustomCfg()[mode];
+  if (box) box.hidden = false;
+  const cv = dgSkin(onId, bm);
+  const ttl = document.getElementById('skinColorTitle');
+  if (ttl) ttl.textContent = onId === 'custom' ? getCustomName() : '当前皮肤颜色 · ' + dgSkinLabel(cv);
   document.querySelectorAll('#skinCustom [data-skin-c]').forEach((inp) => {
     const k = inp.getAttribute('data-skin-c');
-    if (cfg[k] && inp.value !== cfg[k]) inp.value = cfg[k];
+    if (cv[k]) {
+      if (inp.value !== cv[k]) inp.value = cv[k];
+      const hx = inp.closest('label') && inp.closest('label').querySelector('.cust-hex');
+      if (hx) hx.textContent = cv[k].toUpperCase();
+    }
   });
 }
 (function initSkin() {
