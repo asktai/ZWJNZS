@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.88';
+  var BUILD = '2.12.98';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -550,7 +550,7 @@ textarea::placeholder{color:#B6AC9E}
 }
 
 
-/* ── 皮肤：26 套预设（旧四套保原值＋新二十二套按主色/点缀色推导，全部过 AA 校核）× 浅/深两版；自定义走 JS 注入 #skinCustomCss ── */
+/* ── 皮肤：36 套预设（旧四套保原值＋新三十二套按主色/点缀色推导，与 36 张拟定色卡一一对应）× 浅/深两版；自定义走 JS 注入 #skinCustomCss ── */
 body[data-theme="blossom"][data-mode="light"]{--cream:#FBF1EF; --paper:#FFFFFF; --field:#FFFBFA; --ink:#3B2A2E; --ink-2:#5E484D; --ink-3:#856E73; --teal:#B23A55; --teal-soft:#F8DFE4; --gold:#B84862; --gold-soft:#E9A7B6; --gold-deep:#8E2C42; --line:#F0DCDE; --ring:rgba(219,90,107,.20); --bar:rgba(255,255,255,.96); --shimmer:#F7E8EA; --on-gold:#fff; --red:#9C331F; --red-soft:#F9E4DE; --red-line:#E6C0B4; --amber:#8A6A1E; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#3C7350; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="blossom"][data-mode="dark"]{--cream:#191214; --paper:#281D20; --field:#1E1517; --ink:#EFEBEC; --ink-2:#CAB9BD; --ink-3:#AA9298; --teal:#D2758A; --teal-soft:#3A2227; --gold:#CD7E91; --gold-soft:#602533; --gold-deep:#D491A0; --line:#3C2A2E; --ring:rgba(198,108,129,0.22); --bar:rgba(25,18,20,0.94); --shimmer:#4C3339; --on-gold:#201316; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="jade"][data-mode="light"]{--cream:#EEF7F2; --paper:#FFFFFF; --field:#FFFDFA; --ink:#314A43; --ink-2:#4E6B60; --ink-3:#7C978C; --teal:#44765C; --teal-soft:#E8F4EE; --gold:#1BA784; --gold-soft:#8FD9C1; --gold-deep:#14836A; --line:#D5E7DD; --ring:rgba(27,167,132,.18); --bar:rgba(255,255,255,.96); --shimmer:#F6F1E8; --on-gold:#fff; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#A97B22; --amber-soft:#FBF3E2; --amber-line:#E7D3A8; --ok:#3E7A55; --ok-soft:#E9F2EC; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
@@ -563,34 +563,54 @@ body[data-theme="red"][data-mode="light"]{--cream:#FFF2F4; --paper:#FFFFFF; --fi
 body[data-theme="red"][data-mode="dark"]{--cream:#191213; --paper:#281D1F; --field:#1E1517; --ink:#EFEBEC; --ink-2:#CAB9BC; --ink-3:#AA9296; --teal:#FF4D6B; --teal-soft:#3A2226; --gold:#DF7688; --gold-soft:#60242E; --gold-deep:#E48B9A; --line:#3C2A2D; --ring:rgba(214,92,112,0.22); --bar:rgba(25,18,19,0.94); --shimmer:#4C3337; --on-gold:#201315; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="blue"][data-mode="light"]{--cream:#F2F7FE; --paper:#FFFFFF; --field:#FAFCFF; --ink:#1C2430; --ink-2:#3D495C; --ink-3:#5F6C81; --teal:#326ED1; --teal-soft:#E4EEFE; --gold:#2A5FB8; --gold-soft:#BFCFEA; --gold-deep:#2A5FB8; --line:#E7F0FE; --ring:rgba(71,124,209,0.20); --bar:rgba(255,255,255,.96); --shimmer:#F0F6FE; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="blue"][data-mode="dark"]{--cream:#121519; --paper:#1D2128; --field:#15181E; --ink:#EBEDEF; --ink-2:#B9C0CA; --ink-3:#929BAA; --teal:#4F8FF7; --teal-soft:#222B3A; --gold:#6E98DE; --gold-soft:#243B60; --gold-deep:#82A6E3; --line:#2A313C; --ring:rgba(92,137,214,0.22); --bar:rgba(18,21,25,0.94); --shimmer:#333D4C; --on-gold:#131820; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
-body[data-theme="teal"][data-mode="light"]{--cream:#F0FAF9; --paper:#FFFFFF; --field:#F9FDFD; --ink:#1C302E; --ink-2:#3D5C58; --ink-3:#5C7D79; --teal:#0E7F73; --teal-soft:#DEF5F3; --gold:#0E8478; --gold-soft:#B7DAD6; --gold-deep:#0D796E; --line:#E3F6F4; --ring:rgba(71,209,194,0.20); --bar:rgba(255,255,255,.96); --shimmer:#EDFAF8; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
-body[data-theme="teal"][data-mode="dark"]{--cream:#121919; --paper:#1D2826; --field:#151E1D; --ink:#EBEFEF; --ink-2:#B9CAC8; --ink-3:#92AAA7; --teal:#14B8A6; --teal-soft:#223A37; --gold:#13AF9F; --gold-soft:#24605A; --gold-deep:#14BDAC; --line:#2A3C3A; --ring:rgba(92,214,202,0.22); --bar:rgba(18,25,25,0.94); --shimmer:#334C4A; --on-gold:#13201E; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="green"][data-mode="light"]{--cream:#F1FBF5; --paper:#FFFFFF; --field:#F9FEFB; --ink:#1C3024; --ink-2:#3D5C48; --ink-3:#5D7E6A; --teal:#16823E; --teal-soft:#E0F7E8; --gold:#178841; --gold-soft:#BADDC7; --gold-deep:#157C3B; --line:#E4F8EC; --ring:rgba(71,209,122,0.20); --bar:rgba(255,255,255,.96); --shimmer:#EEFBF3; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="green"][data-mode="dark"]{--cream:#121915; --paper:#1D2821; --field:#151E18; --ink:#EBEFED; --ink-2:#B9CAC0; --ink-3:#92AA9B; --teal:#22C55E; --teal-soft:#223A2B; --gold:#1EB355; --gold-soft:#24603B; --gold-deep:#21C55D; --line:#2A3C31; --ring:rgba(92,214,137,0.22); --bar:rgba(18,25,21,0.94); --shimmer:#334C3C; --on-gold:#132018; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
-body[data-theme="violet"][data-mode="light"]{--cream:#F9F4FE; --paper:#FFFFFF; --field:#FDFBFF; --ink:#261C30; --ink-2:#4D3D5C; --ink-3:#715F81; --teal:#964CDC; --teal-soft:#F3E7FE; --gold:#7B3BC4; --gold-soft:#D7C4ED; --gold-deep:#7B3BC4; --line:#F5EBFE; --ring:rgba(142,71,209,0.20); --bar:rgba(255,255,255,.96); --shimmer:#F8F2FE; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
-body[data-theme="violet"][data-mode="dark"]{--cream:#161219; --paper:#231D28; --field:#1A151E; --ink:#EDEBEF; --ink-2:#C2B9CA; --ink-3:#9E92AA; --teal:#B46DF8; --teal-soft:#2E223A; --gold:#AB82D9; --gold-soft:#402460; --gold-deep:#B895DF; --line:#332A3C; --ring:rgba(149,98,208,0.22); --bar:rgba(22,18,25,0.94); --shimmer:#40334C; --on-gold:#1A1320; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="violet"][data-mode="light"]{--cream:#EBE0FB; --paper:#F8F2FF; --field:#F2E9FD; --ink:#261C30; --ink-2:#4D3D5C; --ink-3:#715F81; --teal:#964CDC; --teal-soft:#E3D0FA; --gold:#7B3BC4; --gold-soft:#B996E2; --gold-deep:#6F35B0; --line:#D7C2F2; --ring:rgba(150,76,220,.20); --bar:rgba(248,242,255,.96); --shimmer:#F0E7FD; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
+body[data-theme="violet"][data-mode="dark"]{--cream:#161219; --paper:#231D28; --field:#1A151E; --ink:#EDEBEF; --ink-2:#C2B9CA; --ink-3:#9E92AA; --teal:#B46DF8; --teal-soft:#2E223A; --gold:#AB82D9; --gold-soft:#685083; --gold-deep:#B38EDD; --line:#332A3C; --ring:rgba(180,109,248,.22); --bar:rgba(22,18,25,.94); --shimmer:#3D3842; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="pink"][data-mode="light"]{--cream:#FEF3F8; --paper:#FFFFFF; --field:#FFFAFC; --ink:#301C26; --ink-2:#5C3D4C; --ink-3:#815F70; --teal:#C63C81; --teal-soft:#FCE5F1; --gold:#B93472; --gold-soft:#EAC2D5; --gold-deep:#B93472; --line:#FDE9F3; --ring:rgba(209,71,139,0.20); --bar:rgba(255,255,255,.96); --shimmer:#FEF1F7; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="pink"][data-mode="dark"]{--cream:#191216; --paper:#281D22; --field:#1E1519; --ink:#EFEBED; --ink-2:#CAB9C2; --ink-3:#AA929E; --teal:#EE59A2; --teal-soft:#3A222E; --gold:#D978A5; --gold-soft:#602440; --gold-deep:#DF8CB2; --line:#3C2A33; --ring:rgba(210,96,149,0.22); --bar:rgba(25,18,22,0.94); --shimmer:#4C3340; --on-gold:#201319; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
-body[data-theme="amber"][data-mode="light"]{--cream:#FEF9EF; --paper:#FFFFFF; --field:#FFFDF9; --ink:#30291C; --ink-2:#5C503D; --ink-3:#81755F; --teal:#9D6507; --teal-soft:#FEF1DD; --gold:#A56A07; --gold-soft:#E9D5B5; --gold-deep:#966007; --line:#FEF3E2; --ring:rgba(209,158,71,0.20); --bar:rgba(255,255,255,.96); --shimmer:#FEF8ED; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
-body[data-theme="amber"][data-mode="dark"]{--cream:#191712; --paper:#28241D; --field:#1E1B15; --ink:#EFEEEB; --ink-2:#CAC4B9; --ink-3:#AAA192; --teal:#F59E0B; --teal-soft:#3A3122; --gold:#D78A09; --gold-soft:#604A24; --gold-deep:#EA960A; --line:#3C352A; --ring:rgba(214,168,92,0.22); --bar:rgba(25,23,18,0.94); --shimmer:#4C4333; --on-gold:#201B13; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="amber"][data-mode="light"]{--cream:#FFFBEA; --paper:#FFFFFF; --field:#FFFDF5; --ink:#2B2410; --ink-2:#554A2A; --ink-3:#7A6E48; --teal:#F2C200; --teal-soft:#FFF2C2; --gold:#2B4C8C; --gold-soft:#A0ACC0; --gold-deep:#27447E; --line:#F7ECC8; --ring:rgba(242,194,0,.20); --bar:rgba(255,255,255,.96); --shimmer:#FFFDF2; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
+body[data-theme="amber"][data-mode="dark"]{--cream:#131722; --paper:#202636; --field:#171C29; --ink:#F2F1EB; --ink-2:#C3C5CF; --ink-3:#98A0B4; --teal:#FFD83D; --teal-soft:#3A3520; --gold:#6B96E8; --gold-soft:#435D8F; --gold-deep:#7AA0EA; --line:#333B4F; --ring:rgba(255,216,61,.22); --bar:rgba(19,23,34,.94); --shimmer:#3B404E; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="gray"][data-mode="light"]{--cream:#F6F7F9; --paper:#FFFFFF; --field:#FCFCFD; --ink:#20252C; --ink-2:#404A59; --ink-3:#5F6C81; --teal:#677385; --teal-soft:#EDEFF2; --gold:#5B677A; --gold-soft:#CED1D7; --gold-deep:#5B677A; --line:#EFF1F4; --ring:rgba(122,136,159,0.20); --bar:rgba(255,255,255,.96); --shimmer:#F5F6F8; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="gray"][data-mode="dark"]{--cream:#121519; --paper:#1D2128; --field:#15191E; --ink:#EBEDEF; --ink-2:#B9C0CA; --ink-3:#929CAA; --teal:#8492A9; --teal-soft:#272C35; --gold:#8A98AD; --gold-soft:#39404C; --gold-deep:#99A5B8; --line:#2B313B; --ring:rgba(138,150,168,0.22); --bar:rgba(18,21,25,0.94); --shimmer:#363D4A; --on-gold:#15191E; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="sky"][data-mode="light"]{--cream:#F6FBFB; --paper:#FFFFFF; --field:#FBFEFE; --ink:#1C3030; --ink-2:#3D5B5C; --ink-3:#5B7C7C; --teal:#45797A; --teal-soft:#EBF7F7; --gold:#2E8184; --gold-soft:#C1DADB; --gold-deep:#2A777A; --line:#EEF8F8; --ring:rgba(92,187,188,0.20); --bar:rgba(255,255,255,.96); --shimmer:#F4FAFB; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="sky"][data-mode="dark"]{--cream:#121919; --paper:#1D2728; --field:#151E1E; --ink:#EBEFEF; --ink-2:#B9CACA; --ink-3:#92A9AA; --teal:#6FC3C4; --teal-soft:#223A3A; --gold:#3DAAAE; --gold-soft:#245E60; --gold-deep:#42B9BD; --line:#2A3C3C; --ring:rgba(104,199,202,0.22); --bar:rgba(18,25,25,0.94); --shimmer:#334C4C; --on-gold:#132020; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
-body[data-theme="charm"][data-mode="light"]{--cream:#FBF2FB; --paper:#FFFFFF; --field:#FEFAFD; --ink:#301C2F; --ink-2:#5C3D59; --ink-3:#815F7E; --teal:#BD37B3; --teal-soft:#F7E4F6; --gold:#8F2187; --gold-soft:#DDBCDB; --gold-deep:#8F2187; --line:#F9E7F7; --ring:rgba(205,75,195,0.20); --bar:rgba(255,255,255,.96); --shimmer:#FBF0FA; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
-body[data-theme="charm"][data-mode="dark"]{--cream:#191219; --paper:#281D27; --field:#1E151D; --ink:#EFEBEF; --ink-2:#CAB9C9; --ink-3:#AA92A8; --teal:#D567CD; --teal-soft:#3A2238; --gold:#DD6AD4; --gold-soft:#60245C; --gold-deep:#E283DB; --line:#3C2A3B; --ring:rgba(214,92,205,0.22); --bar:rgba(25,18,25,0.94); --shimmer:#4C334B; --on-gold:#20131F; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="charm"][data-mode="light"]{--cream:#FBE2F7; --paper:#FFF4FC; --field:#FDEAF9; --ink:#301C2F; --ink-2:#5C3D59; --ink-3:#815F7E; --teal:#BD37B3; --teal-soft:#F9D1F2; --gold:#8F2187; --gold-soft:#CA8BC5; --gold-deep:#811E7A; --line:#EFC0E8; --ring:rgba(189,55,179,.20); --bar:rgba(255,244,252,.96); --shimmer:#FDE9F9; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
+body[data-theme="charm"][data-mode="dark"]{--cream:#191219; --paper:#281D27; --field:#1E151D; --ink:#EFEBEF; --ink-2:#CAB9C9; --ink-3:#AA92A8; --teal:#D567CD; --teal-soft:#3A2238; --gold:#DD6AD4; --gold-soft:#854280; --gold-deep:#E079D8; --line:#3C2A3B; --ring:rgba(213,103,205,.22); --bar:rgba(25,18,25,.94); --shimmer:#423841; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="taofen"][data-mode="light"]{--cream:#FDF1F2; --paper:#FEF9F9; --field:#FFFCFC; --ink:#3B262A; --ink-2:#7D5860; --ink-3:#98878A; --teal:#D9738A; --teal-soft:#F8DEE2; --gold:#A35668; --gold-soft:#D4ABB4; --gold-deep:#934D5E; --line:#EDCFD5; --ring:rgba(217,115,138,.20); --bar:rgba(254,249,249,.96); --shimmer:#FDF4F5; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="taofen"][data-mode="dark"]{--cream:#282627; --paper:#373536; --field:#2E2D2D; --ink:#E7E5E5; --ink-2:#C4B4B7; --ink-3:#888686; --teal:#E192A4; --teal-soft:#4D3C40; --gold:#B57886; --gold-soft:#76535B; --gold-deep:#BC8692; --line:#423A3C; --ring:rgba(225,146,164,.22); --bar:rgba(40,38,39,.94); --shimmer:#4F4D4E; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="zhusha"][data-mode="light"]{--cream:#FBF5F0; --paper:#FDFAF8; --field:#FEFDFC; --ink:#2A2030; --ink-2:#6B5660; --ink-3:#8E868C; --teal:#B02E36; --teal-soft:#F0D7D4; --gold:#842228; --gold-soft:#C59696; --gold-deep:#771F24; --line:#F0DDD6; --ring:rgba(176,46,54,.20); --bar:rgba(253,250,248,.96); --shimmer:#FCF7F3; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="zhusha"][data-mode="dark"]{--cream:#272726; --paper:#363635; --field:#2D2D2D; --ink:#E5E4E6; --ink-2:#BCB3B7; --ink-3:#868686; --teal:#C15C62; --teal-soft:#463232; --gold:#9D4E53; --gold-soft:#683C3F; --gold-deep:#A76064; --line:#433E3C; --ring:rgba(193,92,98,.22); --bar:rgba(39,39,38,.94); --shimmer:#4E4E4D; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="nuansha"][data-mode="light"]{--cream:#EFE0C2; --paper:#F8F1E4; --field:#FBF8F2; --ink:#332B21; --ink-2:#6B5C49; --ink-3:#8D826E; --teal:#A9764B; --teal-soft:#E4D0B0; --gold:#7F5838; --gold-soft:#BDA384; --gold-deep:#724F32; --line:#D6BC92; --ring:rgba(169,118,75,.20); --bar:rgba(248,241,228,.96); --shimmer:#F3E7D0; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="nuansha"][data-mode="dark"]{--cream:#262522; --paper:#353431; --field:#2D2C29; --ink:#E7E6E4; --ink-2:#BCB6AD; --ink-3:#868683; --teal:#BC9473; --teal-soft:#443B32; --gold:#997960; --gold-soft:#655344; --gold-deep:#A38670; --line:#3C3529; --ring:rgba(188,148,115,.22); --bar:rgba(38,37,34,.94); --shimmer:#4D4C4A; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="songyan"][data-mode="light"]{--cream:#EDEDEC; --paper:#F7F7F6; --field:#FBFBFB; --ink:#2C2B29; --ink-2:#7B766E; --ink-3:#898887; --teal:#90836F; --teal-soft:#DFDDD9; --gold:#A29888; --gold-soft:#CBC7BF; --gold-deep:#92897A; --line:#A8A6A3; --ring:rgba(144,131,111,.20); --bar:rgba(247,247,246,.96); --shimmer:#F1F1F0; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="songyan"][data-mode="dark"]{--cream:#1B1917; --paper:#2B2927; --field:#22201E; --ink:#F2EDE6; --ink-2:#BDB5AA; --ink-3:#86837E; --teal:#B9A88E; --teal-soft:#3B362F; --gold:#CABEAA; --gold-soft:#7B7468; --gold-deep:#CFC4B2; --line:#3E3933; --ring:rgba(185,168,142,.22); --bar:rgba(27,25,23,.94); --shimmer:#444341; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="deepgold"][data-mode="light"]{--cream:#ECEDEE; --paper:#F6F7F7; --field:#FBFBFB; --ink:#2C2B29; --ink-2:#78746C; --ink-3:#888888; --teal:#B18B49; --teal-soft:#E3DED5; --gold:#BB9E6B; --gold-soft:#D6C9B3; --gold-deep:#A88E60; --line:#A0A8B3; --ring:rgba(177,139,73,.20); --bar:rgba(246,247,247,.96); --shimmer:#F0F1F2; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="deepgold"][data-mode="dark"]{--cream:#111C2E; --paper:#222C3D; --field:#182334; --ink:#F2EDE3; --ink-2:#B9B3A6; --ink-3:#828488; --teal:#E3B25E; --teal-soft:#3B3A38; --gold:#EAC586; --gold-soft:#88795E; --gold-deep:#ECCB92; --line:#2C3D57; --ring:rgba(227,178,94,.22); --bar:rgba(17,28,46,.94); --shimmer:#3D4554; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="doulv"][data-mode="light"]{--cream:#F2F4EC; --paper:#F9FAF6; --field:#FCFDFB; --ink:#2E3627; --ink-2:#657257; --ink-3:#8C9186; --teal:#7E9360; --teal-soft:#E1E5D7; --gold:#5E6E48; --gold-soft:#AFB8A2; --gold-deep:#556341; --line:#D8E0C9; --ring:rgba(126,147,96,.20); --bar:rgba(249,250,246,.96); --shimmer:#F5F6F0; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="doulv"][data-mode="dark"]{--cream:#272726; --paper:#363635; --field:#2D2D2D; --ink:#E6E7E5; --ink-2:#BAC0B3; --ink-3:#868786; --teal:#9AAB83; --teal-soft:#3E4139; --gold:#7E8B6D; --gold-soft:#575E4D; --gold-deep:#8B977C; --line:#3C3F38; --ring:rgba(154,171,131,.22); --bar:rgba(39,39,38,.94); --shimmer:#4E4E4D; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="moonlight"][data-mode="light"]{--cream:#F4F8FC; --paper:#FAFCFE; --field:#FDFDFE; --ink:#243447; --ink-2:#5D7085; --ink-3:#88929E; --teal:#4E739C; --teal-soft:#DBE4EE; --gold:#3A5675; --gold-soft:#A0AFBF; --gold-deep:#344D69; --line:#DCE6F0; --ring:rgba(78,115,156,.20); --bar:rgba(250,252,254,.96); --shimmer:#F6FAFD; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="moonlight"][data-mode="dark"]{--cream:#272728; --paper:#363637; --field:#2D2D2E; --ink:#E5E7E9; --ink-2:#B6BFC8; --ink-3:#868788; --teal:#7592B2; --teal-soft:#373C44; --gold:#617891; --gold-soft:#475462; --gold-deep:#71869C; --line:#3E4043; --ring:rgba(117,146,178,.22); --bar:rgba(39,39,40,.94); --shimmer:#4E4E4F; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="bluewhite"][data-mode="light"]{--cream:#F7F9F6; --paper:#FBFCFB; --field:#FDFEFD; --ink:#16233A; --ink-2:#4B5C75; --ink-3:#828A94; --teal:#1E4E9B; --teal-soft:#D6DFE8; --gold:#163A74; --gold-soft:#92A3BC; --gold-deep:#143468; --line:#D3E0F0; --ring:rgba(30,78,155,.20); --bar:rgba(251,252,251,.96); --shimmer:#F9FAF8; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="bluewhite"][data-mode="dark"]{--cream:#272727; --paper:#363636; --field:#2D2D2D; --ink:#E3E5E7; --ink-2:#AEB6C1; --ink-3:#858687; --teal:#5075B1; --teal-soft:#2F3743; --gold:#456190; --gold-soft:#384761; --gold-deep:#58719B; --line:#3B3F43; --ring:rgba(80,117,177,.22); --bar:rgba(39,39,39,.94); --shimmer:#4E4E4E; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="dianlan"][data-mode="light"]{--cream:#ECECEE; --paper:#F6F6F7; --field:#FBFBFB; --ink:#2B2B2D; --ink-2:#6D748D; --ink-3:#88888A; --teal:#44519F; --teal-soft:#D3D5E2; --gold:#6772AE; --gold-soft:#B0B5D1; --gold-deep:#5D679D; --line:#A0A4B9; --ring:rgba(68,81,159,.20); --bar:rgba(246,246,247,.96); --shimmer:#F0F0F2; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="dianlan"][data-mode="dark"]{--cream:#10152E; --paper:#21253D; --field:#171C34; --ink:#EDF0FA; --ink-2:#A8B3D9; --ink-3:#7E8294; --teal:#5768CC; --teal-soft:#1E264E; --gold:#818ED9; --gold-soft:#4E588C; --gold-deep:#8E99DD; --line:#2B3463; --ring:rgba(87,104,204,.22); --bar:rgba(16,21,46,.94); --shimmer:#3C3F54; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="taro"][data-mode="light"]{--cream:#F0E7F1; --paper:#F8F4F9; --field:#FCFAFC; --ink:#322742; --ink-2:#57486B; --ink-3:#8D8396; --teal:#9B7BB8; --teal-soft:#E3D7E8; --gold:#7A4FA8; --gold-soft:#BBA3D0; --gold-deep:#6E4797; --line:#DBC9DD; --ring:rgba(155,123,184,.20); --bar:rgba(248,244,249,.96); --shimmer:#F3ECF4; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="taro"][data-mode="dark"]{--cream:#262526; --paper:#353435; --field:#2D2C2D; --ink:#E6E5E8; --ink-2:#B3ADBC; --ink-3:#868587; --teal:#B198C8; --teal-soft:#423C46; --gold:#9572B9; --gold-soft:#634F77; --gold-deep:#A080C0; --line:#3D383E; --ring:rgba(177,152,200,.22); --bar:rgba(38,37,38,.94); --shimmer:#4D4C4D; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="sumo"][data-mode="light"]{--cream:#F4F5F5; --paper:#FAFAFA; --field:#FDFDFD; --ink:#23282C; --ink-2:#5A6269; --ink-3:#878A8C; --teal:#3E464C; --teal-soft:#D9DBDC; --gold:#2E3439; --gold-soft:#9B9EA0; --gold-deep:#292F33; --line:#D8DCDE; --ring:rgba(62,70,76,.20); --bar:rgba(250,250,250,.96); --shimmer:#F6F7F7; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="sumo"][data-mode="dark"]{--cream:#272727; --paper:#363636; --field:#2D2D2D; --ink:#E5E5E6; --ink-2:#B5B8BC; --ink-3:#868686; --teal:#686F73; --teal-soft:#343536; --gold:#585D61; --gold-soft:#424547; --gold-deep:#696D71; --line:#3C3E3E; --ring:rgba(104,111,115,.22); --bar:rgba(39,39,39,.94); --shimmer:#4E4E4E; --on-gold:#FFFFFF; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="mocha"][data-mode="light"]{--cream:#EEF6F3; --paper:#FFFFFF; --field:#F9FBFA; --ink:#1C3029; --ink-2:#3D5C51; --ink-3:#5C7D72; --teal:#00704A; --teal-soft:#DBEBE6; --gold:#6F4E37; --gold-soft:#D4CAC3; --gold-deep:#6F4E37; --line:#E0EEE9; --ring:rgba(71,209,162,0.20); --bar:rgba(255,255,255,.96); --shimmer:#ECF4F1; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="mocha"][data-mode="dark"]{--cream:#121917; --paper:#1D2824; --field:#151E1B; --ink:#EBEFEE; --ink-2:#B9CAC5; --ink-3:#92AAA2; --teal:#00AD73; --teal-soft:#223A32; --gold:#BB9377; --gold-soft:#593E2C; --gold-deep:#C6A38B; --line:#2A3C36; --ring:rgba(187,147,119,0.22); --bar:rgba(18,25,23,0.94); --shimmer:#334C44; --on-gold:#13201C; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
-body[data-theme="ziwei"][data-mode="light"]{--cream:#F8F3F9; --paper:#FFFFFF; --field:#FCFAFD; --ink:#2B1C30; --ink-2:#553D5C; --ink-3:#795F81; --teal:#8F3FA8; --teal-soft:#EFE4F3; --gold:#66297A; --gold-soft:#D1BFD7; --gold-deep:#66297A; --line:#F2E8F5; --ring:rgba(168,88,192,0.20); --bar:rgba(255,255,255,.96); --shimmer:#F7F1F8; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
-body[data-theme="ziwei"][data-mode="dark"]{--cream:#181219; --paper:#251D28; --field:#1C151E; --ink:#EEEBEF; --ink-2:#C6B9CA; --ink-3:#A492AA; --teal:#B776CC; --teal-soft:#34223A; --gold:#BE7DD3; --gold-soft:#512460; --gold-deep:#C890DA; --line:#382A3C; --ring:rgba(179,102,204,0.22); --bar:rgba(24,18,25,0.94); --shimmer:#46334C; --on-gold:#1D1320; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="ziwei"][data-mode="light"]{--cream:#F8E6F1; --paper:#FEF6FB; --field:#FBEEF6; --ink:#2B1C30; --ink-2:#553D5C; --ink-3:#795F81; --teal:#8F3FA8; --teal-soft:#F5D9E9; --gold:#66297A; --gold-soft:#B691BB; --gold-deep:#5C256E; --line:#E8C4DC; --ring:rgba(143,63,168,.20); --bar:rgba(254,246,251,.96); --shimmer:#FAECF5; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
+body[data-theme="ziwei"][data-mode="dark"]{--cream:#181219; --paper:#251D28; --field:#1C151E; --ink:#EEEBEF; --ink-2:#C6B9CA; --ink-3:#A492AA; --teal:#B776CC; --teal-soft:#34223A; --gold:#BE7DD3; --gold-soft:#734D7F; --gold-deep:#C48AD7; --line:#382A3C; --ring:rgba(183,118,204,.22); --bar:rgba(24,18,25,.94); --shimmer:#3F3842; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="sunny"][data-mode="light"]{--cream:#FEFAF3; --paper:#FFFFFF; --field:#FFFDFA; --ink:#30291C; --ink-2:#5C513D; --ink-3:#81755F; --teal:#916A27; --teal-soft:#FEF4E5; --gold:#9E6B10; --gold-soft:#E8D7B8; --gold-deep:#91630F; --line:#FEF6E8; --ring:rgba(209,159,71,0.20); --bar:rgba(255,255,255,.96); --shimmer:#FEF9F1; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="sunny"][data-mode="dark"]{--cream:#191712; --paper:#28241D; --field:#1E1B15; --ink:#EFEEEB; --ink-2:#CAC4B9; --ink-3:#AAA192; --teal:#F5B442; --teal-soft:#3A3122; --gold:#D18E15; --gold-soft:#604B24; --gold-deep:#E39B17; --line:#3C362A; --ring:rgba(214,171,92,0.22); --bar:rgba(25,23,18,0.94); --shimmer:#4C4333; --on-gold:#201B13; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
-body[data-theme="orange"][data-mode="light"]{--cream:#FFF9F1; --paper:#FFFFFF; --field:#FFFDFA; --ink:#30271C; --ink-2:#5C4E3D; --ink-3:#81725F; --teal:#9E641B; --teal-soft:#FFF2E1; --gold:#C25408; --gold-soft:#EDCCB5; --gold-deep:#B44E07; --line:#FFF4E6; --ring:rgba(209,148,71,0.20); --bar:rgba(255,255,255,.96); --shimmer:#FFF8EF; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
-body[data-theme="orange"][data-mode="dark"]{--cream:#191612; --paper:#28231D; --field:#1E1A15; --ink:#EFEDEB; --ink-2:#CAC3B9; --ink-3:#AA9F92; --teal:#FFA22C; --teal-soft:#3A2F22; --gold:#F67319; --gold-soft:#603D24; --gold-deep:#F78B40; --line:#3C342A; --ring:rgba(214,142,92,0.22); --bar:rgba(25,22,18,0.94); --shimmer:#4C4133; --on-gold:#201A13; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
-body[data-theme="hermes"][data-mode="light"]{--cream:#FFF7EE; --paper:#FFFFFF; --field:#FFFBF6; --ink:#2A1206; --ink-2:#5C3B26; --ink-3:#85654F; --teal:#F37021; --teal-soft:#FFE5CF; --gold:#B34A00; --gold-soft:#F5D9C4; --gold-deep:#8C3900; --line:#F7DFC6; --ring:rgba(179,74,0,0.20); --bar:rgba(255,255,255,.96); --shimmer:#FCF3E9; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
-body[data-theme="hermes"][data-mode="dark"]{--cream:#21140D; --paper:#322018; --field:#281910; --ink:#FFF3E8; --ink-2:#D8C2B2; --ink-3:#B39987; --teal:#FF8A3D; --teal-soft:#4A2B18; --gold:#F07A2E; --gold-soft:#5A361F; --gold-deep:#FFA463; --line:#463023; --ring:rgba(240,122,46,0.22); --bar:rgba(33,20,13,0.94); --shimmer:#3D281C; --on-gold:#201913; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
-body[data-theme="chanel"][data-mode="light"]{--cream:#FEF7F9; --paper:#FFFFFF; --field:#FEFCFD; --ink:#301C22; --ink-2:#5C3D46; --ink-3:#815F6A; --teal:#A55970; --teal-soft:#FCEDF1; --gold:#B55372; --gold-soft:#E9CBD5; --gold-deep:#AA4E6B; --line:#FCF0F3; --ring:rgba(209,71,113,0.20); --bar:rgba(255,255,255,.96); --shimmer:#FDF5F8; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
-body[data-theme="chanel"][data-mode="dark"]{--cream:#191214; --paper:#281D20; --field:#1E1518; --ink:#EFEBEC; --ink-2:#CAB9BE; --ink-3:#AA9299; --teal:#E87E9E; --teal-soft:#3A2229; --gold:#C98299; --gold-soft:#5D2839; --gold-deep:#D194A7; --line:#3C2A2F; --ring:rgba(194,112,138,0.22); --bar:rgba(25,18,20,0.94); --shimmer:#4C333B; --on-gold:#201317; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="orange"][data-mode="light"]{--cream:#FFF0C2; --paper:#FFFBE9; --field:#FFF6DA; --ink:#2F3A21; --ink-2:#576342; --ink-3:#7A8566; --teal:#C05000; --teal-soft:#FFE09E; --gold:#2E7D32; --gold-soft:#A1BC81; --gold-deep:#29702D; --line:#EED388; --ring:rgba(192,80,0,.20); --bar:rgba(255,251,233,.96); --shimmer:#FFF4D2; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
+body[data-theme="orange"][data-mode="dark"]{--cream:#0F2634; --paper:#193648; --field:#132C3C; --ink:#F2F6EE; --ink-2:#C4D2C8; --ink-3:#9AB0A4; --teal:#FFB03A; --teal-soft:#254047; --gold:#6EE07E; --gold-soft:#438C5D; --gold-deep:#7CE38B; --line:#2A4D62; --ring:rgba(255,176,58,.22); --bar:rgba(15,38,52,.94); --shimmer:#354E5E; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="hermes"][data-mode="light"]{--cream:#FBE7D2; --paper:#FFF7EE; --field:#FFF1E2; --ink:#2A1206; --ink-2:#5C3B26; --ink-3:#85654F; --teal:#F37021; --teal-soft:#FFDBBD; --gold:#B34A00; --gold-soft:#DBA074; --gold-deep:#A14300; --line:#E5BE93; --ring:rgba(243,112,33,.20); --bar:rgba(255,247,238,.96); --shimmer:#FDEDDD; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
+body[data-theme="hermes"][data-mode="dark"]{--cream:#21140D; --paper:#322018; --field:#281910; --ink:#FFF3E8; --ink-2:#D8C2B2; --ink-3:#B39987; --teal:#FF8A3D; --teal-soft:#4A2B18; --gold:#F07A2E; --gold-soft:#934C1F; --gold-deep:#F28743; --line:#463023; --ring:rgba(255,138,61,.22); --bar:rgba(33,20,13,.94); --shimmer:#4B3B34; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="chanel"][data-mode="light"]{--cream:#FFF4F8; --paper:#FFFFFF; --field:#FFF9FB; --ink:#2E1520; --ink-2:#5A3A48; --ink-3:#875E6E; --teal:#C9386C; --teal-soft:#FFF2C6; --gold:#2E8F86; --gold-soft:#A1C7C5; --gold-deep:#298179; --line:#CBE3F5; --ring:rgba(201,56,108,.20); --bar:rgba(255,255,255,.96); --shimmer:#FFF8FB; --on-gold:#1A1618; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
+body[data-theme="chanel"][data-mode="dark"]{--cream:#1D1420; --paper:#2B1F2B; --field:#241A24; --ink:#FFF0F6; --ink-2:#DFC1D0; --ink-3:#B998A9; --teal:#F472A3; --teal-soft:#253C4D; --gold:#6FE0CB; --gold-soft:#4A847E; --gold-deep:#7DE3D0; --line:#5C4A36; --ring:rgba(244,114,163,.22); --bar:rgba(29,20,32,.94); --shimmer:#443A44; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="cayenne"][data-mode="light"]{--cream:#FAF0F1; --paper:#FFFFFF; --field:#FDF9FA; --ink:#301C1E; --ink-2:#5C3D3F; --ink-3:#815F61; --teal:#B01B24; --teal-soft:#F4DFE0; --gold:#7F1119; --gold-soft:#D9B8BA; --gold-deep:#7F1119; --line:#F6E4E5; --ring:rgba(209,71,80,0.20); --bar:rgba(255,255,255,.96); --shimmer:#F9EEEF; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="cayenne"][data-mode="dark"]{--cream:#191212; --paper:#281D1E; --field:#1E1516; --ink:#EFEBEB; --ink-2:#CAB9BA; --ink-3:#AA9294; --teal:#E7646C; --teal-soft:#3A2223; --gold:#EC6F78; --gold-soft:#602429; --gold-deep:#EF868D; --line:#3C2A2B; --ring:rgba(214,92,101,0.22); --bar:rgba(25,18,18,0.94); --shimmer:#4C3335; --on-gold:#201314; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="wenjie"][data-mode="light"]{--cream:#F0F7F5; --paper:#FFFFFF; --field:#F9FCFB; --ink:#1C3029; --ink-2:#3D5C50; --ink-3:#5C7D71; --teal:#1D805B; --teal-soft:#E0EFE9; --gold:#136142; --gold-soft:#B8D0C6; --gold-deep:#136142; --line:#E4F1EC; --ring:rgba(71,209,158,0.20); --bar:rgba(255,255,255,.96); --shimmer:#EEF6F3; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
@@ -601,8 +621,8 @@ body[data-theme="hulk"][data-mode="light"]{--cream:#F5F8F1; --paper:#FFFFFF; --f
 body[data-theme="hulk"][data-mode="dark"]{--cream:#151912; --paper:#22281D; --field:#191E15; --ink:#EDEFEB; --ink-2:#C1CAB9; --ink-3:#9DAA92; --teal:#67A833; --teal-soft:#2C3A22; --gold:#63AF2C; --gold-soft:#3D6024; --gold-deep:#6CBF31; --line:#323C2A; --ring:rgba(143,214,92,0.22); --bar:rgba(21,25,18,0.94); --shimmer:#3E4C33; --on-gold:#192013; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="captain"][data-mode="light"]{--cream:#F0F2F8; --paper:#FFFFFF; --field:#F9FAFC; --ink:#1C2230; --ink-2:#3D465C; --ink-3:#5F6981; --teal:#1F3D8C; --teal-soft:#E0E4EF; --gold:#C62828; --gold-soft:#EEBEBE; --gold-deep:#C62828; --line:#E4E8F1; --ring:rgba(71,109,209,0.20); --bar:rgba(255,255,255,.96); --shimmer:#EEF0F6; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
 body[data-theme="captain"][data-mode="dark"]{--cream:#121419; --paper:#1D2028; --field:#15181E; --ink:#EBECEF; --ink-2:#B9BECA; --ink-3:#9299AA; --teal:#6D8CDF; --teal-soft:#22293A; --gold:#E37373; --gold-soft:#602424; --gold-deep:#E78888; --line:#2A2F3C; --ring:rgba(214,92,92,0.22); --bar:rgba(18,20,25,0.94); --shimmer:#333A4C; --on-gold:#131720; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
-body[data-theme="chili"][data-mode="light"]{--cream:#FFF5EE; --paper:#FFFFFF; --field:#FFFBF9; --ink:#30241C; --ink-2:#5C4A3D; --ink-3:#816D5F; --teal:#BF4F00; --teal-soft:#FFEADB; --gold:#D6301F; --gold-soft:#F3C1BC; --gold-deep:#CD2E1E; --line:#FFEDE0; --ring:rgba(209,128,71,0.20); --bar:rgba(255,255,255,.96); --shimmer:#FFF4EC; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
-body[data-theme="chili"][data-mode="dark"]{--cream:#191512; --paper:#28221D; --field:#1E1915; --ink:#EFEDEB; --ink-2:#CAC0B9; --ink-3:#AA9C92; --teal:#FF6900; --teal-soft:#3A2C22; --gold:#EA786C; --gold-soft:#602A24; --gold-deep:#ED8C82; --line:#3C312A; --ring:rgba(214,103,92,0.22); --bar:rgba(25,21,18,0.94); --shimmer:#4C3E33; --on-gold:#201813; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
+body[data-theme="chili"][data-mode="light"]{--cream:#FFE8E0; --paper:#FFF5F1; --field:#FFF0EB; --ink:#30241C; --ink-2:#5C4A3D; --ink-3:#816D5F; --teal:#BF4F00; --teal-soft:#FFD5C6; --gold:#D6301F; --gold-soft:#ED9589; --gold-deep:#C12B1C; --line:#F5C3B0; --ring:rgba(191,79,0,.20); --bar:rgba(255,245,241,.96); --shimmer:#FFEDE7; --on-gold:#FFFFFF; --red:#B4452F; --red-soft:#FBEEE9; --red-line:#EBC7BC; --amber:#8A5A12; --amber-soft:#FAF3E4; --amber-line:#E4D4A8; --ok:#2F6B48; --ok-soft:#E8F1EA; --shadow:0 2px 10px rgba(46,42,37,.06); --shadow-lg:0 8px 26px rgba(46,42,37,.12);}
+body[data-theme="chili"][data-mode="dark"]{--cream:#191512; --paper:#28221D; --field:#1E1915; --ink:#EFEDEB; --ink-2:#CAC0B9; --ink-3:#AA9C92; --teal:#FF6900; --teal-soft:#3A2C22; --gold:#EA786C; --gold-soft:#8C4B44; --gold-deep:#EC867B; --line:#3C312A; --ring:rgba(255,105,0,.22); --bar:rgba(25,21,18,.94); --shimmer:#423D38; --on-gold:#1A1618; --red:#F08A72; --red-soft:#3A211E; --red-line:#5A302B; --amber:#E6BE6A; --amber-soft:#382D1A; --amber-line:#57452A; --ok:#6BC48F; --ok-soft:#1E3528; --shadow:0 2px 12px rgba(0,0,0,.5); --shadow-lg:0 12px 34px rgba(0,0,0,.62);}
 body[data-theme="paper"][data-mode="light"]{
   background-color:#EDE0C4;
   /* 四层叠出"老纸"：颗粒 → 四角氧化 → 受潮痕 → 整体不匀 */
@@ -1091,6 +1111,24 @@ body[data-mode="light"] .cm-dark{display:none}
 .skin-saved-chip .sv,.skin-saved-chip .sx{border:0;background:none;color:var(--ink-2);font-size:11.5px;padding:4px 8px;cursor:pointer;white-space:nowrap}
 .skin-saved-chip.on .sv{color:var(--ink);font-weight:700}
 .skin-saved-chip .sx{padding:4px 6px;color:var(--ink-3);border-left:1px solid var(--line)}
+/* ── 设计页色卡多选导出 / 导入 ── */
+.skin-pick-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:4px 0 7px;padding:7px 9px;border:1px dashed var(--teal);border-radius:9px;background:var(--teal-soft);font-size:12px;color:var(--ink-2)}
+.skin-pick-bar b{color:var(--ink);font-weight:800}
+.skin-pick-bar .btn{padding:4px 9px;font-size:11.5px}
+.skin-picking .skin-card .skin-thumb::after{content:"";position:absolute;right:5px;top:5px;width:15px;height:15px;border-radius:50%;border:1.5px solid #fff;background:rgba(0,0,0,.28);box-sizing:border-box;line-height:12px;font-size:11px;font-weight:900;color:#fff;text-align:center}
+.skin-picking .skin-card.picked .skin-thumb::after{content:"✓";background:var(--teal);border-color:#fff}
+.skin-picking .skin-saved-chip .sx{display:none}
+.skin-picking .skin-saved-chip .sv::before{content:"○ ";color:var(--ink-3)}
+.skin-picking .skin-saved-chip.picked .sv::before{content:"✓ ";color:var(--teal);font-weight:900}
+.skin-share-box{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+.skin-share-box[hidden]{display:none}
+.skin-share-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;color:var(--ink)}
+.skin-share-list{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.skin-share-item{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:8px;padding:4px 7px;font-size:11.5px;color:var(--ink-2);background:var(--field)}
+.skin-share-item i{display:inline-block;width:9px;height:9px;border-radius:2px;border:1px solid rgba(0,0,0,.12)}
+.skin-share-acts{display:flex;gap:6px;flex-wrap:wrap}
+.skin-share-box textarea{width:100%;min-height:78px;margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--field);color:var(--ink);font-size:12px;resize:vertical;box-sizing:border-box}
+.skin-share-note{font-size:11.5px;color:var(--ink-3);margin:6px 0 0;line-height:1.6}
 #dgColorEditorPanel{padding:12px 14px 14px}
 #dgColorEditorPanel .skin-modes{margin-top:10px}
 .skin-panel .skin-modes{margin-top:10px}
@@ -1111,7 +1149,7 @@ body[data-mode="light"] .cm-dark{display:none}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.88</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.98</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1198,7 +1236,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.88',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.98',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -5505,7 +5543,7 @@ function renderAbout() {
         <button type="button" data-qk="tall">📱 存长图卡片</button>
         <button type="button" data-qk="sq">🖼️ 海报+二维码</button>
       </div>
-      <p class="ksshr-note">知薇技能精灵推广宣传：<b>图 4 规格 × 色 36 套 × 文 26 套</b>任选（方图 / 竖图 / 长图 / A4 单）；图上自带二维码 ＋ 署名 ＋ 双版本号，文案同一批事实、26 种口气按场景自选。「技能包 zip」直接下载通用版技能包；要原生 .skill、平铺根目录版或豆包插件版，可到下载页拿；二维码扫码打开网页版。</p>
+      <p class="ksshr-note">知薇技能精灵推广宣传：<b>图 4 规格 × 色 38 套 × 文 26 套</b>任选（方图 / 竖图 / 长图 / A4 单）；图上自带二维码 ＋ 署名 ＋ 双版本号，文案同一批事实、26 种口气按场景自选。「技能包 zip」直接下载通用版技能包；要原生 .skill、平铺根目录版或豆包插件版，可到下载页拿；二维码扫码打开网页版。</p>
       <p class="ksshr-note">下面四个快捷件：<b>复制文本</b>取当前文案、<b>复制分享链接</b>带当前主题短码、<b>存长图卡片</b>竖版 9:16 一张、<b>海报+二维码</b>方图一张——都按当前配色现画，直接发微信 / 朋友圈。</p>
     </div>
 
@@ -5598,15 +5636,16 @@ const PM_PALS = [
   { id: 'theme', name: '主题色', dyn: true },
   { id: 'deepgold', name: '深底金', bg: '#111C2E', ink: '#F2EDE3', sub: '#B9B3A6', card: '#1A2940', accent: '#E3B25E', on: '#1A1408', line: '#2C3D57' },
   { id: 'bluewhite', name: '青花瓷', bg: '#F7F9F6', ink: '#16233A', sub: '#4B5C75', card: '#FFFFFF', accent: '#1E4E9B', on: '#FFFFFF', line: '#D3E0F0' },
-  { id: 'dianlan', name: '靛蓝', bg: '#0F1B33', ink: '#EDF2FA', sub: '#A9B7CF', card: '#172745', accent: '#8FB2E8', on: '#0E1626', line: '#2B3E63' },
-  { id: 'nuansha', name: '暖砂', bg: '#F8F0E2', ink: '#332B21', sub: '#6B5C49', card: '#FFFDF8', accent: '#A9764B', on: '#FFFFFF', line: '#E5D6C1' },
+  { id: 'dianlan', name: '靛蓝', bg: '#10152E', ink: '#EDF0FA', sub: '#A8B3D9', card: '#1B2246', accent: '#5768CC', on: '#FFFFFF', line: '#2B3463' },
+  { id: 'nuansha', name: '暖砂', bg: '#EFE0C2', ink: '#332B21', sub: '#6B5C49', card: '#FAF2E2', accent: '#A9764B', on: '#FFFFFF', line: '#D6BC92' },
   { id: 'sumo', name: '素墨', bg: '#F4F5F5', ink: '#23282C', sub: '#5A6269', card: '#FFFFFF', accent: '#3E464C', on: '#FFFFFF', line: '#D8DCDE' },
-  { id: 'songyan', name: '松烟', bg: '#14100F', ink: '#F4ECE6', sub: '#B9A99C', card: '#201917', accent: '#E08A4B', on: '#1B0F07', line: '#3A2C24' },
-  // 新增 9 套：中国传统色 3（朱砂痣/花青/月白）＋现代莫兰迪 2（雾粉/豆绿）＋明快马卡龙 2（桃粉/薄荷）＋跨界 2（橙棕/石板蓝）
-  { id: 'zhusha', name: '朱砂痣', bg: '#F6F8FD', ink: '#2A2030', sub: '#5E5266', card: '#FFFFFF', accent: '#B02E36', on: '#FFFFFF', line: '#DCE2F0' },
-  { id: 'yuebai', name: '月白', bg: '#F4F7F8', ink: '#22323A', sub: '#5A6E77', card: '#FFFFFF', accent: '#5C8496', on: '#FFFFFF', line: '#D3E0E5' },
+  { id: 'songyan', name: '松烟', bg: '#1B1917', ink: '#F2EDE6', sub: '#BDB5AA', card: '#292623', accent: '#B9A88E', on: '#1B1712', line: '#3E3933' },
+  // 新增 9 套：中国传统色 3（朱砂痣/花青/白月光）＋现代莫兰迪 2（雾粉/豆绿）＋明快马卡龙 2（桃粉/薄荷）＋跨界 2（橙棕/石板蓝）
+  { id: 'zhusha', name: '朱砂痣', bg: '#FBF5F0', ink: '#2A2030', sub: '#6B5660', card: '#FFFFFF', accent: '#B02E36', on: '#FFFFFF', line: '#F0DDD6' },
+  { id: 'moonlight', name: '白月光', bg: '#F4F8FC', ink: '#243447', sub: '#5D7085', card: '#FDFEFF', accent: '#4E739C', on: '#FFFFFF', line: '#DCE6F0' },
     { id: 'doulv', name: '豆绿', bg: '#F2F4EC', ink: '#2E3627', sub: '#657257', card: '#FDFEF9', accent: '#7E9360', on: '#FFFFFF', line: '#D8E0C9' },
   { id: 'taofen', name: '桃粉', bg: '#FDF1F2', ink: '#3B262A', sub: '#7D5860', card: '#FFFFFF', accent: '#D9738A', on: '#FFFFFF', line: '#EDCFD5' },
+  { id: 'taro', name: '香芋', bg: '#F0E7F1', ink: '#322742', sub: '#57486B', card: '#FBF6FB', accent: '#9B7BB8', on: '#241530', line: '#DBC9DD', accent2: '#7A4FA8' },
 ];
 /* 本体皮肤色板：直接取 DG_BODY（由本体 CSS 变量生成），映射 7 字段；推广/分享页现统一走设计页色卡编辑器同源色板 */
 function pmBodySkin(id) { return (typeof DG_BODY !== 'undefined') ? DG_BODY.find((x) => x.id === id) : null; }
@@ -5793,7 +5832,7 @@ function pmSafeName(s) { return String(s || '').replace(/[\\/:*?"<>|\r\n]+/g, '_
 function pmDesignPal(id, mode) {
   try {
     if (typeof dgSkin === 'function' && typeof DG_SKIN_ROW !== 'undefined' && DG_SKIN_ROW.indexOf(id) >= 0) {
-      const v = dgSkin(id, mode === 'd' ? 'd' : 'l');
+      const v = dgSkin(id, mode === 'd' ? 'd' : 'l', 'pm');
       return { id: id, name: dgSkinLabel(v), bg: v.bg, ink: v.ink, sub: v.ink2,
                card: v.surface, accent: v.primary, on: v.onP, line: v.line };
     }
@@ -6975,13 +7014,13 @@ function renderPromo() {
       x.disabled = !isPair;
     });
     const row = $('#pmPals');
-    if (row) row.innerHTML = dgSkinRowHTML('data-pl', PM_PAL, bm);
+    if (row) row.innerHTML = dgSkinRowHTML('data-pl', PM_PAL, bm, 'pm');
     const box = $('#pmSkinCustom');
     if (box) {
       box.hidden = false;
-      const v = dgSkin(PM_PAL, bm);
+      const v = dgSkin(PM_PAL, bm, 'pm');
       const ttl = document.getElementById('pmSkinColorTitle');
-      if (ttl) ttl.textContent = PM_PAL === 'custom' ? getCustomName() : '当前皮肤颜色 · ' + dgSkinLabel(v);
+      if (ttl) ttl.textContent = PM_PAL === 'custom' ? getCustomName('pm') : '当前皮肤颜色 · ' + dgSkinLabel(v);
       box.querySelectorAll('[data-pm-c]').forEach((inp) => {
         const k = inp.getAttribute('data-pm-c');
         if (v[k] && inp.value !== v[k]) inp.value = v[k];
@@ -7077,32 +7116,28 @@ function renderPromo() {
     const inp = e.target.closest('[data-pm-c]');
     if (!inp) return;
     const dm = PM_PAL_MODE === 'd' ? 'dark' : 'light';
-    const cfg = getCustomCfg();
+    const cfg = getCustomCfg('pm');
     if (PM_PAL !== 'custom') {
-      const cur = dgSkin(PM_PAL, dm);
+      const cur = dgSkin(PM_PAL, dm, 'pm');
       ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'].forEach((f) => {
         if (cur[f] && /^#[0-9a-fA-F]{6}$/.test(cur[f])) cfg[dm][f] = cur[f];
       });
       PM_PAL = 'custom';
     }
     cfg[dm][inp.getAttribute('data-pm-c')] = inp.value;
-    saveCustomCfg(cfg); paintCustomCss(cfg);
-    if (typeof setSkin === 'function') setSkin('custom', dm, true);
-    if (typeof DG !== 'undefined') { DG.skin = 'custom'; DG.skinMode = PM_PAL_MODE; }
+    saveCustomCfg(cfg, 'pm');
     syncPmPalUI();
-    if (typeof syncSkinAfterCustom === 'function') syncSkinAfterCustom();
+    if (typeof syncSkinAfterCustom === 'function') syncSkinAfterCustom('pm');
     paint();
   };
   $('#pmSkinCustomReset').onclick = () => {
     const dm = PM_PAL_MODE === 'd' ? 'dark' : 'light';
-    const cfg = getCustomCfg();
+    const cfg = getCustomCfg('pm');
     cfg[dm] = Object.assign({}, CUSTOM_DEF[dm]);
-    saveCustomCfg(cfg); paintCustomCss(cfg);
-    if (typeof setSkin === 'function') setSkin('custom', dm, true);
-    if (typeof DG !== 'undefined') { DG.skin = 'custom'; DG.skinMode = PM_PAL_MODE; }
+    saveCustomCfg(cfg, 'pm');
     PM_PAL = 'custom';
     syncPmPalUI();
-    if (typeof syncSkinAfterCustom === 'function') syncSkinAfterCustom();
+    if (typeof syncSkinAfterCustom === 'function') syncSkinAfterCustom('pm');
     paint();
     toast('自定义颜色已恢复默认');
   };
@@ -7275,53 +7310,51 @@ function renderPromo() {
 }
 
 /* ── 设：界面设计（配置单 → 界面模型 → 皮肤×参数 → 实时预览 → 导出） ──────
- * 给使用者自己的产品设计界面：13 个界面模型 × 36 张色卡（自定义排第一＋主题色＋旧 11 套＋本体 23 套＋设计页专属「香芋」，按色系排列、每行 10 个，新增配色自动加行，自定义与「我的」页面共用颜色）× 6 组参数，
+ * 给使用者自己的产品设计界面：13 个界面模型 × 38 张色卡（自定义＋主题色＋36 张拟定色卡，与全站 36 套主题皮肤一一对应，按色系排列、每行 10 个）× 6 组参数，
  * 所有样式只走一套 CSS 变量（tokens），改一处全部模型跟着变；预览用独立 iframe，
  * 导出是可直接双击打开的独立 HTML（无外链、无脚本）。
  */
 const DG_STORE = 'zw_design_cfg_v1';
 
-const DG_SKINS = [
-  { id:'jade', name:'青瓷绿', mode:'l', bg:'#F2FBF8', surface:'#FFFFFF', field:'#F8FDFB', ink:'#223A33', ink2:'#46655B', ink3:'#56746A', line:'#D9F0E7', primary:'#5CD0AE', onP:'#08231B', psoft:'#E4F7F0', accent:'#C8A265' },
-  { id:'paper', name:'宣纸黄', mode:'l', bg:'#F7EFDC', surface:'#FDF8EC', field:'#FEFAF2', ink:'#3A2C1C', ink2:'#5E4C36', ink3:'#7E6A4F', line:'#E7D8BA', primary:'#C7A25B', onP:'#241A0A', psoft:'#F2E7CF', accent:'#B86F4B' },
-  { id:'blossom', name:'浅棠粉', mode:'l', bg:'#FFF8F7', surface:'#FFFFFF', field:'#FFFCFB', ink:'#3A272B', ink2:'#61484E', ink3:'#755B61', line:'#F7E3E6', primary:'#E07F96', onP:'#2B0F18', psoft:'#FCE8EC', accent:'#C9607A' },
-  { id:'celadon',  name:'青瓷',   mode:'l', bg:'#F0F5F4', surface:'#FFFFFF', field:'#F7FBFA', ink:'#22383A', ink2:'#456266', ink3:'#6D898C', line:'#D3E1E1', primary:'#2E7F86', onP:'#FFFFFF', psoft:'#DCEDEE', accent:'#B58A4C' },
-  { id:'bamboo',   name:'竹青',   mode:'l', bg:'#F3F7EE', surface:'#FFFFFF', field:'#F9FCF6', ink:'#24331F', ink2:'#455A3D', ink3:'#6B8063', line:'#D8E3CF', primary:'#4C7A34', onP:'#FFFFFF', psoft:'#E2EEDA', accent:'#B07C3A' },
-  { id:'indigo', name:'群青', mode:'l', bg:'#EDF1FA', surface:'#FFFFFF', field:'#F5F8FE', ink:'#1D2942', ink2:'#40506F', ink3:'#5B6882', line:'#CFD9EC', primary:'#1C3D9C', onP:'#FFFFFF', psoft:'#DCE5F8', accent:'#A8793E' },
-  { id:'sand', name:'金沙', mode:'l', bg:'#FEF9F0', surface:'#FFFFFF', field:'#FFFCF7', ink:'#3A2C1E', ink2:'#5E4D3A', ink3:'#72604B', line:'#F0E2CD', primary:'#EBB86E', onP:'#2C1C0A', psoft:'#FCEFD9', accent:'#A9784C' },
-  { id:'ink', name:'淡墨灰', mode:'l', bg:'#FAF9F7', surface:'#FFFFFF', field:'#FCFBF9', ink:'#1F1F1D', ink2:'#464643', ink3:'#73726D', line:'#E8E6E1', primary:'#8A8B83', onP:'#141414', psoft:'#EDEBE6', accent:'#9C7A46' },
-  { id:'night', name:'竹影墨', mode:'d', bg:'#0E1411', surface:'#16201B', field:'#111915', ink:'#E4EFE8', ink2:'#ADC3B6', ink3:'#849C8E', line:'#223128', primary:'#2C7F62', onP:'#FFFFFF', psoft:'#193026', accent:'#B3884B' },
-  { id:'golddark', name:'古铜金', mode:'d', bg:'#100D0B', surface:'#1A1511', field:'#14100D', ink:'#F3E9D8', ink2:'#C2B39B', ink3:'#8E806B', line:'#2A2118', primary:'#8D6224', onP:'#FFF4DF', psoft:'#2A2013', accent:'#C4995A' },
-  { id:'yujade', name:'苍玉', mode:'d', bg:'#0A1618', surface:'#122326', field:'#0D1C1F', ink:'#E3F2F0', ink2:'#A9CBC6', ink3:'#7FA29D', line:'#1D3639', primary:'#26786C', onP:'#FFFFFF', psoft:'#143235', accent:'#AD8A4E' },
-  { id:'techblue', name:'科技蓝', mode:'d', bg:'#0B1220', surface:'#111B2E', field:'#0E1626', ink:'#E8EEF9', ink2:'#A9B8D2', ink3:'#7E90AC', line:'#1E2C45', primary:'#4D8DFF', onP:'#FFFFFF', psoft:'#172A4A', accent:'#36C5F0' },
-  { id:'taro', name:'香芋', mode:'l', bg:'#F8F4FC', surface:'#FFFFFF', field:'#FCFAFF', ink:'#322742', ink2:'#57486B', ink3:'#726484', line:'#EDE3F7', primary:'#9B7BB8', onP:'#241530', psoft:'#F1E8FA', accent:'#7A4FA8' },
-];
 
 /* 本体皮肤（浅深双版）：色值取自本体 CSS 变量 --cream/--paper/--field/--ink/--ink-2/--ink-3/--line/--teal/--teal-soft/--gold；onP 按主色对比自动取白或深 */
 const DG_BODY = [
+  {"id":"zw-paper","name":"陈宣","defMode":"l","l":{"bg":"#EDE0C4","surface":"#F6EDDA","field":"#FBF4E6","ink":"#3B2E1F","ink2":"#6B5A44","ink3":"#726146","line":"#D5C4A2","primary":"#5F6B4A","onP":"#FFFFFF","psoft":"#ECE6D3","accent":"#8A6526"},"d":{"bg":"#171912","surface":"#24281D","field":"#1B1E15","ink":"#EEEFEB","ink2":"#C4CAB9","ink3":"#A1AA92","line":"#363C2A","primary":"#8B9B6E","onP":"#141414","psoft":"#303626","accent":"#C89237"}},
+  {"id":"zw-green","name":"抹茶","defMode":"l","l":{"bg":"#F1FBF5","surface":"#FFFFFF","field":"#F9FEFB","ink":"#1C3024","ink2":"#3D5C48","ink3":"#5D7E6A","line":"#E4F8EC","primary":"#16823E","onP":"#FFFFFF","psoft":"#E0F7E8","accent":"#178841"},"d":{"bg":"#121915","surface":"#1D2821","field":"#151E18","ink":"#EBEFED","ink2":"#B9CAC0","ink3":"#92AA9B","line":"#2A3C31","primary":"#22C55E","onP":"#141414","psoft":"#223A2B","accent":"#1EB355"}},
+  {"id":"zw-sky","name":"天青","defMode":"l","l":{"bg":"#F6FBFB","surface":"#FFFFFF","field":"#FBFEFE","ink":"#1C3030","ink2":"#3D5B5C","ink3":"#5B7C7C","line":"#EEF8F8","primary":"#45797A","onP":"#FFFFFF","psoft":"#EBF7F7","accent":"#2E8184"},"d":{"bg":"#121919","surface":"#1D2728","field":"#151E1E","ink":"#EBEFEF","ink2":"#B9CACA","ink3":"#92A9AA","line":"#2A3C3C","primary":"#6FC3C4","onP":"#141414","psoft":"#223A3A","accent":"#3DAAAE"}},
   {"id":"zw-red","name":"经典红","defMode":"l","l":{"bg":"#FFF2F4","surface":"#FFFFFF","field":"#FFFAFB","ink":"#301C20","ink2":"#5C3D42","ink3":"#815F65","line":"#FFE7EB","primary":"#D4314C","onP":"#FFFFFF","psoft":"#FFE4E8","accent":"#B22940"},"d":{"bg":"#191213","surface":"#281D1F","field":"#1E1517","ink":"#EFEBEC","ink2":"#CAB9BC","ink3":"#AA9296","line":"#3C2A2D","primary":"#FF4D6B","onP":"#141414","psoft":"#3A2226","accent":"#DF7688"}},
   {"id":"zw-cayenne","name":"卡宴红","defMode":"l","l":{"bg":"#FAF0F1","surface":"#FFFFFF","field":"#FDF9FA","ink":"#301C1E","ink2":"#5C3D3F","ink3":"#815F61","line":"#F6E4E5","primary":"#B01B24","onP":"#FFFFFF","psoft":"#F4DFE0","accent":"#7F1119"},"d":{"bg":"#191212","surface":"#281D1E","field":"#1E1516","ink":"#EFEBEB","ink2":"#CAB9BA","ink3":"#AA9294","line":"#3C2A2B","primary":"#E7646C","onP":"#141414","psoft":"#3A2223","accent":"#EC6F78"}},
   {"id":"zw-ironman","name":"钢铁侠","defMode":"l","l":{"bg":"#FBF1F1","surface":"#FFFFFF","field":"#FEFAFA","ink":"#301C1C","ink2":"#5C3D3D","ink3":"#815F5F","line":"#F8E5E5","primary":"#C62828","onP":"#FFFFFF","psoft":"#F7E1E1","accent":"#957017"},"d":{"bg":"#191212","surface":"#281D1D","field":"#1E1515","ink":"#EFEBEB","ink2":"#CAB9B9","ink3":"#AA9292","line":"#3C2A2A","primary":"#E16B6B","onP":"#141414","psoft":"#3A2222","accent":"#C9971F"}},
   {"id":"zw-blossom","name":"海棠","defMode":"l","l":{"bg":"#FBF1EF","surface":"#FFFFFF","field":"#FFFBFA","ink":"#3B2A2E","ink2":"#5E484D","ink3":"#856E73","line":"#F0DCDE","primary":"#B23A55","onP":"#FFFFFF","psoft":"#F8DFE4","accent":"#B84862"},"d":{"bg":"#191214","surface":"#281D20","field":"#1E1517","ink":"#EFEBEC","ink2":"#CAB9BD","ink3":"#AA9298","line":"#3C2A2E","primary":"#D2758A","onP":"#141414","psoft":"#3A2227","accent":"#CD7E91"}},
   {"id":"zw-pink","name":"樱花粉","defMode":"l","l":{"bg":"#FEF3F8","surface":"#FFFFFF","field":"#FFFAFC","ink":"#301C26","ink2":"#5C3D4C","ink3":"#815F70","line":"#FDE9F3","primary":"#C63C81","onP":"#FFFFFF","psoft":"#FCE5F1","accent":"#B93472"},"d":{"bg":"#191216","surface":"#281D22","field":"#1E1519","ink":"#EFEBED","ink2":"#CAB9C2","ink3":"#AA929E","line":"#3C2A33","primary":"#EE59A2","onP":"#141414","psoft":"#3A222E","accent":"#D978A5"}},
   {"id":"zw-chanel","name":"香奈粉","defMode":"l","l":{"bg":"#FFF4F8","surface":"#FFFFFF","field":"#FFF9FB","ink":"#2E1520","ink2":"#5A3A48","ink3":"#875E6E","line":"#CBE3F5","primary":"#C9386C","onP":"#FFFFFF","psoft":"#FFF2C6","accent":"#2E8F86","pastel":["#C9386C","#A8E6D8","#FBE6A2","#BBDDF7"]},"d":{"bg":"#1D1420","surface":"#2B1F2B","field":"#241A24","ink":"#FFF0F6","ink2":"#DFC1D0","ink3":"#B998A9","line":"#5C4A36","primary":"#F472A3","onP":"#2B1020","psoft":"#253C4D","accent":"#6FE0CB","pastel":["#F472A3","#6FE0CB","#F8E39B","#A8D6FA"]}},
-  {"id":"zw-chili","name":"小米辣","defMode":"l","l":{"bg":"#FFF5EE","surface":"#FFFFFF","field":"#FFFBF9","ink":"#30241C","ink2":"#5C4A3D","ink3":"#816D5F","line":"#FFEDE0","primary":"#BF4F00","onP":"#FFFFFF","psoft":"#FFEADB","accent":"#D6301F"},"d":{"bg":"#191512","surface":"#28221D","field":"#1E1915","ink":"#EFEDEB","ink2":"#CAC0B9","ink3":"#AA9C92","line":"#3C312A","primary":"#FF6900","onP":"#141414","psoft":"#3A2C22","accent":"#EA786C"}},
-  {"id":"zw-hermes","name":"爱马橙","defMode":"l","l":{"bg":"#FFF7EE","surface":"#FFFFFF","field":"#FFFBF6","ink":"#2A1206","ink2":"#5C3B26","ink3":"#85654F","line":"#F7DFC6","primary":"#F37021","onP":"#2A1206","psoft":"#FFE5CF","accent":"#B34A00"},"d":{"bg":"#21140D","surface":"#322018","field":"#281910","ink":"#FFF3E8","ink2":"#D8C2B2","ink3":"#B39987","line":"#463023","primary":"#FF8A3D","onP":"#2A1206","psoft":"#4A2B18","accent":"#F07A2E"}},
-  {"id":"zw-orange","name":"香橙","defMode":"l","l":{"bg":"#FFF8DF","surface":"#FFFFFF","field":"#FFFCEB","ink":"#2F3A21","ink2":"#576342","ink3":"#7A8566","line":"#BFE3F2","primary":"#C05000","onP":"#FFFFFF","psoft":"#FFE9B8","accent":"#2E7D32"},"d":{"bg":"#0F2634","surface":"#193648","field":"#132C3C","ink":"#F2F6EE","ink2":"#C4D2C8","ink3":"#9AB0A4","line":"#2A4D62","primary":"#FFB03A","onP":"#141414","psoft":"#254047","accent":"#6EE07E"}},
+  {"id":"zw-chili","name":"小米辣","defMode":"l","l":{"bg":"#FFE8E0","surface":"#FFF5F1","field":"#FFF0EB","ink":"#30241C","ink2":"#5C4A3D","ink3":"#816D5F","line":"#F5C3B0","primary":"#BF4F00","onP":"#FFFFFF","psoft":"#FFD5C6","accent":"#D6301F"},"d":{"bg":"#191512","surface":"#28221D","field":"#1E1915","ink":"#EFEDEB","ink2":"#CAC0B9","ink3":"#AA9C92","line":"#3C312A","primary":"#FF6900","onP":"#141414","psoft":"#3A2C22","accent":"#EA786C"}},
+  {"id":"zw-hermes","name":"爱马橙","defMode":"l","l":{"bg":"#FBE7D2","surface":"#FFF7EE","field":"#FFF1E2","ink":"#2A1206","ink2":"#5C3B26","ink3":"#85654F","line":"#E5BE93","primary":"#F37021","onP":"#2A1206","psoft":"#FFDBBD","accent":"#B34A00"},"d":{"bg":"#21140D","surface":"#322018","field":"#281910","ink":"#FFF3E8","ink2":"#D8C2B2","ink3":"#B39987","line":"#463023","primary":"#FF8A3D","onP":"#2A1206","psoft":"#4A2B18","accent":"#F07A2E"}},
+  {"id":"zw-orange","name":"香橙","defMode":"l","l":{"bg":"#FFF0C2","surface":"#FFFBE9","field":"#FFF6DA","ink":"#2F3A21","ink2":"#576342","ink3":"#7A8566","line":"#EED388","primary":"#C05000","onP":"#FFFFFF","psoft":"#FFE09E","accent":"#2E7D32"},"d":{"bg":"#0F2634","surface":"#193648","field":"#132C3C","ink":"#F2F6EE","ink2":"#C4D2C8","ink3":"#9AB0A4","line":"#2A4D62","primary":"#FFB03A","onP":"#141414","psoft":"#254047","accent":"#6EE07E"}},
   {"id":"zw-sunny","name":"暖阳","defMode":"l","l":{"bg":"#FEFAF3","surface":"#FFFFFF","field":"#FFFDFA","ink":"#30291C","ink2":"#5C513D","ink3":"#81755F","line":"#FEF6E8","primary":"#916A27","onP":"#FFFFFF","psoft":"#FEF4E5","accent":"#9E6B10"},"d":{"bg":"#191712","surface":"#28241D","field":"#1E1B15","ink":"#EFEEEB","ink2":"#CAC4B9","ink3":"#AAA192","line":"#3C362A","primary":"#F5B442","onP":"#141414","psoft":"#3A3122","accent":"#D18E15"}},
   {"id":"zw-amber","name":"小黄人","defMode":"l","l":{"bg":"#FFFBEA","surface":"#FFFFFF","field":"#FFFDF5","ink":"#2B2410","ink2":"#554A2A","ink3":"#7A6E48","line":"#F7ECC8","primary":"#F2C200","onP":"#241B00","psoft":"#FFF2C2","accent":"#2B4C8C"},"d":{"bg":"#131722","surface":"#202636","field":"#171C29","ink":"#F2F1EB","ink2":"#C3C5CF","ink3":"#98A0B4","line":"#333B4F","primary":"#FFD83D","onP":"#141414","psoft":"#3A3520","accent":"#6B96E8"}},
   {"id":"zw-hulk","name":"绿巨人","defMode":"l","l":{"bg":"#F5F8F1","surface":"#FFFFFF","field":"#FBFCFA","ink":"#25301C","ink2":"#4B5C3D","ink3":"#6A7C5B","line":"#ECF3E6","primary":"#4D7E27","onP":"#FFFFFF","psoft":"#E8F1E2","accent":"#3E6E1C"},"d":{"bg":"#151912","surface":"#22281D","field":"#191E15","ink":"#EDEFEB","ink2":"#C1CAB9","ink3":"#9DAA92","line":"#323C2A","primary":"#67A833","onP":"#141414","psoft":"#2C3A22","accent":"#63AF2C"}},
   {"id":"zw-jade","name":"水绿","defMode":"l","l":{"bg":"#EEF7F2","surface":"#FFFFFF","field":"#FFFDFA","ink":"#314A43","ink2":"#4E6B60","ink3":"#7C978C","line":"#D5E7DD","primary":"#44765C","onP":"#FFFFFF","psoft":"#E8F4EE","accent":"#1BA784"},"d":{"bg":"#121916","surface":"#1D2822","field":"#151E19","ink":"#EBEFED","ink2":"#B9CAC1","ink3":"#92AA9E","line":"#2A3C33","primary":"#5DA27E","onP":"#141414","psoft":"#223A2D","accent":"#1CB08B"}},
   {"id":"zw-wenjie","name":"问界绿","defMode":"l","l":{"bg":"#F0F7F5","surface":"#FFFFFF","field":"#F9FCFB","ink":"#1C3029","ink2":"#3D5C50","ink3":"#5C7D71","line":"#E4F1EC","primary":"#1D805B","onP":"#FFFFFF","psoft":"#E0EFE9","accent":"#136142"},"d":{"bg":"#121917","surface":"#1D2824","field":"#151E1B","ink":"#EBEFEE","ink2":"#B9CAC4","ink3":"#92AAA1","line":"#2A3C35","primary":"#26AB79","onP":"#141414","psoft":"#223A31","accent":"#22AF77"}},
   {"id":"zw-night","name":"墨竹","defMode":"d","l":{"bg":"#F4FBF9","surface":"#FFFFFF","field":"#FBFEFD","ink":"#1C3029","ink2":"#3D5C50","ink3":"#5C7D71","line":"#EBF9F3","primary":"#367D62","onP":"#FFFFFF","psoft":"#E7F7F1","accent":"#8D7248"},"d":{"bg":"#161E1A","surface":"#202B25","field":"#19231E","ink":"#E8F1EA","ink2":"#B4C8BC","ink3":"#8FA396","line":"#2E3D35","primary":"#57C99E","onP":"#141414","psoft":"#26362E","accent":"#DDB271"}},
-  {"id":"zw-teal","name":"天青","defMode":"l","l":{"bg":"#F0FAF9","surface":"#FFFFFF","field":"#F9FDFD","ink":"#1C302E","ink2":"#3D5C58","ink3":"#5C7D79","line":"#E3F6F4","primary":"#0E7F73","onP":"#FFFFFF","psoft":"#DEF5F3","accent":"#0E8478"},"d":{"bg":"#121919","surface":"#1D2826","field":"#151E1D","ink":"#EBEFEF","ink2":"#B9CAC8","ink3":"#92AAA7","line":"#2A3C3A","primary":"#14B8A6","onP":"#141414","psoft":"#223A37","accent":"#13AF9F"}},
   {"id":"zw-mocha","name":"星巴咖","defMode":"l","l":{"bg":"#EEF6F3","surface":"#FFFFFF","field":"#F9FBFA","ink":"#1C3029","ink2":"#3D5C51","ink3":"#5C7D72","line":"#E0EEE9","primary":"#00704A","onP":"#FFFFFF","psoft":"#DBEBE6","accent":"#6F4E37"},"d":{"bg":"#121917","surface":"#1D2824","field":"#151E1B","ink":"#EBEFEE","ink2":"#B9CAC5","ink3":"#92AAA2","line":"#2A3C36","primary":"#00AD73","onP":"#141414","psoft":"#223A32","accent":"#BB9377"}},
   {"id":"zw-blue","name":"海蓝","defMode":"l","l":{"bg":"#F2F7FE","surface":"#FFFFFF","field":"#FAFCFF","ink":"#1C2430","ink2":"#3D495C","ink3":"#5F6C81","line":"#E7F0FE","primary":"#326ED1","onP":"#FFFFFF","psoft":"#E4EEFE","accent":"#2A5FB8"},"d":{"bg":"#121519","surface":"#1D2128","field":"#15181E","ink":"#EBEDEF","ink2":"#B9C0CA","ink3":"#929BAA","line":"#2A313C","primary":"#4F8FF7","onP":"#141414","psoft":"#222B3A","accent":"#6E98DE"}},
   {"id":"zw-captain","name":"美队长","defMode":"l","l":{"bg":"#F0F2F8","surface":"#FFFFFF","field":"#F9FAFC","ink":"#1C2230","ink2":"#3D465C","ink3":"#5F6981","line":"#E4E8F1","primary":"#1F3D8C","onP":"#FFFFFF","psoft":"#E0E4EF","accent":"#C62828"},"d":{"bg":"#121419","surface":"#1D2028","field":"#15181E","ink":"#EBECEF","ink2":"#B9BECA","ink3":"#9299AA","line":"#2A2F3C","primary":"#6D8CDF","onP":"#141414","psoft":"#22293A","accent":"#E37373"}},
   {"id":"zw-gray","name":"墨灰","defMode":"l","l":{"bg":"#F6F7F9","surface":"#FFFFFF","field":"#FCFCFD","ink":"#20252C","ink2":"#404A59","ink3":"#5F6C81","line":"#EFF1F4","primary":"#677385","onP":"#FFFFFF","psoft":"#EDEFF2","accent":"#5B677A"},"d":{"bg":"#121519","surface":"#1D2128","field":"#15191E","ink":"#EBEDEF","ink2":"#B9C0CA","ink3":"#929CAA","line":"#2B313B","primary":"#8492A9","onP":"#141414","psoft":"#272C35","accent":"#8A98AD"}},
-  {"id":"zw-violet","name":"紫罗兰","defMode":"l","l":{"bg":"#F9F4FE","surface":"#FFFFFF","field":"#FDFBFF","ink":"#261C30","ink2":"#4D3D5C","ink3":"#715F81","line":"#F5EBFE","primary":"#964CDC","onP":"#FFFFFF","psoft":"#F3E7FE","accent":"#7B3BC4"},"d":{"bg":"#161219","surface":"#231D28","field":"#1A151E","ink":"#EDEBEF","ink2":"#C2B9CA","ink3":"#9E92AA","line":"#332A3C","primary":"#B46DF8","onP":"#141414","psoft":"#2E223A","accent":"#AB82D9"}},
-  {"id":"zw-ziwei","name":"紫薇","defMode":"l","l":{"bg":"#F8F3F9","surface":"#FFFFFF","field":"#FCFAFD","ink":"#2B1C30","ink2":"#553D5C","ink3":"#795F81","line":"#F2E8F5","primary":"#8F3FA8","onP":"#FFFFFF","psoft":"#EFE4F3","accent":"#66297A"},"d":{"bg":"#181219","surface":"#251D28","field":"#1C151E","ink":"#EEEBEF","ink2":"#C6B9CA","ink3":"#A492AA","line":"#382A3C","primary":"#B776CC","onP":"#141414","psoft":"#34223A","accent":"#BE7DD3"}},
-  {"id":"zw-charm","name":"魅紫","defMode":"l","l":{"bg":"#FBF2FB","surface":"#FFFFFF","field":"#FEFAFD","ink":"#301C2F","ink2":"#5C3D59","ink3":"#815F7E","line":"#F9E7F7","primary":"#BD37B3","onP":"#FFFFFF","psoft":"#F7E4F6","accent":"#8F2187"},"d":{"bg":"#191219","surface":"#281D27","field":"#1E151D","ink":"#EFEBEF","ink2":"#CAB9C9","ink3":"#AA92A8","line":"#3C2A3B","primary":"#D567CD","onP":"#141414","psoft":"#3A2238","accent":"#DD6AD4"}},
+  {"id":"zw-violet","name":"紫罗兰","defMode":"l","l":{"bg":"#EBE0FB","surface":"#F8F2FF","field":"#F2E9FD","ink":"#261C30","ink2":"#4D3D5C","ink3":"#715F81","line":"#D7C2F2","primary":"#964CDC","onP":"#FFFFFF","psoft":"#E3D0FA","accent":"#7B3BC4"},"d":{"bg":"#161219","surface":"#231D28","field":"#1A151E","ink":"#EDEBEF","ink2":"#C2B9CA","ink3":"#9E92AA","line":"#332A3C","primary":"#B46DF8","onP":"#141414","psoft":"#2E223A","accent":"#AB82D9"}},
+  {"id":"zw-ziwei","name":"紫薇","defMode":"l","l":{"bg":"#F8E6F1","surface":"#FEF6FB","field":"#FBEEF6","ink":"#2B1C30","ink2":"#553D5C","ink3":"#795F81","line":"#E8C4DC","primary":"#8F3FA8","onP":"#FFFFFF","psoft":"#F5D9E9","accent":"#66297A"},"d":{"bg":"#181219","surface":"#251D28","field":"#1C151E","ink":"#EEEBEF","ink2":"#C6B9CA","ink3":"#A492AA","line":"#382A3C","primary":"#B776CC","onP":"#141414","psoft":"#34223A","accent":"#BE7DD3"}},
+  {"id":"zw-charm","name":"魅紫","defMode":"l","l":{"bg":"#FBE2F7","surface":"#FFF4FC","field":"#FDEAF9","ink":"#301C2F","ink2":"#5C3D59","ink3":"#815F7E","line":"#EFC0E8","primary":"#BD37B3","onP":"#FFFFFF","psoft":"#F9D1F2","accent":"#8F2187"},"d":{"bg":"#191219","surface":"#281D27","field":"#1E151D","ink":"#EFEBEF","ink2":"#CAB9C9","ink3":"#AA92A8","line":"#3C2A3B","primary":"#D567CD","onP":"#141414","psoft":"#3A2238","accent":"#DD6AD4"}},
+{"id":"zw-taofen","name":"桃粉","defMode":"l","l":{"bg":"#FDF1F2","surface":"#FEF9F9","field":"#FFFCFC","ink":"#3B262A","ink2":"#7D5860","ink3":"#98878A","line":"#EDCFD5","primary":"#D9738A","onP":"#1A1618","psoft":"#F8DEE2","accent":"#A35668"},"d":{"bg":"#282627","surface":"#373536","field":"#2E2D2D","ink":"#E7E5E5","ink2":"#C4B4B7","ink3":"#888686","line":"#423A3C","primary":"#E192A4","onP":"#1A1618","psoft":"#4D3C40","accent":"#B57886"}},
+{"id":"zw-zhusha","name":"朱砂痣","defMode":"l","l":{"bg":"#FBF5F0","surface":"#FDFAF8","field":"#FEFDFC","ink":"#2A2030","ink2":"#6B5660","ink3":"#8E868C","line":"#F0DDD6","primary":"#B02E36","onP":"#FFFFFF","psoft":"#F0D7D4","accent":"#842228"},"d":{"bg":"#272726","surface":"#363635","field":"#2D2D2D","ink":"#E5E4E6","ink2":"#BCB3B7","ink3":"#868686","line":"#433E3C","primary":"#C15C62","onP":"#1A1618","psoft":"#463232","accent":"#9D4E53"}},
+{"id":"zw-nuansha","name":"暖砂","defMode":"l","l":{"bg":"#EFE0C2","surface":"#F8F1E4","field":"#FBF8F2","ink":"#332B21","ink2":"#6B5C49","ink3":"#8D826E","line":"#D6BC92","primary":"#A9764B","onP":"#1A1618","psoft":"#E4D0B0","accent":"#7F5838"},"d":{"bg":"#262522","surface":"#353431","field":"#2D2C29","ink":"#E7E6E4","ink2":"#BCB6AD","ink3":"#868683","line":"#3C3529","primary":"#BC9473","onP":"#1A1618","psoft":"#443B32","accent":"#997960"}},
+{"id":"zw-songyan","name":"松烟","defMode":"l","l":{"bg":"#EDEDEC","surface":"#F7F7F6","field":"#FBFBFB","ink":"#2C2B29","ink2":"#7B766E","ink3":"#898887","line":"#A8A6A3","primary":"#90836F","onP":"#1A1618","psoft":"#DFDDD9","accent":"#A29888"},"d":{"bg":"#1B1917","surface":"#2B2927","field":"#22201E","ink":"#F2EDE6","ink2":"#BDB5AA","ink3":"#86837E","line":"#3E3933","primary":"#B9A88E","onP":"#1A1618","psoft":"#3B362F","accent":"#CABEAA"}},
+{"id":"zw-deepgold","name":"深底金","defMode":"l","l":{"bg":"#ECEDEE","surface":"#F6F7F7","field":"#FBFBFB","ink":"#2C2B29","ink2":"#78746C","ink3":"#888888","line":"#A0A8B3","primary":"#B18B49","onP":"#1A1618","psoft":"#E3DED5","accent":"#BB9E6B"},"d":{"bg":"#111C2E","surface":"#222C3D","field":"#182334","ink":"#F2EDE3","ink2":"#B9B3A6","ink3":"#828488","line":"#2C3D57","primary":"#E3B25E","onP":"#1A1618","psoft":"#3B3A38","accent":"#EAC586"}},
+{"id":"zw-doulv","name":"豆绿","defMode":"l","l":{"bg":"#F2F4EC","surface":"#F9FAF6","field":"#FCFDFB","ink":"#2E3627","ink2":"#657257","ink3":"#8C9186","line":"#D8E0C9","primary":"#7E9360","onP":"#1A1618","psoft":"#E1E5D7","accent":"#5E6E48"},"d":{"bg":"#272726","surface":"#363635","field":"#2D2D2D","ink":"#E6E7E5","ink2":"#BAC0B3","ink3":"#868786","line":"#3C3F38","primary":"#9AAB83","onP":"#1A1618","psoft":"#3E4139","accent":"#7E8B6D"}},
+{"id":"zw-moonlight","name":"白月光","defMode":"l","l":{"bg":"#F4F8FC","surface":"#FAFCFE","field":"#FDFDFE","ink":"#243447","ink2":"#5D7085","ink3":"#88929E","line":"#DCE6F0","primary":"#4E739C","onP":"#FFFFFF","psoft":"#DBE4EE","accent":"#3A5675"},"d":{"bg":"#272728","surface":"#363637","field":"#2D2D2E","ink":"#E5E7E9","ink2":"#B6BFC8","ink3":"#868788","line":"#3E4043","primary":"#7592B2","onP":"#1A1618","psoft":"#373C44","accent":"#617891"}},
+{"id":"zw-bluewhite","name":"青花瓷","defMode":"l","l":{"bg":"#F7F9F6","surface":"#FBFCFB","field":"#FDFEFD","ink":"#16233A","ink2":"#4B5C75","ink3":"#828A94","line":"#D3E0F0","primary":"#1E4E9B","onP":"#FFFFFF","psoft":"#D6DFE8","accent":"#163A74"},"d":{"bg":"#272727","surface":"#363636","field":"#2D2D2D","ink":"#E3E5E7","ink2":"#AEB6C1","ink3":"#858687","line":"#3B3F43","primary":"#5075B1","onP":"#FFFFFF","psoft":"#2F3743","accent":"#456190"}},
+{"id":"zw-dianlan","name":"靛蓝","defMode":"l","l":{"bg":"#ECECEE","surface":"#F6F6F7","field":"#FBFBFB","ink":"#2B2B2D","ink2":"#6D748D","ink3":"#88888A","line":"#A0A4B9","primary":"#44519F","onP":"#FFFFFF","psoft":"#D3D5E2","accent":"#6772AE"},"d":{"bg":"#10152E","surface":"#21253D","field":"#171C34","ink":"#EDF0FA","ink2":"#A8B3D9","ink3":"#7E8294","line":"#2B3463","primary":"#5768CC","onP":"#FFFFFF","psoft":"#1E264E","accent":"#818ED9"}},
+{"id":"zw-taro","name":"香芋","defMode":"l","l":{"bg":"#F0E7F1","surface":"#F8F4F9","field":"#FCFAFC","ink":"#322742","ink2":"#57486B","ink3":"#8D8396","line":"#DBC9DD","primary":"#9B7BB8","onP":"#1A1618","psoft":"#E3D7E8","accent":"#7A4FA8"},"d":{"bg":"#262526","surface":"#353435","field":"#2D2C2D","ink":"#E6E5E8","ink2":"#B3ADBC","ink3":"#868587","line":"#3D383E","primary":"#B198C8","onP":"#1A1618","psoft":"#423C46","accent":"#9572B9"}},
+{"id":"zw-sumo","name":"素墨","defMode":"l","l":{"bg":"#F4F5F5","surface":"#FAFAFA","field":"#FDFDFD","ink":"#23282C","ink2":"#5A6269","ink3":"#878A8C","line":"#D8DCDE","primary":"#3E464C","onP":"#FFFFFF","psoft":"#D9DBDC","accent":"#2E3439"},"d":{"bg":"#272727","surface":"#363636","field":"#2D2D2D","ink":"#E5E5E6","ink2":"#B5B8BC","ink3":"#868686","line":"#3C3E3E","primary":"#686F73","onP":"#FFFFFF","psoft":"#343536","accent":"#585D61"}},
 ];
 function dgHueOf(hex) {
   const h = String(hex || '').replace('#', '');
@@ -7345,13 +7378,15 @@ function dgSortSkinIds(ids) {
     .map((x) => x.id);
 }
 const DG_SKIN_ROW = ['custom', 'theme'].concat(dgSortSkinIds(
-  PM_PALS.map((s) => s.id).concat(DG_BODY.map((s) => s.id), ['taro']).filter((id) => id !== 'custom' && id !== 'theme')
-)); // 按色系排列、每行 10 个，新增配色自动加行（自定义第一、主题色第二）
+  DG_BODY.map((s) => s.id)
+)); // 38 张＝自定义＋主题色＋36 张拟定色卡（与全站 36 套主题一一对应），按色系排列、每行 10 个
 function dgSkinIds() { return DG_SKIN_ROW.slice(); }
 function dgFromPal(p) {
+  const dark = skinLum(p.bg) < 0.35;
   return { id: p.id, name: p.name, bg: p.bg, surface: p.card, field: p.card,
            ink: p.ink, ink2: p.sub, ink3: p.sub, line: p.line,
-           primary: p.accent, onP: p.on, psoft: p.bg, accent: p.accent, pair: false, mode: 'l' };
+           primary: p.accent, onP: p.on, psoft: p.bg,
+           accent: p.accent2 || skinMix(p.accent, dark ? '#FFFFFF' : '#000000', 0.25), pair: false, mode: 'l' };
 }
 
 const DG_TEXT_KEYS = ['product', 'tagline', 'mark', 'nav', 'cta', 'cta2', 'items', 'author', 'ver'];
@@ -7367,12 +7402,14 @@ function dgDemoCfg() {
 }
 function dgStr(v) { return v == null ? '' : String(v); }
 function dgBody(id) { return DG_BODY.find((s) => s.id === id) || null; }
-function dgSkin(id, mode) {
+function dgSkin(id, mode, scope) {
+  const sc = scope || 'me';
+  if (id === 'yuebai') id = 'moonlight';
   if (id === 'custom') {
     const m = (mode === 'l' || mode === 'd') ? mode : 'l';
     const dm = m === 'd' ? 'dark' : 'light';
-    const c = (typeof getCustomCfg === 'function' ? getCustomCfg() : CUSTOM_DEF)[dm];
-    return { id: 'custom', name: (typeof getCustomName === 'function' ? getCustomName() : '自定义'), pair: true, mode: m,
+    const c = (typeof getCustomCfg === 'function' ? getCustomCfg(sc) : CUSTOM_DEF)[dm];
+    return { id: 'custom', name: (typeof getCustomName === 'function' ? getCustomName(sc) : '自定义'), pair: true, mode: m,
       bg: c.bg, surface: skinMix(c.bg, '#FFFFFF', m === 'd' ? 0.07 : 0.55),
       field: skinMix(c.bg, '#FFFFFF', m === 'd' ? 0.03 : 0.78),
       ink: c.ink, ink2: c.ink2 || skinMix(c.ink, c.bg, 0.30), ink3: skinMix(c.ink, c.bg, m === 'd' ? 0.50 : 0.48),
@@ -7380,15 +7417,14 @@ function dgSkin(id, mode) {
       psoft: skinMix(c.primary, c.bg, m === 'd' ? 0.80 : 0.85) };
   }
   if (id === 'theme') return dgFromPal(Object.assign({ id: 'theme', name: '主题色' }, pmLivePal()));
-  const pal = PM_PALS.find((s) => s.id === id);
-  if (pal) return dgFromPal(pal);
   const b = dgBody(id);
   if (b) {
     const m = (mode === 'l' || mode === 'd') ? mode : b.defMode;
     return Object.assign({ id: b.id, name: b.name, pair: true, mode: m }, b[m]);
   }
-  const old = DG_SKINS.find((s) => s.id === id);
-  return old || dgFromPal(Object.assign({ id: 'theme', name: '主题色' }, pmLivePal()));
+  const pal = PM_PALS.find((s) => s.id === id);
+  if (pal) return dgFromPal(pal);
+  return dgFromPal(Object.assign({ id: 'theme', name: '主题色' }, pmLivePal()));
 }
 function dgPastel(v, sid) {
   const base = (v.pastel && v.pastel.length === 4) ? v.pastel.slice() : null;
@@ -7427,35 +7463,35 @@ function dgPastel(v, sid) {
   return base ? base.concat([ink, ink2]) : [p, a, s, l, ink, ink2];
 }
 
+const DG_CELL_KEYS = ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'];
+function dgSkinCells(v) { return DG_CELL_KEYS.map((k) => v[k]); }
 function dgSkinLabel(sk) { return sk.name + (sk.pair && sk.mode === 'd' ? '·深' : ''); }
-function dgSkinCardHTML(sid, attr, on, bm) {
-  const v = dgSkin(sid, bm);
+function dgSkinCardHTML(sid, attr, on, bm, scope) {
+  const v = dgSkin(sid, bm, scope);
   const label = dgSkinLabel(v);
   const pen = sid === 'custom'
     ? '<svg class="skin-pen" viewBox="0 0 24 24" fill="none" stroke="' + v.accent + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L20 8l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>'
     : '';
-  const c5 = (sid === 'custom' || sid === 'theme')
-    ? '<span class="skin-c5row">' + ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'].map((k) => '<i class="skin-c5" data-c="' + k + '" style="background:' + v[k] + '"></i>').join('') + '</span>'
-    : '<span class="skin-c5row">' + dgPastel(v, sid).map((col, i) => '<i class="skin-c5" data-c="pastel' + i + '" style="background:' + col + '"></i>').join('') + '</span>';
+  const c5 = '<span class="skin-c5row">' + DG_CELL_KEYS.map((k) => '<i class="skin-c5" data-c="' + k + '" style="background:' + v[k] + '"></i>').join('') + '</span>';
   return '<button type="button" class="skin-card' + (on ? ' on' : '') + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" ' + attr + '="' + sid + '" title="' + esc(label) + '">'
     + '<span class="skin-thumb" style="background:' + v.bg + '">' + c5 + pen + '</span>'
     + '<b class="skin-name">' + esc(label) + '</b></button>';
 }
-function dgSkinRowHTML(attr, onId, bm) {
-  return DG_SKIN_ROW.map((sid) => dgSkinCardHTML(sid, attr, sid === onId, bm)).join('');
+function dgSkinRowHTML(attr, onId, bm, scope) {
+  return DG_SKIN_ROW.map((sid) => dgSkinCardHTML(sid, attr, sid === onId, bm, scope)).join('');
 }
 function dgCustInp(k, label, attr, val) {
   return '<label>' + label + '<input type="color" ' + attr + '="' + k + '" value="' + val + '" aria-label="' + label + '"><span class="cust-hex">' + val.toUpperCase() + '</span></label>';
 }
 function pmCustomPanelHTML(attr, bm, show) {
-  const v = dgSkin(PM_PAL, bm);
+  const v = dgSkin(PM_PAL, bm, 'pm');
   const keys = ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'];
   const names = ['主色', '点缀色', '背景', '线色', '正文', '次文字'];
-  const title = PM_PAL === 'custom' ? getCustomName() : '当前皮肤颜色 · ' + dgSkinLabel(v);
+  const title = PM_PAL === 'custom' ? getCustomName('pm') : '当前皮肤颜色 · ' + dgSkinLabel(v);
   return '<div class="skin-custom" id="pmSkinCustom"' + (show ? '' : ' hidden') + '>'
     + '<div class="skin-custom-head"><span id="pmSkinColorTitle">' + esc(title) + '</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>'
     + '<div class="skin-custom-grid">' + keys.map((k, i) => dgCustInp(k, names[i], attr, v[k])).join('') + '</div>'
-    + '<div class="skin-custom-foot">' + custBarHTML('pm') + '<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="pmSkinCustomReset">恢复默认</button></div>'
+    + '<div class="skin-custom-foot">' + custBarHTML('pm', 'pm') + '<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="pmSkinCustomReset">恢复默认</button></div>'
     + '</div>';
 }
 function dgCurrentBM() {
@@ -7466,6 +7502,7 @@ function dgModel(id) { return DG_MODELS.find((m) => m.id === id) || DG_MODELS[0]
 function dgNorm(o) {
   const d = dgDemoCfg();
   if (!o || typeof o !== 'object') return d;
+  if (o.skin === 'yuebai') o.skin = 'moonlight';
   const out = Object.assign({}, d);
   DG_TEXT_KEYS.forEach((k) => { if (typeof o[k] === 'string') out[k] = o[k].slice(0, 1600); });
   if (DG_MODELS.some((m) => m.id === o.model)) out.model = o.model;
@@ -7550,7 +7587,7 @@ function dgBestOn(hex) {
 }
 
 function dgTok(C) {
-  const sk = dgSkin(C.skin, C.skinMode);
+  const sk = dgSkin(C.skin, C.skinMode, 'dg');
   const primary = sk.primary;
   const onP = sk.onP;
   const dark = sk.mode === 'd';
@@ -8165,7 +8202,7 @@ function dgFileBase(C) {
 function dgExportJson(C) {
   const out = {};
   DG_TEXT_KEYS.forEach((k) => { out[k] = C[k]; });
-  const m = dgModel(C.model), sk = dgSkin(C.skin, C.skinMode), T = dgTok(C);
+  const m = dgModel(C.model), sk = dgSkin(C.skin, C.skinMode, 'dg'), T = dgTok(C);
   out._设计与导出 = {
     模型: m.name, 模型id: m.id, 皮肤: dgSkinLabel(sk), 皮肤id: sk.id, 皮肤模式: sk.mode === 'd' ? '深色' : '浅色',
     主色: T.primary, 圆角: C.radius + 'px', 字号: C.fontSize + 'px',
@@ -8176,7 +8213,7 @@ function dgExportJson(C) {
 }
 
 function dgReadme(C) {
-  const m = dgModel(C.model), sk = dgSkin(C.skin, C.skinMode), T = dgTok(C);
+  const m = dgModel(C.model), sk = dgSkin(C.skin, C.skinMode, 'dg'), T = dgTok(C);
   return dgStr(C.product).trim() + ' · 界面设计包\n'
     + '================================\n'
     + '作者：' + dgAuthor(C) + ' ｜ ' + dgVer(C) + '\n'
@@ -8287,11 +8324,9 @@ function renderDesign() {
     '<button class="chip' + (C[k] === x[0] ? ' on' : '') + '" type="button" data-v="' + x[0] + '">' + x[1] + '</button>').join('');
   const bm0 = C.skinMode === 'd' ? 'd' : 'l';
   const cust0 = (typeof getCustomCfg === 'function' ? getCustomCfg() : CUSTOM_DEF)[bm0 === 'd' ? 'dark' : 'light'];
-  const v0 = dgSkin(C.skin, bm0);
+  const v0 = dgSkin(C.skin, bm0, 'dg');
   const custInp = (k, label) => '<label>' + label + '<input type="color" data-dg-c="' + k + '" value="' + v0[k] + '" aria-label="' + label + '"><span class="cust-hex">' + v0[k].toUpperCase() + '</span></label>';
-  const skCards = DG_SKIN_ROW.map((sid) => dgSkinCardHTML(sid, 'data-sk', sid === C.skin, bm0)).join('');
-
-  if (C.skin === 'custom' && typeof setSkin === 'function') setSkin('custom', C.skinMode === 'd' ? 'dark' : 'light', false);
+  const skCards = DG_SKIN_ROW.map((sid) => dgSkinCardHTML(sid, 'data-sk', sid === C.skin, bm0, 'dg')).join('');
   mount(`
     <div class="sect dg-sect"><h2>设 · 界面设计</h2><span class="sub">给使用者自己的界面工具：配置单 → 界面模型 → 皮肤×参数 → 实时预览 → 导出</span></div>
     <div class="panel">
@@ -8351,8 +8386,10 @@ function renderDesign() {
       <div class="skin-custom" id="ceSkinCustom">
         <div class="skin-custom-head"><span id="ceSkinColorTitle">当前皮肤颜色</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>
         <div class="skin-custom-grid">${custInp('primary', '主色')}${custInp('accent', '点缀色')}${custInp('bg', '背景')}${custInp('line', '线色')}${custInp('ink', '正文')}${custInp('ink2', '次文字')}</div>
-        <div class="skin-custom-foot">${custBarHTML('ce')}<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="ceSkinCustomReset">恢复默认</button></div>
+        <div class="skin-custom-foot">${custBarHTML('ce', 'dg', true)}<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="ceSkinCustomReset">恢复默认</button></div>
       </div>
+      <div id="cePickBar"></div>
+      <div class="skin-share-box" id="ceShareBox" hidden></div>
       <div class="dg-sub-sep"></div>
       <div class="dg-sub">配置参数</div>
       <div class="grp">圆角</div>
@@ -8458,21 +8495,21 @@ function renderDesign() {
         x.classList.toggle('on', on); x.setAttribute('aria-checked', on ? 'true' : 'false');
         const b = dgBody(sid);
         if (!b && sid !== 'theme' && sid !== 'custom') return;
-        const v = b ? (b[bm] || b.l) : dgSkin(sid, bm);
+        const v = b ? (b[bm] || b.l) : dgSkin(sid, bm, 'dg');
         const th = x.querySelector('.skin-thumb'), bar = x.querySelector('.skin-bar'), dot = x.querySelector('.skin-dot'), pen = x.querySelector('.skin-pen');
         if (th) th.style.background = v.bg;
         if (bar) bar.style.background = v.primary;
         if (dot) dot.style.background = v.accent;
         if (pen) pen.setAttribute('stroke', v.accent);
-        x.querySelectorAll('.skin-c5').forEach((cell, i) => {
-          const col = (sid === 'theme' || sid === 'custom') ? v[cell.getAttribute('data-c')] : dgPastel(v, sid)[i];
+        x.querySelectorAll('.skin-c5').forEach((cell) => {
+          const col = v[cell.getAttribute('data-c')];
           if (col) cell.style.background = col;
         });
       });
     });
 
     if (typeof getCustomCfg === 'function') {
-      const cv = dgSkin('custom', bm);
+      const cv = dgSkin('custom', bm, 'dg');
       const c5card = document.querySelector('#ceSkinRow [data-sk="custom"]');
       if (c5card) c5card.querySelectorAll('.skin-c5').forEach((x) => {
         const col = cv[x.getAttribute('data-c')];
@@ -8508,15 +8545,15 @@ function renderDesign() {
   const pickSkin = (e, isBody) => {
     const b = e.target.closest('button[data-sk]');
     if (!b) return;
+    if (typeof ZW_PICK !== 'undefined' && ZW_PICK.on) { zwPickToggle('card', b.getAttribute('data-sk')); return; }
     DG.skin = b.getAttribute('data-sk');
     const nb = dgBody(DG.skin);
     if (DG.skin === 'custom') {
       DG.skinMode = (DG.skinMode === 'l' || DG.skinMode === 'd') ? DG.skinMode : 'l';
-      if (typeof setSkin === 'function') setSkin('custom', DG.skinMode === 'd' ? 'dark' : 'light', true);
     } else if (nb) DG.skinMode = (DG.skinMode === 'l' || DG.skinMode === 'd') ? DG.skinMode : nb.defMode;
     else DG.skinMode = 'l';
     syncParamsUI(); saveSoon(); paintSoon(); zwHistPush();
-    toast('皮肤：' + dgSkinLabel(dgSkin(DG.skin, DG.skinMode)));
+    toast('目标皮肤：' + dgSkinLabel(dgSkin(DG.skin, DG.skinMode, 'dg')));
   };
   document.getElementById('ceSkinRow').onclick = (e) => pickSkin(e, true);
   const pickSkinMode = (e) => {
@@ -8526,7 +8563,6 @@ function renderDesign() {
     const isCustom = DG.skin === 'custom';
     if (!isCustom && !dgBody(DG.skin)) return;
     DG.skinMode = b.getAttribute('data-sm') === 'd' ? 'd' : 'l';
-    if (isCustom && typeof setSkin === 'function') setSkin('custom', DG.skinMode === 'd' ? 'dark' : 'light', true);
     syncParamsUI(); saveSoon(); paintSoon(); zwHistPush();
     toast('浅深：' + (DG.skinMode === 'd' ? '深色' : '浅色'));
   };
@@ -8535,10 +8571,10 @@ function renderDesign() {
     const inp = e.target.closest('[data-dg-c]');
     if (!inp) return;
     const dm = DG.skinMode === 'd' ? 'dark' : 'light';
-    const cfg = getCustomCfg();
+    const cfg = getCustomCfg('dg');
     const wasCustom = DG.skin === 'custom';
     if (!wasCustom) {
-      const cur = dgSkin(DG.skin, dm);
+      const cur = dgSkin(DG.skin, dm, 'dg');
       ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'].forEach((f) => {
         if (cur[f] && /^#[0-9a-fA-F]{6}$/.test(cur[f])) cfg[dm][f] = cur[f];
       });
@@ -8546,20 +8582,19 @@ function renderDesign() {
       DG.skinMode = dm;
     }
     cfg[dm][inp.getAttribute('data-dg-c')] = inp.value;
-    saveCustomCfg(cfg); paintCustomCss(cfg);
+    saveCustomCfg(cfg, 'dg');
     DG.skinMode = dm === 'dark' ? 'd' : 'l';
-    if (typeof setSkin === 'function') setSkin('custom', dm, true);
     syncParamsUI(); saveSoon(); paintSoon(); zwHistPush(600);
   };
   document.getElementById('ceSkinCustom').oninput = onCustColor;
   document.getElementById('ceSkinCustomReset').onclick = () => {
     const dm = DG.skinMode === 'd' ? 'dark' : 'light';
-    const cfg = getCustomCfg();
+    const cfg = getCustomCfg('dg');
     cfg[dm] = Object.assign({}, CUSTOM_DEF[dm]);
-    saveCustomCfg(cfg); paintCustomCss(cfg);
-    if (DG.skin === 'custom' && typeof setSkin === 'function') setSkin('custom', dm, false);
+    saveCustomCfg(cfg, 'dg');
+    if (DG.skin === 'custom') { if (typeof renderDesign === 'function') renderDesign(); }
     syncParamsUI(); saveSoon(); paintSoon(); zwHistPush();
-    toast('已恢复默认自定义颜色');
+    toast('已恢复默认目标自定义颜色');
   };
   document.getElementById('dgRad').oninput = (e) => {
     DG.radius = Math.max(0, Math.min(24, Math.round(Number(e.target.value) / 2) * 2 || 0));
@@ -8594,7 +8629,7 @@ function renderDesign() {
     saveBlob(new Blob([dgDoc(DG, m.id)], { type: 'text/html;charset=utf-8' }), dgFileBase(DG) + '-' + m.id + '.html');
     toast('已下载当前界面 HTML');
   };
-  const protoPad = () => Object.assign({}, DG, { modelName: dgModel(DG.model).name, skinName: dgSkinLabel(dgSkin(DG.skin, DG.skinMode)) });
+  const protoPad = () => Object.assign({}, DG, { modelName: dgModel(DG.model).name, skinName: dgSkinLabel(dgSkin(DG.skin, DG.skinMode, 'dg')) });
   document.getElementById('protoDlMd').onclick = () => {
     download(dgFileBase(DG) + '-可点击原型说明.md', protoMd(protoPad()));
     toast('已下载可点击原型说明');
@@ -8605,7 +8640,7 @@ function renderDesign() {
     toast('已下载可点击原型 HTML');
   };
   document.getElementById('dgDlCss').onclick = () => {
-    saveBlob(new Blob([dgTokensCss(DG, '皮肤：' + dgSkinLabel(dgSkin(DG.skin, DG.skinMode)))], { type: 'text/css;charset=utf-8' }), 'tokens.css');
+    saveBlob(new Blob([dgTokensCss(DG, '皮肤：' + dgSkinLabel(dgSkin(DG.skin, DG.skinMode, 'dg')))], { type: 'text/css;charset=utf-8' }), 'tokens.css');
     toast('已下载 tokens.css');
   };
   document.getElementById('dgDlJson').onclick = () => {
@@ -8613,7 +8648,7 @@ function renderDesign() {
     toast('已下载 design.json');
   };
   document.getElementById('dgCopyCss').onclick = (e) => {
-    copyText(dgTokensCss(DG, '皮肤：' + dgSkinLabel(dgSkin(DG.skin, DG.skinMode))), e.currentTarget);
+    copyText(dgTokensCss(DG, '皮肤：' + dgSkinLabel(dgSkin(DG.skin, DG.skinMode, 'dg'))), e.currentTarget);
     toast('CSS 变量已复制');
   };
   document.getElementById('dgPackBtn').onclick = async () => {
@@ -8623,7 +8658,7 @@ function renderDesign() {
       const zip = new JSZip();
       const folder = zip.folder(dgFileBase(DG) + '-界面设计');
       folder.file('index.html', dgDoc(DG, DG.model));
-      folder.file('tokens.css', dgTokensCss(DG, '皮肤：' + dgSkinLabel(dgSkin(DG.skin, DG.skinMode))));
+      folder.file('tokens.css', dgTokensCss(DG, '皮肤：' + dgSkinLabel(dgSkin(DG.skin, DG.skinMode, 'dg'))));
       folder.file('design.json', JSON.stringify(dgExportJson(DG), null, 2));
       folder.file('README.txt', dgReadme(DG));
       DG_MODELS.forEach((m, i) => {
@@ -9987,7 +10022,7 @@ function paintANav() {
 }
 
 /* ── 分享：链接／系统分享／多规格分享图／二维码卡／PDF／打包／历史／文案 ──
- * 链接＝本站＋sharecode；非默认主题带 &t=（j/p/b/n），默认主题（海棠）不带；旧 &theme= 全名仍认。
+ * 链接＝本站＋sharecode＋主题双码 &t=两位字母&theme=完整id（38 张色卡均有码，默认主题也带双码）；自定义另带 &c= 浅深六色压缩码；旧 25 套单字母短码与 &theme= 全名仍认。
  * 分享图按规格现画：方图 1:1、竖图 3:4、长图 9:16、A4 单；另有一张独立二维码卡。
  * 二维码用内联 qrcode-generator（MIT 许可），不联网；码永远纯白底青绿圆点码、静区 4 模块。
  * PDF 单页自写（A4，内嵌 A4 单的 JPEG）；「打印」走系统打印窗口，可在弹窗里存 PDF。
@@ -10038,8 +10073,9 @@ const SK_TONES = [
 ];
 let SK_SH_SPEC = 'card';
 let SK_SH_TONE = 0;   // 默认「共鸣」（痛点共鸣，主推）
-const SHARE_TC = { jade: 'j', paper: 'p', blossom: 'b', night: 'n', red: 'r', blue: 'u', teal: 't', green: 'g', violet: 'v', pink: 'f', amber: 'a', gray: 's', sky: 'q', cayenne: 'k', ironman: 'i', chanel: 'e', chili: 'x', hermes: 'h', orange: 'c', sunny: 'o', hulk: 'z', wenjie: 'w', captain: 'd', ziwei: 'l', charm: 'm', mocha: 'y' };   // 链接里的主题短码（旧 b/j/p/n 兼容）
-const SHARE_TN = { red: '经典红', cayenne: '卡宴红', ironman: '钢铁侠', blossom: '海棠', pink: '樱花粉', chanel: '香奈粉', chili: '小米辣', hermes: '爱马橙', orange: '香橙', sunny: '暖阳', amber: '小黄人', paper: '陈宣', hulk: '绿巨人', green: '抹茶', jade: '水绿', wenjie: '问界绿', night: '墨竹', teal: '青碧', sky: '天青', mocha: '星巴咖', blue: '海蓝', captain: '美队长', gray: '墨灰', violet: '紫罗兰', ziwei: '紫薇', charm: '魅紫' };
+const SHARE_TC_LEGACY = { jade: 'j', paper: 'p', blossom: 'b', night: 'n', red: 'r', blue: 'u', green: 'g', violet: 'v', pink: 'f', amber: 'a', gray: 's', sky: 'q', cayenne: 'k', ironman: 'i', chanel: 'e', chili: 'x', hermes: 'h', orange: 'c', sunny: 'o', hulk: 'z', wenjie: 'w', captain: 'd', ziwei: 'l', charm: 'm', mocha: 'y' };   // 旧 25 套单字母短码，保留兼容；t 不分配，旧 &t=t 仍回落经典红
+const SHARE_TC = { red: 'rd', cayenne: 'cy', ironman: 'ir', blossom: 'bl', pink: 'pk', chanel: 'ch', chili: 'cl', hermes: 'hm', orange: 'or', sunny: 'sn', amber: 'am', paper: 'pp', hulk: 'hk', green: 'gr', jade: 'jd', wenjie: 'wj', night: 'nz', sky: 'sk', mocha: 'mc', blue: 'bu', captain: 'cp', gray: 'gy', violet: 'vi', ziwei: 'zw', charm: 'cm', taofen: 'tf', zhusha: 'zs', nuansha: 'ns', songyan: 'sy', deepgold: 'dg', doulv: 'dl', moonlight: 'ml', bluewhite: 'bw', dianlan: 'dn', taro: 'tr', sumo: 'sm', custom: 'cu', theme: 'th' };   // 38 张色卡统一双字符纯字母短码（36 套拟定色卡＋自定义 cu＋主题色 th）
+const SHARE_TN = { red: '经典红', cayenne: '卡宴红', ironman: '钢铁侠', blossom: '海棠', pink: '樱花粉', chanel: '香奈粉', chili: '小米辣', hermes: '爱马橙', orange: '香橙', sunny: '暖阳', amber: '小黄人', paper: '陈宣', hulk: '绿巨人', green: '抹茶', jade: '水绿', wenjie: '问界绿', night: '墨竹', sky: '天青', mocha: '星巴咖', blue: '海蓝', captain: '美队长', gray: '墨灰', violet: '紫罗兰', ziwei: '紫薇', charm: '魅紫', taofen: '桃粉', zhusha: '朱砂痣', nuansha: '暖砂', songyan: '松烟', deepgold: '深底金', doulv: '豆绿', moonlight: '白月光', bluewhite: '青花瓷', dianlan: '靛蓝', taro: '香芋', sumo: '素墨' };
 const SHARE_SPECS = [
   { id: 'sq',   name: '方图 1:1',  file: '方图', w: 1080, h: 1080 },
   { id: 'card', name: '竖图 3:4',  file: '竖图', w: 1080, h: 1440 },
@@ -10073,12 +10109,14 @@ function shSpec(id) { return SHARE_SPECS.find((s) => s.id === id) || SHARE_SPECS
 function shPage(id) { return SHARE_PAGES.find((p) => p.id === id) || SHARE_PAGES[0]; }
 function shareTheme() {
   const t = document.body.getAttribute('data-theme');
-  return SKINS.includes(t) ? t : SKIN_DEFAULT;   // 自定义皮肤不进分享链接，按默认皮肤处理
+  return (SKINS.includes(t) || t === 'custom') ? t : SKIN_DEFAULT;   // 自定义皮肤带 &c= 配色码分享
 }
 function shareUrl() {
   const t = shareTheme(), pg = shPage(SH_PAGE);
   const md = document.body.getAttribute('data-mode') === 'dark' ? '&m=d' : '';
-  return SHARE_BASE + (t === SKIN_DEFAULT ? '' : '&t=' + SHARE_TC[t]) + md +
+  const tc = SHARE_TC[t] || SHARE_TC[SKIN_DEFAULT];
+  const cq = t === 'custom' ? '&c=' + zwCustEncode(getCustomCfg()) : '';
+  return SHARE_BASE + '&t=' + tc + '&theme=' + t + cq + md +
     (pg.route ? '&p=' + pg.route + '#/' + pg.route : '');
 }
 function shareText() {
@@ -10087,14 +10125,14 @@ function shareText() {
 }
 function scopeHint(p) {
   return p.route
-    ? '页级：链接带 <b>&amp;p=' + p.route + '#/' + p.route + '</b>，点开直达「' + p.name + '」；非默认主题另带 <b>&amp;t=</b>。'
-    : '站级：只带 <b>sharecode</b>；非默认主题另带短码 <b>&amp;t=j／p／b／n</b>（默认主题不带），对方打开就是你这一版颜色。';
+    ? '页级：链接带 <b>&amp;p=' + p.route + '#/' + p.route + '</b>，点开直达「' + p.name + '」；主题另带双码 <b>&amp;t=两位字母&amp;theme=完整id</b>。'
+    : '站级：带 <b>sharecode</b> 与主题双码 <b>&amp;t=两位字母&amp;theme=完整id</b>（38 张色卡均有码），自定义另带 <b>&amp;c=</b> 配色码，对方打开就是你这一版颜色。';
 }
 const SHARE_PAL = {
-  jade:    { bg:'#EEF7F2', ink:'#2E2A25', sub:'#5B534A', card:'#FFFFFF', accent:'#4A7C74', on:'#FFFFFF', line:'#CFE0DA' },
-  paper:   { bg:'#EDE0C4', ink:'#2E2A25', sub:'#5B534A', card:'#FFFDF8', accent:'#B8894A', on:'#FFFFFF', line:'#DCCBAA' },
-  blossom: { bg:'#FBF1EF', ink:'#2E2A25', sub:'#5B534A', card:'#FFFFFF', accent:'#B23A55', on:'#FFFFFF', line:'#EBD6D2' },
-  night:   { bg:'#161E1A', ink:'#EDEFEA', sub:'#A9B8AE', card:'#1F2A24', accent:'#7FBF9A', on:'#10201A', line:'#2E3B34' },
+  jade:    { bg:'#EEF7F2', ink:'#314A43', sub:'#4E6B60', card:'#FFFFFF', accent:'#44765C', on:'#FFFFFF', line:'#D5E7DD' },
+  paper:   { bg:'#EDE0C4', ink:'#3B2E1F', sub:'#6B5A44', card:'#F6EDDA', accent:'#5F6B4A', on:'#FFFFFF', line:'#D5C4A2' },
+  blossom: { bg:'#FBF1EF', ink:'#3B2A2E', sub:'#5E484D', card:'#FFFFFF', accent:'#B23A55', on:'#FFFFFF', line:'#F0DCDE' },
+  night:   { bg:'#F4FBF9', ink:'#1C3029', sub:'#3D5C50', card:'#FFFFFF', accent:'#367D62', on:'#FFFFFF', line:'#EBF9F3' },
 };
 /* 分享图色板：与推广页、设计页色卡编辑器同源，默认「主题色」跟随当前皮肤＋浅深 */
 let SK_SH_PAL = 'theme', SK_SH_MODE = 'l';
@@ -10132,26 +10170,36 @@ const QR_THEME = {
   night:   { center:'#57C99E', on:'#10201A', finder1:'#E85D4A' },
   red:     { center:'#D4314C', on:'#FFFFFF', finder1:'#FF3B5C' },
   blue:    { center:'#326ED1', on:'#FFFFFF', finder1:'#3B82F6' },
-  teal:    { center:'#0E7F73', on:'#FFFFFF', finder1:'#14B8A6' },
   green:   { center:'#16823E', on:'#FFFFFF', finder1:'#22C55E' },
-  violet:  { center:'#964CDC', on:'#FFFFFF', finder1:'#A855F7' },
+  violet:  { center:'#964CDC', on:'#FFFFFF', finder1:'#964CDC' },
   pink:    { center:'#C63C81', on:'#FFFFFF', finder1:'#EC4899' },
-  amber:   { center:'#9D6507', on:'#FFFFFF', finder1:'#F59E0B' },
+  amber:   { center:'#F2C200', on:'#241B00', finder1:'#F2C200' },
   gray:    { center:'#677385', on:'#FFFFFF', finder1:'#7C8AA0' },
   sky:     { center:'#2E8184', on:'#FFFFFF', finder1:'#6FC3C4' },
   mocha:   { center:'#00704A', on:'#FFFFFF', finder1:'#00704A' },
-  charm:   { center:'#BD37B3', on:'#FFFFFF', finder1:'#C93BBE' },
+  charm:   { center:'#BD37B3', on:'#FFFFFF', finder1:'#BD37B3' },
+  taofen   : { center:'#D9738A', on:'#1A1618', finder1:'#A35668' },
+  zhusha   : { center:'#B02E36', on:'#FFFFFF', finder1:'#842228' },
+  nuansha  : { center:'#A9764B', on:'#1A1618', finder1:'#7F5838' },
+  songyan  : { center:'#90836F', on:'#1A1618', finder1:'#A29888' },
+  deepgold : { center:'#B18B49', on:'#1A1618', finder1:'#BB9E6B' },
+  doulv    : { center:'#7E9360', on:'#1A1618', finder1:'#5E6E48' },
+  moonlight: { center:'#4E739C', on:'#FFFFFF', finder1:'#3A5675' },
+  bluewhite: { center:'#1E4E9B', on:'#FFFFFF', finder1:'#163A74' },
+  dianlan  : { center:'#44519F', on:'#FFFFFF', finder1:'#6772AE' },
+  taro     : { center:'#9B7BB8', on:'#1A1618', finder1:'#7A4FA8' },
+  sumo     : { center:'#3E464C', on:'#FFFFFF', finder1:'#2E3439' },
   ziwei:   { center:'#8F3FA8', on:'#FFFFFF', finder1:'#8F3FA8' },
   sunny:   { center:'#916A27', on:'#FFFFFF', finder1:'#F5B442' },
-  orange:  { center:'#9E641B', on:'#FFFFFF', finder1:'#FFA22C' },
-  hermes:  { center:'#B34A00', on:'#FFFFFF', finder1:'#B34A00' },
-  chanel:  { center:'#A55970', on:'#FFFFFF', finder1:'#E87E9E' },
+  orange:  { center:'#C05000', on:'#FFFFFF', finder1:'#C05000' },
+  hermes:  { center:'#F37021', on:'#2A1206', finder1:'#F37021' },
+  chanel:  { center:'#C9386C', on:'#FFFFFF', finder1:'#C9386C' },
   cayenne: { center:'#B01B24', on:'#FFFFFF', finder1:'#B01B24' },
   wenjie:  { center:'#1D805B', on:'#FFFFFF', finder1:'#1F8A62' },
   ironman: { center:'#C62828', on:'#FFFFFF', finder1:'#C62828' },
   hulk:    { center:'#4D7E27', on:'#FFFFFF', finder1:'#5E9A2F' },
   captain: { center:'#1F3D8C', on:'#FFFFFF', finder1:'#1F3D8C' },
-  chili:   { center:'#BF4F00', on:'#FFFFFF', finder1:'#FF6900' }
+  chili:   { center:'#BF4F00', on:'#FFFFFF', finder1:'#BF4F00' }
 };
 QR_THEME.custom = QR_THEME.red;
 const QR_RAINBOW = ['#D92B2B','#E86A00','#8E24AA','#2E9E5B','#10989C','#1E64D8'];
@@ -10478,7 +10526,7 @@ function shHistRender() {
 function shHistAdd(label, detail) {
   const a = shHistLoad();
   const pg = shPage(SH_PAGE);
-  a.unshift({ t: Date.now(), label: label + (pg.route ? ' · ' + pg.name : '') + (detail ? ' · ' + detail : ''), theme: SHARE_TN[shareTheme()] || '', url: shareUrl() });
+  a.unshift({ t: Date.now(), label: label + (pg.route ? ' · ' + pg.name : '') + (detail ? ' · ' + detail : ''), theme: shareTheme() === 'custom' ? getCustomName() : (SHARE_TN[shareTheme()] || ''), url: shareUrl() });
   if (a.length > 12) a.length = 12;
   shHistSave(a);
   shHistRender();
@@ -10758,7 +10806,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.88'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.98'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -12141,10 +12189,12 @@ function bindMeTab() {
   };
   document.querySelectorAll('[data-me-skin]').forEach((b) => {
     b.onclick = () => {
-      const sid = b.getAttribute('data-me-skin'), bare = sid.indexOf('zw-') === 0 ? sid.slice(3) : sid;
-      if (sid === 'custom') { ME_SKIN_PICK = ''; setSkin('custom', curMode(), true); zwHistPush(); }
-      else if (sid !== 'theme' && SKINS.indexOf(bare) >= 0) { ME_SKIN_PICK = ''; setSkin(bare, curMode(), true); zwHistPush(); }
-      else { ME_SKIN_PICK = sid; toast('设计页专用配色，仅在设计页生效'); }
+      const sid = b.getAttribute('data-me-skin');
+      if (sid === 'custom') { setSkin('custom', curMode(), true); zwHistPush(); }
+      else if (sid === 'theme') { toast('主题色：跟随当前皮肤'); }
+      else if (sid.indexOf('zw-') === 0) {
+        setSkin(sid.slice(3), curMode(), true); zwHistPush();
+      }
       refreshSkinPanel();
     };
   });
@@ -12154,13 +12204,12 @@ function bindMeTab() {
   document.querySelectorAll('[data-skin-c]').forEach((inp) => {
     inp.oninput = () => {
       const mode = curMode(), dm = mode === 'dark' ? 'dark' : 'light';
-      const cfg = getCustomCfg();
-      if (curSkin() !== 'custom' || ME_SKIN_PICK) {
-        const base = dgSkin(ME_SKIN_PICK || meSkinOfCur(), mode === 'dark' ? 'd' : 'l');
+      const cfg = getCustomCfg('me');
+      if (curSkin() !== 'custom') {
+        const base = dgSkin(meSkinOfCur(), mode === 'dark' ? 'd' : 'l', 'me');
         ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'].forEach((f) => {
           if (base[f] && /^#[0-9a-fA-F]{6}$/.test(base[f])) cfg[dm][f] = base[f];
         });
-        ME_SKIN_PICK = '';
       }
       cfg[dm][inp.getAttribute('data-skin-c')] = inp.value;
       saveCustomCfg(cfg);
@@ -12174,9 +12223,8 @@ function bindMeTab() {
   const skinReset = document.getElementById('skinCustomReset');
   if (skinReset) skinReset.onclick = () => {
     const mode = curMode();
-    const cfg = getCustomCfg();
+    const cfg = getCustomCfg('me');
     cfg[mode] = Object.assign({}, CUSTOM_DEF[mode]);
-    ME_SKIN_PICK = '';
     saveCustomCfg(cfg);
     paintCustomCss(cfg);
     setSkin('custom', mode, true);
@@ -12327,7 +12375,7 @@ const LANG_EN = {
   "复制链接":"Copy link","保存二维码":"Save QR code",
   "快照日期":"Snapshot date","数据":"Data",
   "把「想做一个工具」变成「做出来了」":"Turn \"I want to build a tool\" into \"it's built\"",
-  "图 4 规格 × 色 36 套 × 文 26 套 · 五件技能包":"4 figure specs × 36 color sets × 26 copy sets · 5 skill packages",
+  "图 4 规格 × 色 38 套 × 文 26 套 · 五件技能包":"4 figure specs × 38 color sets × 26 copy sets · 5 skill packages",
   "本作品简介":"About this work",
   "是什么":"What it is","怎么做":"How it works","交付什么":"What you get","怎么用":"How to use",
   "：手把手的技能开发向导，把脑子里的想法做成能装的技能包。":" : a hands-on skill-development guide that turns an idea into an installable skill package.",
@@ -12412,7 +12460,6 @@ const LANG_EN = {
   "色卡编辑器":"Color card editor",
   "经典红":"Classic Red",
   "海蓝":"Ocean Blue",
-  "青碧":"Teal",
   "抹茶":"Matcha",
   "紫罗兰":"Violet",
   "樱花粉":"Sakura Pink",
@@ -12420,6 +12467,17 @@ const LANG_EN = {
   "墨灰":"Slate Gray",
   "天青":"Celadon",
   "星巴咖":"Mocha Green",
+  "桃粉":"Peach Pink",
+  "朱砂痣":"Cinnabar Red",
+  "暖砂":"Warm Sand",
+  "松烟":"Pine Smoke",
+  "深底金":"Deep Gold",
+  "豆绿":"Bean Green",
+  "白月光":"Moonlight",
+  "青花瓷":"Blue & White",
+  "靛蓝":"Indigo Blue",
+  "香芋":"Taro Purple",
+  "素墨":"Plain Ink",
   "魅紫":"Charm Purple",
   "紫薇":"Ziwei Purple",
   "暖阳":"Warm Sun",
@@ -12528,15 +12586,18 @@ if (typeof MutationObserver !== 'undefined') {
   }).observe(document.body, { childList: true, subtree: true });
 }
 
-/* ── 皮肤：26 套预设（旧四套＋新二十二套）× 浅/深 双版 ＋ 自定义（全部放开手调） ── */
+/* ── 皮肤：36 套预设（旧四套＋新三十二套，与 36 张拟定色卡一一对应）× 浅/深 双版 ＋ 自定义（全部放开手调） ── */
 const THEME_KEY = 'zw_theme';          // 沿用旧键存皮肤 id（旧值 blossom/jade/paper/night 仍认）
 const MODE_KEY = 'zw_mode';            // 'light' | 'dark'
 const CUSTOM_KEY = 'zw_skin_custom';
-const SKINS = ['red', 'cayenne', 'ironman', 'blossom', 'pink', 'chanel', 'chili', 'hermes', 'orange', 'sunny', 'amber', 'paper', 'hulk', 'green', 'jade', 'wenjie', 'night', 'teal', 'sky', 'mocha', 'blue', 'captain', 'gray', 'violet', 'ziwei', 'charm'];   // 卡面顺序：按色系穿插（红粉→橙棕→绿青→蓝灰→紫，旧四套已穿插其中）→ 自定义（共 26 套，两行横滑）
+const DG_CUSTOM_KEY = 'zw_dg_custom';
+const PM_CUSTOM_KEY = 'zw_pm_custom';
+function customKey(scope) { return scope === 'dg' ? DG_CUSTOM_KEY : scope === 'pm' ? PM_CUSTOM_KEY : CUSTOM_KEY; }
+const SKINS = ['red', 'cayenne', 'ironman', 'blossom', 'pink', 'chanel', 'chili', 'hermes', 'orange', 'sunny', 'amber', 'paper', 'hulk', 'green', 'jade', 'wenjie', 'night', 'sky', 'mocha', 'blue', 'captain', 'gray', 'violet', 'ziwei', 'charm', 'taofen', 'zhusha', 'nuansha', 'songyan', 'deepgold', 'doulv', 'moonlight', 'bluewhite', 'dianlan', 'taro', 'sumo'];   // 卡面顺序：按色系穿插（红粉→橙棕→绿青→蓝灰→紫，旧四套已穿插其中）→ 自定义（共 36 套，与 36 张拟定色卡一一对应）
 const SKIN_DEFAULT = 'red';            // 新访客默认：经典红 · 浅色
 const SKIN_MODE_DEF = { blossom: 'light', jade: 'light', paper: 'light', night: 'dark' };
-const SKIN_NAMES = { red: '经典红', cayenne: '卡宴红', ironman: '钢铁侠', blossom: '海棠', pink: '樱花粉', chanel: '香奈粉', chili: '小米辣', hermes: '爱马橙', orange: '香橙', sunny: '暖阳', amber: '小黄人', paper: '陈宣', hulk: '绿巨人', green: '抹茶', jade: '水绿', wenjie: '问界绿', night: '墨竹', teal: '青碧', sky: '天青', mocha: '星巴咖', blue: '海蓝', captain: '美队长', gray: '墨灰', violet: '紫罗兰', ziwei: '紫薇', charm: '魅紫', custom: '自定义' };
-const SKIN_META = {"red":{"name":"经典红","defMode":"light","light":{"bg":"#FFF2F4","paper":"#FFFFFF","bar":"#D4314C","dot":"#B22940","ink":"#301C20","line":"#FFE7EB"},"dark":{"bg":"#191213","paper":"#281D1F","bar":"#FF4D6B","dot":"#DF7688","ink":"#EFEBEC","line":"#3C2A2D"}},"cayenne":{"name":"卡宴红","defMode":"light","light":{"bg":"#FAF0F1","paper":"#FFFFFF","bar":"#B01B24","dot":"#7F1119","ink":"#301C1E","line":"#F6E4E5"},"dark":{"bg":"#191212","paper":"#281D1E","bar":"#E7646C","dot":"#EC6F78","ink":"#EFEBEB","line":"#3C2A2B"}},"ironman":{"name":"钢铁侠","defMode":"light","light":{"bg":"#FBF1F1","paper":"#FFFFFF","bar":"#C62828","dot":"#957017","ink":"#301C1C","line":"#F8E5E5"},"dark":{"bg":"#191212","paper":"#281D1D","bar":"#E16B6B","dot":"#C9971F","ink":"#EFEBEB","line":"#3C2A2A"}},"blossom":{"name":"海棠","defMode":"light","light":{"bg":"#FBF1EF","paper":"#FFFFFF","bar":"#B23A55","dot":"#B84862","ink":"#3B2A2E","line":"#F0DCDE"},"dark":{"bg":"#191214","paper":"#281D20","bar":"#D2758A","dot":"#CD7E91","ink":"#EFEBEC","line":"#3C2A2E"}},"pink":{"name":"樱花粉","defMode":"light","light":{"bg":"#FEF3F8","paper":"#FFFFFF","bar":"#C63C81","dot":"#B93472","ink":"#301C26","line":"#FDE9F3"},"dark":{"bg":"#191216","paper":"#281D22","bar":"#EE59A2","dot":"#D978A5","ink":"#EFEBED","line":"#3C2A33"}},"chanel":{"name":"香奈粉","defMode":"light","light":{"bg":"#FDFBF9","paper":"#FFFFFF","bar":"#E8C9CE","dot":"#8E6A32","ink":"#1E1A1B","line":"#F0E9E4"},"dark":{"bg":"#141214","paper":"#211D20","bar":"#E6C2C9","dot":"#D4B47A","ink":"#F5F0EE","line":"#3A3136"}},"chili":{"name":"小米辣","defMode":"light","light":{"bg":"#FFF5EE","paper":"#FFFFFF","bar":"#BF4F00","dot":"#D6301F","ink":"#30241C","line":"#FFEDE0"},"dark":{"bg":"#191512","paper":"#28221D","bar":"#FF6900","dot":"#EA786C","ink":"#EFEDEB","line":"#3C312A"}},"hermes":{"name":"爱马橙","defMode":"light","light":{"bg":"#FFF7EE","paper":"#FFFFFF","bar":"#F37021","dot":"#B34A00","ink":"#2A1206","line":"#F7DFC6"},"dark":{"bg":"#21140D","paper":"#322018","bar":"#FF8A3D","dot":"#F07A2E","ink":"#FFF3E8","line":"#463023"}},"orange":{"name":"香橙","defMode":"light","light":{"bg":"#FFF9F1","paper":"#FFFFFF","bar":"#9E641B","dot":"#C25408","ink":"#30271C","line":"#FFF4E6"},"dark":{"bg":"#191612","paper":"#28231D","bar":"#FFA22C","dot":"#F67319","ink":"#EFEDEB","line":"#3C342A"}},"sunny":{"name":"暖阳","defMode":"light","light":{"bg":"#FEFAF3","paper":"#FFFFFF","bar":"#916A27","dot":"#9E6B10","ink":"#30291C","line":"#FEF6E8"},"dark":{"bg":"#191712","paper":"#28241D","bar":"#F5B442","dot":"#D18E15","ink":"#EFEEEB","line":"#3C362A"}},"amber":{"name":"小黄人","defMode":"light","light":{"bg":"#FFFBEA","paper":"#FFFFFF","bar":"#F2C200","dot":"#2B4C8C","ink":"#2B2410","line":"#F7ECC8"},"dark":{"bg":"#131722","paper":"#202636","bar":"#FFD83D","dot":"#6B96E8","ink":"#F2F1EB","line":"#333B4F"}},"paper":{"name":"陈宣","defMode":"light","light":{"bg":"#EDE0C4","paper":"#F6EDDA","bar":"#5F6B4A","dot":"#8A6526","ink":"#3B2E1F","line":"#D5C4A2"},"dark":{"bg":"#171912","paper":"#24281D","bar":"#8B9B6E","dot":"#C89237","ink":"#EEEFEB","line":"#363C2A"}},"hulk":{"name":"绿巨人","defMode":"light","light":{"bg":"#F5F8F1","paper":"#FFFFFF","bar":"#4D7E27","dot":"#3E6E1C","ink":"#25301C","line":"#ECF3E6"},"dark":{"bg":"#151912","paper":"#22281D","bar":"#67A833","dot":"#63AF2C","ink":"#EDEFEB","line":"#323C2A"}},"green":{"name":"抹茶","defMode":"light","light":{"bg":"#F1FBF5","paper":"#FFFFFF","bar":"#16823E","dot":"#178841","ink":"#1C3024","line":"#E4F8EC"},"dark":{"bg":"#121915","paper":"#1D2821","bar":"#22C55E","dot":"#1EB355","ink":"#EBEFED","line":"#2A3C31"}},"jade":{"name":"水绿","defMode":"light","light":{"bg":"#EEF7F2","paper":"#FFFFFF","bar":"#44765C","dot":"#1BA784","ink":"#314A43","line":"#D5E7DD"},"dark":{"bg":"#121916","paper":"#1D2822","bar":"#5DA27E","dot":"#1CB08B","ink":"#EBEFED","line":"#2A3C33"}},"wenjie":{"name":"问界绿","defMode":"light","light":{"bg":"#F0F7F5","paper":"#FFFFFF","bar":"#1D805B","dot":"#136142","ink":"#1C3029","line":"#E4F1EC"},"dark":{"bg":"#121917","paper":"#1D2824","bar":"#26AB79","dot":"#22AF77","ink":"#EBEFEE","line":"#2A3C35"}},"night":{"name":"墨竹","defMode":"dark","light":{"bg":"#F4FBF9","paper":"#FFFFFF","bar":"#367D62","dot":"#8D7248","ink":"#1C3029","line":"#EBF9F3"},"dark":{"bg":"#161E1A","paper":"#202B25","bar":"#57C99E","dot":"#DDB271","ink":"#E8F1EA","line":"#2E3D35"}},"teal":{"name":"青碧","defMode":"light","light":{"bg":"#F0FAF9","paper":"#FFFFFF","bar":"#0E7F73","dot":"#0E8478","ink":"#1C302E","line":"#E3F6F4"},"dark":{"bg":"#121919","paper":"#1D2826","bar":"#14B8A6","dot":"#13AF9F","ink":"#EBEFEF","line":"#2A3C3A"}},"sky":{"name":"天青","defMode":"light","light":{"bg":"#F6FBFB","paper":"#FFFFFF","bar":"#45797A","dot":"#2E8184","ink":"#1C3030","line":"#EEF8F8"},"dark":{"bg":"#121919","paper":"#1D2728","bar":"#6FC3C4","dot":"#3DAAAE","ink":"#EBEFEF","line":"#2A3C3C"}},"mocha":{"name":"星巴咖","defMode":"light","light":{"bg":"#EEF6F3","paper":"#FFFFFF","bar":"#00704A","dot":"#6F4E37","ink":"#1C3029","line":"#E0EEE9"},"dark":{"bg":"#121917","paper":"#1D2824","bar":"#00AD73","dot":"#BB9377","ink":"#EBEFEE","line":"#2A3C36"}},"blue":{"name":"海蓝","defMode":"light","light":{"bg":"#F2F7FE","paper":"#FFFFFF","bar":"#326ED1","dot":"#2A5FB8","ink":"#1C2430","line":"#E7F0FE"},"dark":{"bg":"#121519","paper":"#1D2128","bar":"#4F8FF7","dot":"#6E98DE","ink":"#EBEDEF","line":"#2A313C"}},"captain":{"name":"美队长","defMode":"light","light":{"bg":"#F0F2F8","paper":"#FFFFFF","bar":"#1F3D8C","dot":"#C62828","ink":"#1C2230","line":"#E4E8F1"},"dark":{"bg":"#121419","paper":"#1D2028","bar":"#6D8CDF","dot":"#E37373","ink":"#EBECEF","line":"#2A2F3C"}},"gray":{"name":"墨灰","defMode":"light","light":{"bg":"#F6F7F9","paper":"#FFFFFF","bar":"#677385","dot":"#5B677A","ink":"#20252C","line":"#EFF1F4"},"dark":{"bg":"#121519","paper":"#1D2128","bar":"#8492A9","dot":"#8A98AD","ink":"#EBEDEF","line":"#2B313B"}},"violet":{"name":"紫罗兰","defMode":"light","light":{"bg":"#F9F4FE","paper":"#FFFFFF","bar":"#964CDC","dot":"#7B3BC4","ink":"#261C30","line":"#F5EBFE"},"dark":{"bg":"#161219","paper":"#231D28","bar":"#B46DF8","dot":"#AB82D9","ink":"#EDEBEF","line":"#332A3C"}},"ziwei":{"name":"紫薇","defMode":"light","light":{"bg":"#F8F3F9","paper":"#FFFFFF","bar":"#8F3FA8","dot":"#66297A","ink":"#2B1C30","line":"#F2E8F5"},"dark":{"bg":"#181219","paper":"#251D28","bar":"#B776CC","dot":"#BE7DD3","ink":"#EEEBEF","line":"#382A3C"}},"charm":{"name":"魅紫","defMode":"light","light":{"bg":"#FBF2FB","paper":"#FFFFFF","bar":"#BD37B3","dot":"#8F2187","ink":"#301C2F","line":"#F9E7F7"},"dark":{"bg":"#191219","paper":"#281D27","bar":"#D567CD","dot":"#DD6AD4","ink":"#EFEBEF","line":"#3C2A3B"}}};
+const SKIN_NAMES = { red: '经典红', cayenne: '卡宴红', ironman: '钢铁侠', blossom: '海棠', pink: '樱花粉', chanel: '香奈粉', chili: '小米辣', hermes: '爱马橙', orange: '香橙', sunny: '暖阳', amber: '小黄人', paper: '陈宣', hulk: '绿巨人', green: '抹茶', jade: '水绿', wenjie: '问界绿', night: '墨竹', sky: '天青', mocha: '星巴咖', blue: '海蓝', captain: '美队长', gray: '墨灰', violet: '紫罗兰', ziwei: '紫薇', charm: '魅紫', taofen: '桃粉', zhusha: '朱砂痣', nuansha: '暖砂', songyan: '松烟', deepgold: '深底金', doulv: '豆绿', moonlight: '白月光', bluewhite: '青花瓷', dianlan: '靛蓝', taro: '香芋', sumo: '素墨', custom: '自定义' };
+const SKIN_META = {"red":{"name":"经典红","defMode":"light","light":{"bg":"#FFF2F4","paper":"#FFFFFF","bar":"#D4314C","dot":"#B22940","ink":"#301C20","line":"#FFE7EB"},"dark":{"bg":"#191213","paper":"#281D1F","bar":"#FF4D6B","dot":"#DF7688","ink":"#EFEBEC","line":"#3C2A2D"}},"cayenne":{"name":"卡宴红","defMode":"light","light":{"bg":"#FAF0F1","paper":"#FFFFFF","bar":"#B01B24","dot":"#7F1119","ink":"#301C1E","line":"#F6E4E5"},"dark":{"bg":"#191212","paper":"#281D1E","bar":"#E7646C","dot":"#EC6F78","ink":"#EFEBEB","line":"#3C2A2B"}},"ironman":{"name":"钢铁侠","defMode":"light","light":{"bg":"#FBF1F1","paper":"#FFFFFF","bar":"#C62828","dot":"#957017","ink":"#301C1C","line":"#F8E5E5"},"dark":{"bg":"#191212","paper":"#281D1D","bar":"#E16B6B","dot":"#C9971F","ink":"#EFEBEB","line":"#3C2A2A"}},"blossom":{"name":"海棠","defMode":"light","light":{"bg":"#FBF1EF","paper":"#FFFFFF","bar":"#B23A55","dot":"#B84862","ink":"#3B2A2E","line":"#F0DCDE"},"dark":{"bg":"#191214","paper":"#281D20","bar":"#D2758A","dot":"#CD7E91","ink":"#EFEBEC","line":"#3C2A2E"}},"pink":{"name":"樱花粉","defMode":"light","light":{"bg":"#FEF3F8","paper":"#FFFFFF","bar":"#C63C81","dot":"#B93472","ink":"#301C26","line":"#FDE9F3"},"dark":{"bg":"#191216","paper":"#281D22","bar":"#EE59A2","dot":"#D978A5","ink":"#EFEBED","line":"#3C2A33"}},"chanel":{"name":"香奈粉","defMode":"l","light":{"bg":"#FFF4F8","paper":"#FFFFFF","bar":"#C9386C","dot":"#2E8F86","ink":"#2E1520","line":"#CBE3F5"},"dark":{"bg":"#1D1420","paper":"#2B1F2B","bar":"#F472A3","dot":"#6FE0CB","ink":"#FFF0F6","line":"#5C4A36"}},"chili":{"name":"小米辣","defMode":"l","light":{"bg":"#FFE8E0","paper":"#FFF5F1","bar":"#BF4F00","dot":"#D6301F","ink":"#30241C","line":"#F5C3B0"},"dark":{"bg":"#191512","paper":"#28221D","bar":"#FF6900","dot":"#EA786C","ink":"#EFEDEB","line":"#3C312A"}},"hermes":{"name":"爱马橙","defMode":"l","light":{"bg":"#FBE7D2","paper":"#FFF7EE","bar":"#F37021","dot":"#B34A00","ink":"#2A1206","line":"#E5BE93"},"dark":{"bg":"#21140D","paper":"#322018","bar":"#FF8A3D","dot":"#F07A2E","ink":"#FFF3E8","line":"#463023"}},"orange":{"name":"香橙","defMode":"l","light":{"bg":"#FFF0C2","paper":"#FFFBE9","bar":"#C05000","dot":"#2E7D32","ink":"#2F3A21","line":"#EED388"},"dark":{"bg":"#0F2634","paper":"#193648","bar":"#FFB03A","dot":"#6EE07E","ink":"#F2F6EE","line":"#2A4D62"}},"sunny":{"name":"暖阳","defMode":"light","light":{"bg":"#FEFAF3","paper":"#FFFFFF","bar":"#916A27","dot":"#9E6B10","ink":"#30291C","line":"#FEF6E8"},"dark":{"bg":"#191712","paper":"#28241D","bar":"#F5B442","dot":"#D18E15","ink":"#EFEEEB","line":"#3C362A"}},"amber":{"name":"小黄人","defMode":"l","light":{"bg":"#FFFBEA","paper":"#FFFFFF","bar":"#F2C200","dot":"#2B4C8C","ink":"#2B2410","line":"#F7ECC8"},"dark":{"bg":"#131722","paper":"#202636","bar":"#FFD83D","dot":"#6B96E8","ink":"#F2F1EB","line":"#333B4F"}},"paper":{"name":"陈宣","defMode":"light","light":{"bg":"#EDE0C4","paper":"#F6EDDA","bar":"#5F6B4A","dot":"#8A6526","ink":"#3B2E1F","line":"#D5C4A2"},"dark":{"bg":"#171912","paper":"#24281D","bar":"#8B9B6E","dot":"#C89237","ink":"#EEEFEB","line":"#363C2A"}},"hulk":{"name":"绿巨人","defMode":"light","light":{"bg":"#F5F8F1","paper":"#FFFFFF","bar":"#4D7E27","dot":"#3E6E1C","ink":"#25301C","line":"#ECF3E6"},"dark":{"bg":"#151912","paper":"#22281D","bar":"#67A833","dot":"#63AF2C","ink":"#EDEFEB","line":"#323C2A"}},"green":{"name":"抹茶","defMode":"light","light":{"bg":"#F1FBF5","paper":"#FFFFFF","bar":"#16823E","dot":"#178841","ink":"#1C3024","line":"#E4F8EC"},"dark":{"bg":"#121915","paper":"#1D2821","bar":"#22C55E","dot":"#1EB355","ink":"#EBEFED","line":"#2A3C31"}},"jade":{"name":"水绿","defMode":"light","light":{"bg":"#EEF7F2","paper":"#FFFFFF","bar":"#44765C","dot":"#1BA784","ink":"#314A43","line":"#D5E7DD"},"dark":{"bg":"#121916","paper":"#1D2822","bar":"#5DA27E","dot":"#1CB08B","ink":"#EBEFED","line":"#2A3C33"}},"wenjie":{"name":"问界绿","defMode":"light","light":{"bg":"#F0F7F5","paper":"#FFFFFF","bar":"#1D805B","dot":"#136142","ink":"#1C3029","line":"#E4F1EC"},"dark":{"bg":"#121917","paper":"#1D2824","bar":"#26AB79","dot":"#22AF77","ink":"#EBEFEE","line":"#2A3C35"}},"night":{"name":"墨竹","defMode":"dark","light":{"bg":"#F4FBF9","paper":"#FFFFFF","bar":"#367D62","dot":"#8D7248","ink":"#1C3029","line":"#EBF9F3"},"dark":{"bg":"#161E1A","paper":"#202B25","bar":"#57C99E","dot":"#DDB271","ink":"#E8F1EA","line":"#2E3D35"}},"sky":{"name":"天青","defMode":"light","light":{"bg":"#F6FBFB","paper":"#FFFFFF","bar":"#45797A","dot":"#2E8184","ink":"#1C3030","line":"#EEF8F8"},"dark":{"bg":"#121919","paper":"#1D2728","bar":"#6FC3C4","dot":"#3DAAAE","ink":"#EBEFEF","line":"#2A3C3C"}},"mocha":{"name":"星巴咖","defMode":"light","light":{"bg":"#EEF6F3","paper":"#FFFFFF","bar":"#00704A","dot":"#6F4E37","ink":"#1C3029","line":"#E0EEE9"},"dark":{"bg":"#121917","paper":"#1D2824","bar":"#00AD73","dot":"#BB9377","ink":"#EBEFEE","line":"#2A3C36"}},"blue":{"name":"海蓝","defMode":"light","light":{"bg":"#F2F7FE","paper":"#FFFFFF","bar":"#326ED1","dot":"#2A5FB8","ink":"#1C2430","line":"#E7F0FE"},"dark":{"bg":"#121519","paper":"#1D2128","bar":"#4F8FF7","dot":"#6E98DE","ink":"#EBEDEF","line":"#2A313C"}},"captain":{"name":"美队长","defMode":"light","light":{"bg":"#F0F2F8","paper":"#FFFFFF","bar":"#1F3D8C","dot":"#C62828","ink":"#1C2230","line":"#E4E8F1"},"dark":{"bg":"#121419","paper":"#1D2028","bar":"#6D8CDF","dot":"#E37373","ink":"#EBECEF","line":"#2A2F3C"}},"gray":{"name":"墨灰","defMode":"light","light":{"bg":"#F6F7F9","paper":"#FFFFFF","bar":"#677385","dot":"#5B677A","ink":"#20252C","line":"#EFF1F4"},"dark":{"bg":"#121519","paper":"#1D2128","bar":"#8492A9","dot":"#8A98AD","ink":"#EBEDEF","line":"#2B313B"}},"violet":{"name":"紫罗兰","defMode":"l","light":{"bg":"#EBE0FB","paper":"#F8F2FF","bar":"#964CDC","dot":"#7B3BC4","ink":"#261C30","line":"#D7C2F2"},"dark":{"bg":"#161219","paper":"#231D28","bar":"#B46DF8","dot":"#AB82D9","ink":"#EDEBEF","line":"#332A3C"}},"ziwei":{"name":"紫薇","defMode":"l","light":{"bg":"#F8E6F1","paper":"#FEF6FB","bar":"#8F3FA8","dot":"#66297A","ink":"#2B1C30","line":"#E8C4DC"},"dark":{"bg":"#181219","paper":"#251D28","bar":"#B776CC","dot":"#BE7DD3","ink":"#EEEBEF","line":"#382A3C"}},"charm":{"name":"魅紫","defMode":"l","light":{"bg":"#FBE2F7","paper":"#FFF4FC","bar":"#BD37B3","dot":"#8F2187","ink":"#301C2F","line":"#EFC0E8"},"dark":{"bg":"#191219","paper":"#281D27","bar":"#D567CD","dot":"#DD6AD4","ink":"#EFEBEF","line":"#3C2A3B"}},"taofen":{"name":"桃粉","defMode":"light","light":{"bg":"#FDF1F2","paper":"#FEF9F9","bar":"#D9738A","dot":"#A35668","ink":"#3B262A","line":"#EDCFD5"},"dark":{"bg":"#282627","paper":"#373536","bar":"#E192A4","dot":"#B57886","ink":"#E7E5E5","line":"#423A3C"}},"zhusha":{"name":"朱砂痣","defMode":"light","light":{"bg":"#FBF5F0","paper":"#FDFAF8","bar":"#B02E36","dot":"#842228","ink":"#2A2030","line":"#F0DDD6"},"dark":{"bg":"#272726","paper":"#363635","bar":"#C15C62","dot":"#9D4E53","ink":"#E5E4E6","line":"#433E3C"}},"nuansha":{"name":"暖砂","defMode":"light","light":{"bg":"#EFE0C2","paper":"#F8F1E4","bar":"#A9764B","dot":"#7F5838","ink":"#332B21","line":"#D6BC92"},"dark":{"bg":"#262522","paper":"#353431","bar":"#BC9473","dot":"#997960","ink":"#E7E6E4","line":"#3C3529"}},"songyan":{"name":"松烟","defMode":"light","light":{"bg":"#EDEDEC","paper":"#F7F7F6","bar":"#90836F","dot":"#A29888","ink":"#2C2B29","line":"#A8A6A3"},"dark":{"bg":"#1B1917","paper":"#2B2927","bar":"#B9A88E","dot":"#CABEAA","ink":"#F2EDE6","line":"#3E3933"}},"deepgold":{"name":"深底金","defMode":"light","light":{"bg":"#ECEDEE","paper":"#F6F7F7","bar":"#B18B49","dot":"#BB9E6B","ink":"#2C2B29","line":"#A0A8B3"},"dark":{"bg":"#111C2E","paper":"#222C3D","bar":"#E3B25E","dot":"#EAC586","ink":"#F2EDE3","line":"#2C3D57"}},"doulv":{"name":"豆绿","defMode":"light","light":{"bg":"#F2F4EC","paper":"#F9FAF6","bar":"#7E9360","dot":"#5E6E48","ink":"#2E3627","line":"#D8E0C9"},"dark":{"bg":"#272726","paper":"#363635","bar":"#9AAB83","dot":"#7E8B6D","ink":"#E6E7E5","line":"#3C3F38"}},"moonlight":{"name":"白月光","defMode":"light","light":{"bg":"#F4F8FC","paper":"#FAFCFE","bar":"#4E739C","dot":"#3A5675","ink":"#243447","line":"#DCE6F0"},"dark":{"bg":"#272728","paper":"#363637","bar":"#7592B2","dot":"#617891","ink":"#E5E7E9","line":"#3E4043"}},"bluewhite":{"name":"青花瓷","defMode":"light","light":{"bg":"#F7F9F6","paper":"#FBFCFB","bar":"#1E4E9B","dot":"#163A74","ink":"#16233A","line":"#D3E0F0"},"dark":{"bg":"#272727","paper":"#363636","bar":"#5075B1","dot":"#456190","ink":"#E3E5E7","line":"#3B3F43"}},"dianlan":{"name":"靛蓝","defMode":"light","light":{"bg":"#ECECEE","paper":"#F6F6F7","bar":"#44519F","dot":"#6772AE","ink":"#2B2B2D","line":"#A0A4B9"},"dark":{"bg":"#10152E","paper":"#21253D","bar":"#5768CC","dot":"#818ED9","ink":"#EDF0FA","line":"#2B3463"}},"taro":{"name":"香芋","defMode":"light","light":{"bg":"#F0E7F1","paper":"#F8F4F9","bar":"#9B7BB8","dot":"#7A4FA8","ink":"#322742","line":"#DBC9DD"},"dark":{"bg":"#262526","paper":"#353435","bar":"#B198C8","dot":"#9572B9","ink":"#E6E5E8","line":"#3D383E"}},"sumo":{"name":"素墨","defMode":"light","light":{"bg":"#F4F5F5","paper":"#FAFAFA","bar":"#3E464C","dot":"#2E3439","ink":"#23282C","line":"#D8DCDE"},"dark":{"bg":"#272727","paper":"#363636","bar":"#686F73","dot":"#585D61","ink":"#E5E5E6","line":"#3C3E3E"}}};
 const CUSTOM_DEF = {
   light: { primary: '#FF3B5C', accent: '#B22940', bg: '#FFF2F4', ink: '#301C20', ink2: '#6E5C60', line: '#F5D3D9' },
   dark:  { primary: '#FF4D6B', accent: '#DF7688', bg: '#191213', ink: '#EFEBEC', ink2: '#AFAAAB', line: '#332226' }
@@ -12557,9 +12618,9 @@ function skinLum(h) {
 function skinCr(a, b) { const x = skinLum(a), y = skinLum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
 function skinRgba(h, a) { const c = skinHex2Rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
 function skinOnColor(bg) { return skinCr('#FFFFFF', bg) >= skinCr('#1A1618', bg) ? '#FFFFFF' : '#1A1618'; }
-function getCustomCfg() {
+function getCustomCfg(scope) {
   let o = null;
-  try { o = JSON.parse(localStorage.getItem(CUSTOM_KEY) || 'null'); } catch (e) {}
+  try { o = JSON.parse(localStorage.getItem(customKey(scope)) || 'null'); } catch (e) {}
   const out = {};
   ['light', 'dark'].forEach((m) => {
     out[m] = {};
@@ -12569,45 +12630,67 @@ function getCustomCfg() {
   });
   return out;
 }
-function saveCustomCfg(cfg) { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(cfg)); } catch (e) {} }
+function saveCustomCfg(cfg, scope) { try { localStorage.setItem(customKey(scope), JSON.stringify(cfg)); } catch (e) {} }
+/* 分享链接里的自定义配色压缩码：'1' + 浅深各 6 个六位 hex（primary/accent/bg/ink/ink2/line），共 73 字符 */
+const ZW_CUST_FIELDS = ['primary', 'accent', 'bg', 'ink', 'ink2', 'line'];
+function zwCustEncode(cfg) {
+  if (!cfg || !cfg.light || !cfg.dark) return '';
+  let s = '1';
+  ['light', 'dark'].forEach((m) => ZW_CUST_FIELDS.forEach((k) => {
+    const v = cfg[m] && cfg[m][k];
+    if (!/^#[0-9a-fA-F]{6}$/.test(v || '')) { s = ''; return; }
+    if (s) s += v.slice(1).toLowerCase();
+  }));
+  return /^1[0-9a-f]{72}$/.test(s) ? s : '';
+}
+function zwCustDecode(enc) {
+  const s = String(enc || '').toLowerCase();
+  if (!/^1[0-9a-f]{72}$/.test(s)) return null;
+  const out = { light: {}, dark: {} };
+  ['light', 'dark'].forEach((m, mi) => ZW_CUST_FIELDS.forEach((k, ki) => {
+    const p = 1 + (mi * 6 + ki) * 6;
+    out[m][k] = '#' + s.slice(p, p + 6);
+  }));
+  return out;
+}
 
 /* ── 命名自定义方案（多套，浅深各存） ── */
 const CUSTOM_SAVED_KEY = 'zw_skin_saved_v1';
-function getSavedSkins() {
+const DG_SAVED_KEY = 'zw_dg_saved_v1';
+const PM_SAVED_KEY = 'zw_pm_saved_v1';
+function savedKey(scope) { return scope === 'dg' ? DG_SAVED_KEY : scope === 'pm' ? PM_SAVED_KEY : CUSTOM_SAVED_KEY; }
+function getSavedSkins(scope) {
   let o = null;
-  try { o = JSON.parse(localStorage.getItem(CUSTOM_SAVED_KEY) || 'null'); } catch (e) {}
+  try { o = JSON.parse(localStorage.getItem(savedKey(scope)) || 'null'); } catch (e) {}
   const ok = o && Array.isArray(o.list) && o.list.length && o.list.every((x) => x && x.id && x.name && x.light && x.dark);
   if (!ok) {
-    const cur = (typeof getCustomCfg === 'function') ? getCustomCfg() : CUSTOM_DEF;
+    const cur = (typeof getCustomCfg === 'function') ? getCustomCfg(scope) : CUSTOM_DEF;
     o = { list: [{ id: 'base', name: '自定义', light: Object.assign({}, cur.light), dark: Object.assign({}, cur.dark) }], active: 'base' };
-    try { localStorage.setItem(CUSTOM_SAVED_KEY, JSON.stringify(o)); } catch (e) {}
+    try { localStorage.setItem(savedKey(scope), JSON.stringify(o)); } catch (e) {}
   }
   return o;
 }
-function saveSavedSkins(o) { try { localStorage.setItem(CUSTOM_SAVED_KEY, JSON.stringify(o)); } catch (e) {} }
-function getCustomName() { const o = getSavedSkins(); const a = o.list.find((x) => x.id === o.active) || o.list[0]; return String((a && a.name) || '自定义').trim() || '自定义'; }
+function saveSavedSkins(o, scope) { try { localStorage.setItem(savedKey(scope), JSON.stringify(o)); } catch (e) {} }
+function getCustomName(scope) { const o = getSavedSkins(scope); const a = o.list.find((x) => x.id === o.active) || o.list[0]; return String((a && a.name) || '自定义').trim() || '自定义'; }
 function syncCustomName() {
-  const nm = getCustomName();
-  SKIN_NAMES.custom = nm;
-  document.querySelectorAll('[data-me-skin="custom"] .skin-name').forEach((x) => { x.textContent = nm; });
-  document.querySelectorAll('[data-me-skin="custom"]').forEach((x) => { x.setAttribute('title', nm); });
-  document.querySelectorAll('[data-pl="custom"] .skin-name').forEach((x) => { x.textContent = nm; });
-  document.querySelectorAll('[data-pl="custom"]').forEach((x) => { x.setAttribute('title', nm); });
+  const me = getCustomName('me'), dg = getCustomName('dg'), pm = getCustomName('pm');
+  SKIN_NAMES.custom = me;
+  [['[data-me-skin="custom"]', me], ['[data-sk="custom"]', dg], ['[data-pl="custom"]', pm]].forEach((pair) => {
+    document.querySelectorAll(pair[0] + ' .skin-name').forEach((x) => { x.textContent = pair[1]; });
+    document.querySelectorAll(pair[0]).forEach((x) => { x.setAttribute('title', pair[1]); });
+  });
 }
 const CUSTOM_SAVED_MAX = 10;
-function syncSkinAfterCustom() {
+function syncSkinAfterCustom(scope) {
+  const sc = scope || 'me';
   syncCustomName();
-  const nm = getCustomName();
-  document.querySelectorAll('#ceSkinRow [data-sk="custom"] .skin-name').forEach((x) => { x.textContent = nm; });
   if (typeof DG !== 'undefined') {
     const bm = DG.skinMode === 'd' ? 'd' : 'l';
     if (DG.skin === 'custom') {
-      ['ceSkinColorTitle'].forEach((id) => {
-        const x = document.getElementById(id);
-        if (x) x.textContent = nm;
-      });
+      const x = document.getElementById('ceSkinColorTitle');
+      if (x) x.textContent = getCustomName('dg');
     }
-    const curCol = dgSkin(DG.skin, bm);
+    const curCol = dgSkin(DG.skin, bm, 'dg');
     document.querySelectorAll('#ceSkinCustom [data-dg-c]').forEach((inp) => {
       const k = inp.getAttribute('data-dg-c');
       if (curCol[k] && inp.value !== curCol[k]) inp.value = curCol[k];
@@ -12619,53 +12702,121 @@ function syncSkinAfterCustom() {
       if (mx) mx.querySelectorAll('[data-sm]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-sm') === bm));
     });
   }
-  if (typeof refreshSkinPanel === 'function') { try { refreshSkinPanel(); } catch (e) {} }
-  if (typeof updateCustomThumb === 'function') { try { updateCustomThumb(); } catch (e) {} }
+  if (sc === 'me') {
+    if (typeof refreshSkinPanel === 'function') { try { refreshSkinPanel(); } catch (e) {} }
+    if (typeof updateCustomThumb === 'function') { try { updateCustomThumb(); } catch (e) {} }
+  }
   syncCustUI();
 }
-function saveCustomSkin(name) {
-  const nm = String(name || '').trim().slice(0, 12) || '自定义';
-  const o = getSavedSkins(), c = getCustomCfg();
+let ZW_LAST_DROPPED = '';
+function autoCustomName(list, scope) {
+  const seqKey = (scope === 'dg' ? 'zw_dg_custom_seq' : scope === 'pm' ? 'zw_pm_custom_seq' : 'zw_skin_custom_seq');
+  let seq = 0;
+  try { seq = parseInt(localStorage.getItem(seqKey) || '0', 10) || 0; } catch (e) {}
+  const used = new Set(list.map((x) => String(x.name || '').trim()));
+  let n = Math.max(seq + 1, 1);
+  while (used.has('自定义' + n)) n++;
+  try { localStorage.setItem(seqKey, String(n)); } catch (e) {}
+  return '自定义' + n;
+}
+function saveCustomSkin(name, cfg, scope) {
+  const sc = scope || 'me';
+  const o = getSavedSkins(sc), c = cfg || getCustomCfg(sc);
+  let nm = String(name || '').trim().slice(0, 12);
+  if (!nm) nm = autoCustomName(o.list, sc);
   const hit = o.list.find((x) => x.name === nm);
-  if (!hit && o.list.length >= CUSTOM_SAVED_MAX) return null;
+  ZW_LAST_DROPPED = '';
   if (hit) {
     hit.light = Object.assign({}, c.light); hit.dark = Object.assign({}, c.dark); o.active = hit.id;
   } else {
+    if (o.list.length >= CUSTOM_SAVED_MAX) {
+      const old = o.list.shift();
+      ZW_LAST_DROPPED = old.name;
+    }
     const id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
     o.list.push({ id: id, name: nm, light: Object.assign({}, c.light), dark: Object.assign({}, c.dark) });
     o.active = id;
   }
-  saveSavedSkins(o); syncSkinAfterCustom();
+  saveSavedSkins(o, sc); syncSkinAfterCustom(sc);
   return nm;
 }
-function previewCustomSkin(id, mode) {
-  const o = getSavedSkins(), a = o.list.find((x) => x.id === id);
+/* 当前面板选中的拟定色卡：设计页 DG.skin／推广页 PM_PAL／我的页当前皮肤 */
+function editorSelectedSkin(trigger) {
+  const box = trigger && trigger.closest ? trigger.closest('.skin-custom') : null;
+  if (box) {
+    if (box.id === 'ceSkinCustom') return DG.skin;
+    if (box.id === 'pmSkinCustom') return PM_PAL;
+    if (box.id === 'skinCustom') return meSkinOfCur();
+  }
+  return typeof DG !== 'undefined' ? DG.skin : 'custom';
+}
+/* 按拟定色卡派生浅深两套六字段配置：双版卡直取原色，单模式拟定色板由本色反转明暗 */
+function custCfgFromEditorSkin(sid) {
+  const v = dgSkin(sid, 'l'), vd = dgSkin(sid, 'd');
+  const keys = ['primary', 'accent', 'bg', 'ink', 'ink2', 'line'];
+  const norm = (x, wantDark) => {
+    const o = {};
+    const srcDark = skinLum(x.bg) < 0.35;
+    if (srcDark === wantDark) {
+      keys.forEach((k) => {
+        o[k] = /^#[0-9a-fA-F]{6}$/.test(x[k] || '') ? x[k] : CUSTOM_DEF[wantDark ? 'dark' : 'light'][k];
+      });
+    } else {
+      o.bg = wantDark ? skinMix(x.bg, '#101010', 0.90) : skinMix(x.bg, '#FFFFFF', 0.92);
+      o.ink = wantDark ? skinMix(x.ink, '#FFFFFF', 0.88) : skinMix(x.ink, '#000000', 0.82);
+      o.ink2 = wantDark ? skinMix(x.ink2 || x.ink, '#FFFFFF', 0.55) : skinMix(x.ink2 || x.ink, '#000000', 0.35);
+      o.line = wantDark ? skinMix(x.line, '#000000', 0.72) : skinMix(x.line, '#FFFFFF', 0.55);
+      o.primary = wantDark ? skinMix(x.primary, '#FFFFFF', 0.22) : skinMix(x.primary, '#000000', 0.22);
+      o.accent = wantDark ? skinMix(x.accent || x.primary, '#FFFFFF', 0.20) : skinMix(x.accent || x.primary, '#000000', 0.20);
+    }
+    return o;
+  };
+  return { light: norm(v, false), dark: norm(vd, true) };
+}
+function previewCustomSkin(id, mode, scope) {
+  const sc = scope || 'me';
+  const o = getSavedSkins(sc), a = o.list.find((x) => x.id === id);
   if (!a) return false;
-  o.active = id; saveSavedSkins(o);
+  o.active = id; saveSavedSkins(o, sc);
   const cfg = { light: Object.assign({}, a.light), dark: Object.assign({}, a.dark) };
-  if (typeof DG !== 'undefined' && DG.skin === 'custom') DG.skinMode = (mode === 'dark' ? 'd' : 'l');
-  saveCustomCfg(cfg); paintCustomCss(cfg); syncSkinAfterCustom();
-  if (typeof setSkin === 'function') setSkin('custom', mode === 'dark' ? 'dark' : 'light', true);
+  saveCustomCfg(cfg, sc);
+  if (sc === 'me') {
+    paintCustomCss(cfg); syncSkinAfterCustom(sc);
+    if (typeof setSkin === 'function') setSkin('custom', mode === 'dark' ? 'dark' : 'light', true);
+  } else if (sc === 'dg' && typeof DG !== 'undefined') {
+    DG.skin = 'custom'; DG.skinMode = (mode === 'dark' ? 'd' : 'l');
+    if (typeof renderDesign === 'function') renderDesign();
+  } else if (sc === 'pm') {
+    PM_PAL = 'custom'; PM_PAL_MODE = (mode === 'dark' ? 'd' : 'l');
+    if (typeof syncPmPalUI === 'function') syncPmPalUI();
+  }
+  syncCustUI();
   return true;
 }
-function deleteCustomSkin(id) {
-  const o = getSavedSkins();
+function deleteCustomSkin(id, scope) {
+  const sc = scope || 'me';
+  const o = getSavedSkins(sc);
   if (o.list.length <= 1) return false;
   o.list = o.list.filter((x) => x.id !== id);
   if (o.active === id) o.active = o.list[0].id;
-  saveSavedSkins(o);
+  saveSavedSkins(o, sc);
   const a = o.list.find((x) => x.id === o.active);
   const cfg = { light: Object.assign({}, a.light), dark: Object.assign({}, a.dark) };
-  saveCustomCfg(cfg); paintCustomCss(cfg); syncSkinAfterCustom();
+  saveCustomCfg(cfg, sc);
+  if (sc === 'me') { paintCustomCss(cfg); syncSkinAfterCustom(sc); }
+  else if (sc === 'dg' && typeof renderDesign === 'function') renderDesign();
+  else if (sc === 'pm' && typeof syncPmPalUI === 'function') syncPmPalUI();
+  syncCustUI();
   return true;
 }
-function custBarHTML(prefix) {
-  const o = getSavedSkins();
+function custBarHTML(prefix, scope, share) {
+  const o = getSavedSkins(scope);
   return '<div class="skin-cust-bar">'
-    + '<input class="skin-cust-name" id="' + prefix + 'CustName" type="text" maxlength="12" value="' + esc(getCustomName()) + '" placeholder="自定义名称" aria-label="自定义名称">'
+    + '<input class="skin-cust-name" id="' + prefix + 'CustName" type="text" maxlength="12" value="' + esc(getCustomName()) + '" placeholder="留空自动命名「自定义1、2…」" aria-label="自定义名称">'
     + '<button type="button" class="btn teal sm" data-cust-save>保存自定义</button>'
     + '<button type="button" class="btn ghost sm" data-hist="undo" title="返回">返回</button>'
     + '<button type="button" class="btn ghost sm" data-hist="redo" title="前进">前进</button>'
+    + (share ? '<button type="button" class="btn ghost sm" data-cust-pick>多选导出</button><button type="button" class="btn ghost sm" data-cust-import>导入配色</button>' : '')
     + '</div>'
     + '<div class="skin-saved-row" id="' + prefix + 'SavedRow" role="radiogroup" aria-label="已保存自定义方案">'
     + savedChipsHTML(o)
@@ -12677,11 +12828,260 @@ function savedChipsHTML(o) {
     + '<button type="button" class="sx" data-saved-del="' + x.id + '" title="删除" aria-label="删除">×</button></span>').join('');
 }
 function syncCustUI() {
-  const nm = getCustomName(), o = getSavedSkins(), html = savedChipsHTML(o);
-  document.querySelectorAll('.skin-cust-name').forEach((x) => { x.value = nm; });
-  document.querySelectorAll('.skin-saved-row').forEach((x) => { x.innerHTML = html; });
+  ['me', 'dg', 'pm'].forEach((sc) => {
+    const nm = getCustomName(sc), html = savedChipsHTML(getSavedSkins(sc));
+    const box = sc === 'me' ? document.getElementById('skinCustom') : sc === 'dg' ? document.getElementById('ceSkinCustom') : document.getElementById('pmSkinCustom');
+    if (!box) return;
+    const inp = box.querySelector('.skin-cust-name'); if (inp) inp.value = nm;
+    const row = box.querySelector('.skin-saved-row'); if (row) row.innerHTML = html;
+  });
   zwHistSyncBtns();
+  if (typeof zwPickPaint === 'function') zwPickPaint();
 }
+
+/* ── 设计页色卡编辑器：多选导出 / 导入（仅设计页 dg 域） ── */
+const ZW_PAL_KEYS = ['primary', 'accent', 'bg', 'ink', 'ink2', 'line'];
+const ZW_PICK = { on: false, cards: new Set(), saved: new Set(), keep: null, exportItems: [], shareMode: '' };
+function zwNormCfg(m, mode) {
+  const d = CUSTOM_DEF[mode === 'dark' ? 'dark' : 'light'], o = {};
+  ZW_PAL_KEYS.forEach((k) => {
+    o[k] = (m && /^#[0-9a-fA-F]{6}$/.test(String(m[k] || ''))) ? String(m[k]).toUpperCase() : d[k];
+  });
+  return o;
+}
+function zwCfgFromCard(sid) {
+  const l = dgSkin(sid, 'l', 'dg'), d = dgSkin(sid, 'd', 'dg');
+  const norm = (v) => {
+    const o = {};
+    ZW_PAL_KEYS.forEach((k) => { o[k] = /^#[0-9a-fA-F]{6}$/.test(String(v[k] || '')) ? String(v[k]).toUpperCase() : CUSTOM_DEF.light[k]; });
+    return o;
+  };
+  if (sid === 'custom' || sid === 'theme' || (l.pair && d.pair)) return { light: norm(l), dark: norm(d) };
+  return custCfgFromEditorSkin(sid);
+}
+function zwPickEnter(restore) {
+  if (restore && ZW_PICK.keep) {
+    ZW_PICK.cards = new Set(ZW_PICK.keep.cards); ZW_PICK.saved = new Set(ZW_PICK.keep.saved);
+    ZW_PICK.keep = null;
+  } else if (!restore) {
+    ZW_PICK.keep = null; ZW_PICK.cards.clear(); ZW_PICK.saved.clear();
+  }
+  ZW_PICK.on = true;
+  zwPickPaint();
+}
+function zwPickExit() {
+  ZW_PICK.on = false;
+  ZW_PICK.cards.clear(); ZW_PICK.saved.clear();
+  zwPickPaint();
+}
+function zwPickToggle(kind, id) {
+  if (!id) return;
+  const set = kind === 'saved' ? ZW_PICK.saved : ZW_PICK.cards;
+  if (set.has(id)) set.delete(id); else set.add(id);
+  zwPickPaint();
+}
+function zwPickPaint() {
+  const row = document.getElementById('ceSkinRow'), srow = document.getElementById('ceSavedRow'), bar = document.getElementById('cePickBar');
+  if (row) {
+    row.classList.toggle('skin-picking', ZW_PICK.on);
+    row.querySelectorAll('.skin-card').forEach((b) => {
+      b.classList.toggle('picked', ZW_PICK.on && ZW_PICK.cards.has(b.getAttribute('data-sk')));
+    });
+  }
+  if (srow) {
+    srow.classList.toggle('skin-picking', ZW_PICK.on);
+    srow.querySelectorAll('.skin-saved-chip').forEach((c) => {
+      c.classList.toggle('picked', ZW_PICK.on && ZW_PICK.saved.has(c.getAttribute('data-saved')));
+    });
+  }
+  if (bar) {
+    const n = ZW_PICK.cards.size + ZW_PICK.saved.size;
+    bar.innerHTML = ZW_PICK.on
+      ? '<div class="skin-pick-bar"><b>多选导出</b><span>已选 ' + n + ' 套</span>'
+        + '<button type="button" class="btn ghost sm" data-pick-act="all">全选</button>'
+        + '<button type="button" class="btn ghost sm" data-pick-act="none">清空</button>'
+        + '<button type="button" class="btn teal sm" data-pick-act="export"' + (n ? '' : ' disabled') + '>导出选中</button>'
+        + '<button type="button" class="btn ghost sm" data-pick-act="exit">退出</button></div>'
+      : '';
+  }
+}
+function zwPickAction(act) {
+  if (act === 'exit') { zwPickExit(); return; }
+  if (act === 'all') {
+    DG_SKIN_ROW.forEach((id) => ZW_PICK.cards.add(id));
+    getSavedSkins('dg').list.forEach((x) => ZW_PICK.saved.add(x.id));
+    zwPickPaint(); toast('已全选 ' + (ZW_PICK.cards.size + ZW_PICK.saved.size) + ' 套配色'); return;
+  }
+  if (act === 'none') { ZW_PICK.cards.clear(); ZW_PICK.saved.clear(); zwPickPaint(); return; }
+  if (act === 'export') {
+    const items = zwPickCollect();
+    if (!items.length) { toast('请先勾选要导出的配色'); return; }
+    ZW_PICK.exportItems = items;
+    ZW_PICK.keep = { cards: Array.from(ZW_PICK.cards), saved: Array.from(ZW_PICK.saved) };
+    zwPickExit();
+    zwShareOpen('export');
+  }
+}
+function zwPickCollect() {
+  const out = [], savedList = getSavedSkins('dg').list;
+  ZW_PICK.cards.forEach((sid) => {
+    const cfg = zwCfgFromCard(sid), v = dgSkin(sid, 'l', 'dg');
+    out.push({ from: 'card', name: String(v.name || sid).slice(0, 12), light: zwNormCfg(cfg.light, 'light'), dark: zwNormCfg(cfg.dark, 'dark') });
+  });
+  ZW_PICK.saved.forEach((id) => {
+    const a = savedList.find((x) => x.id === id);
+    if (a) out.push({ from: 'saved', name: String(a.name || '自定义').slice(0, 12), light: zwNormCfg(a.light, 'light'), dark: zwNormCfg(a.dark, 'dark') });
+  });
+  return out;
+}
+function zwPackEncode(items) {
+  const payload = { app: 'zhiwei-palette', v: 1, items: items.map((x) => ({ name: x.name, light: x.light, dark: x.dark })) };
+  const json = JSON.stringify(payload);
+  let b64 = '';
+  if (typeof TextEncoder !== 'undefined') {
+    const bytes = new TextEncoder().encode(json);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    b64 = btoa(bin);
+  } else b64 = btoa(unescape(encodeURIComponent(json)));
+  return 'ZWPAL1:' + b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function zwPackDecode(txt) {
+  let s = String(txt || '').trim();
+  if (!s) throw new Error('请先粘贴分享码或 JSON 内容');
+  if (/^ZWPAL1:/.test(s)) {
+    let b64 = s.slice(7).replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    let bin = '';
+    try { bin = atob(b64); } catch (e) { throw new Error('分享码不完整或有误'); }
+    s = (typeof TextDecoder !== 'undefined') ? new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))) : decodeURIComponent(escape(bin));
+  }
+  let o;
+  try { o = JSON.parse(s); } catch (e) { throw new Error('内容不是有效的分享码或 JSON'); }
+  if (Array.isArray(o)) o = { items: o };
+  if (!o || !Array.isArray(o.items) || !o.items.length) throw new Error('配色包里没有配色');
+  const items = [];
+  o.items.forEach((x) => {
+    if (!x || typeof x !== 'object') return;
+    const l = x.light || x.l, d = x.dark || x.d;
+    const hasL = l && ZW_PAL_KEYS.some((k) => /^#[0-9a-fA-F]{6}$/.test(String(l[k] || '')));
+    const hasD = d && ZW_PAL_KEYS.some((k) => /^#[0-9a-fA-F]{6}$/.test(String(d[k] || '')));
+    if (!hasL && !hasD) return;
+    items.push({ name: String(x.name || '导入配色').trim().slice(0, 12) || '导入配色', light: zwNormCfg(l, 'light'), dark: zwNormCfg(d, 'dark') });
+  });
+  if (!items.length) throw new Error('配色里没有可用色值（需 #RRGGBB）');
+  return items;
+}
+function zwImportPaletteItems(items, scope) {
+  const sc = scope || 'dg', o = getSavedSkins(sc);
+  const used = new Set(o.list.map((x) => String(x.name || '').trim()));
+  const dropped = []; let renamed = 0;
+  items.forEach((it) => {
+    let nm = String(it.name || '导入配色').trim().slice(0, 12) || '导入配色';
+    if (used.has(nm)) {
+      const base = nm; let i = 2;
+      while (used.has((base + i).slice(0, 12))) i++;
+      nm = (base + i).slice(0, 12); renamed++;
+    }
+    if (o.list.length >= CUSTOM_SAVED_MAX) {
+      const old = o.list.shift(); dropped.push(old.name); used.delete(old.name);
+    }
+    const id = 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    o.list.push({ id: id, name: nm, light: zwNormCfg(it.light, 'light'), dark: zwNormCfg(it.dark, 'dark') });
+    used.add(nm);
+  });
+  saveSavedSkins(o, sc);
+  syncSkinAfterCustom(sc);
+  return { added: items.length, renamed: renamed, dropped: dropped };
+}
+function zwSaveJson(name, text) {
+  const blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function zwShareOpen(mode) {
+  ZW_PICK.shareMode = mode;
+  zwShareRender();
+}
+function zwShareClose() {
+  ZW_PICK.shareMode = '';
+  const box = document.getElementById('ceShareBox');
+  if (box) { box.hidden = true; box.innerHTML = ''; }
+}
+function zwShareRender() {
+  const box = document.getElementById('ceShareBox');
+  if (!box) return;
+  const mode = ZW_PICK.shareMode;
+  box.hidden = false;
+  if (mode === 'export') {
+    const items = ZW_PICK.exportItems || [];
+    const list = items.map((x) => '<span class="skin-share-item">'
+      + '<i style="background:' + x.light.primary + '"></i><i style="background:' + x.light.bg + '"></i><i style="background:' + x.light.accent + '"></i>'
+      + esc(x.name) + '<small>' + (x.from === 'card' ? '色卡' : '自定义') + '</small></span>').join('');
+    box.innerHTML = '<div class="skin-share-head"><span>导出配色包（' + items.length + ' 套 · 浅深双版）</span>'
+      + '<button type="button" class="btn ghost sm" data-share-act="back">返回选择</button></div>'
+      + '<div class="skin-share-list">' + list + '</div>'
+      + '<div class="skin-share-acts">'
+      + '<button type="button" class="btn teal sm" data-share-act="download">下载 .json</button>'
+      + '<button type="button" class="btn ghost sm" data-share-act="copy-code">复制分享码</button>'
+      + '<button type="button" class="btn ghost sm" data-share-act="copy-json">复制 JSON 明文</button>'
+      + '<button type="button" class="btn ghost sm" data-share-act="cancel">关闭</button></div>'
+      + '<p class="skin-share-note">分享码以 ZWPAL1: 开头，发给别人在「设 · 界面设计 → 导入配色」粘贴即可；.json 文件与明文 JSON 同样可导入。</p>';
+  } else {
+    box.innerHTML = '<div class="skin-share-head"><span>导入配色包</span>'
+      + '<button type="button" class="btn ghost sm" data-share-act="cancel">关闭</button></div>'
+      + '<textarea id="ceShareText" placeholder="粘贴 ZWPAL1: 分享码，或 JSON 明文（也支持选择 .json 文件）" aria-label="配色包内容"></textarea>'
+      + '<div class="skin-share-acts" style="margin-top:8px">'
+      + '<button type="button" class="btn ghost sm" data-share-act="file">选择 .json 文件</button>'
+      + '<input type="file" id="ceShareFile" accept=".json,application/json,text/plain" hidden>'
+      + '<button type="button" class="btn teal sm" data-share-act="import">导入到设计页</button></div>'
+      + '<p class="skin-share-note">导入的设计配色并入「已保存自定义方案」，同名自动改名（原名2、原名3…），满 10 套按先入先出提示并清除最早一套；导入后可逐套点「预览」。</p>';
+  }
+}
+function zwShareAction(act, btn) {
+  if (act === 'cancel') { zwShareClose(); return; }
+  if (act === 'back') { zwShareClose(); zwPickEnter(true); return; }
+  if (act === 'file') { const inp = document.getElementById('ceShareFile'); if (inp) inp.click(); return; }
+  if (act === 'download') {
+    const n = (ZW_PICK.exportItems || []).length;
+    const payload = { app: 'zhiwei-palette', v: 1, items: (ZW_PICK.exportItems || []).map((x) => ({ name: x.name, light: x.light, dark: x.dark })) };
+    zwSaveJson('知薇色卡-' + n + '套.json', JSON.stringify(payload, null, 2));
+    toast('已下载配色包（' + n + ' 套）'); return;
+  }
+  if (act === 'copy-code') {
+    const code = zwPackEncode(ZW_PICK.exportItems || []);
+    copyText(code, btn); toast('已复制分享码，发给别人粘贴导入即可'); return;
+  }
+  if (act === 'copy-json') {
+    const payload = { app: 'zhiwei-palette', v: 1, items: (ZW_PICK.exportItems || []).map((x) => ({ name: x.name, light: x.light, dark: x.dark })) };
+    copyText(JSON.stringify(payload, null, 2), btn); toast('已复制 JSON 明文'); return;
+  }
+  if (act === 'import') {
+    const ta = document.getElementById('ceShareText');
+    let items;
+    try { items = zwPackDecode(ta ? ta.value : ''); }
+    catch (err) { toast('导入失败：' + err.message); return; }
+    const r = zwImportPaletteItems(items, 'dg');
+    zwShareClose(); zwHistPush();
+    toast('已导入 ' + r.added + ' 套' + (r.renamed ? '（' + r.renamed + ' 套同名自动改名）' : '')
+      + (r.dropped.length ? '；已满 10 套，清除最早：' + r.dropped.join('、') : ''));
+  }
+}
+document.addEventListener('change', (e) => {
+  if (!e.target || e.target.id !== 'ceShareFile') return;
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    const ta = document.getElementById('ceShareText');
+    if (ta) ta.value = String(fr.result || '');
+    e.target.value = '';
+    toast('文件已读入，点「导入到设计页」即可');
+  };
+  fr.readAsText(f, 'utf-8');
+});
 /* ── 设计页全参数 返回 / 前进 ── */
 const ZW_HIST = { stack: [], idx: -1, limit: 60, timer: 0 };
 function zwHistSnap() {
@@ -12689,7 +13089,7 @@ function zwHistSnap() {
   try { dg = JSON.parse(JSON.stringify(DG)); } catch (e) {}
   const skin = (typeof curSkin === 'function') ? curSkin() : (document.body.getAttribute('data-theme') || 'red');
   const mode = (typeof curMode === 'function') ? curMode() : (document.body.getAttribute('data-mode') === 'dark' ? 'dark' : 'light');
-  return { dg: dg, custom: getCustomCfg(), saved: getSavedSkins(), skin: skin, mode: mode };
+  return { dg: dg, custom: getCustomCfg('me'), saved: getSavedSkins('me'), dgCustom: getCustomCfg('dg'), dgSaved: getSavedSkins('dg'), pmCustom: getCustomCfg('pm'), pmSaved: getSavedSkins('pm'), skin: skin, mode: mode };
 }
 function zwHistPush(delay) {
   const push = () => {
@@ -12717,8 +13117,12 @@ function zwHistApply(s) {
     DG = dgNorm(s.dg);
     try { localStorage.setItem(DG_STORE, JSON.stringify(DG)); } catch (e) {}
   }
-  saveCustomCfg(s.custom); paintCustomCss(s.custom);
-  saveSavedSkins(s.saved); syncCustomName();
+  saveCustomCfg(s.custom, 'me'); saveSavedSkins(s.saved, 'me'); paintCustomCss(s.custom);
+  if (s.dgCustom) saveCustomCfg(s.dgCustom, 'dg');
+  if (s.dgSaved) saveSavedSkins(s.dgSaved, 'dg');
+  if (s.pmCustom) saveCustomCfg(s.pmCustom, 'pm');
+  if (s.pmSaved) saveSavedSkins(s.pmSaved, 'pm');
+  syncCustomName();
   if (typeof setSkin === 'function') setSkin(s.skin, s.mode === 'dark' ? 'dark' : 'light', true);
   if (inDesign && typeof renderDesign === 'function') {
     renderDesign();
@@ -12732,26 +13136,56 @@ function zwHistRedo() { if (ZW_HIST.idx >= ZW_HIST.stack.length - 1) return; ZW_
 document.addEventListener('click', (e) => {
   const t = e.target;
   if (!t || !t.closest) return;
+  const custScope = (el) => {
+    const box = el && el.closest ? el.closest('.skin-custom') : null;
+    return box && box.id === 'ceSkinCustom' ? 'dg' : box && box.id === 'pmSkinCustom' ? 'pm' : 'me';
+  };
+  if (t.closest('[data-cust-pick]')) { zwPickEnter(false); return; }
+  if (t.closest('[data-cust-import]')) { zwShareOpen('import'); return; }
+  if (typeof ZW_PICK !== 'undefined' && ZW_PICK.on && t.closest('#ceSkinCustom .skin-saved-chip')) {
+    const chip = t.closest('.skin-saved-chip');
+    zwPickToggle('saved', chip && chip.getAttribute('data-saved'));
+    return;
+  }
+  if (t.closest('[data-pick-act]')) { zwPickAction(t.closest('[data-pick-act]').getAttribute('data-pick-act')); return; }
+  if (t.closest('[data-share-act]')) { zwShareAction(t.closest('[data-share-act]').getAttribute('data-share-act'), t.closest('[data-share-act]')); return; }
   if (t.closest('[data-cust-save]')) {
-    const nm = saveCustomSkin(document.querySelector('.skin-cust-name') ? document.querySelector('.skin-cust-name').value : '');
-    if (!nm) { toast('最多保存 10 套自定义方案，可改名覆盖已有方案'); return; }
+    const sc = custScope(t);
+    const box = t.closest('.skin-custom');
+    const inp = box ? box.querySelector('.skin-cust-name') : document.querySelector('.skin-cust-name');
+    const sid = editorSelectedSkin(t);
+    let nm = inp ? inp.value : '';
+    let cfg = null;
+    if (sid && sid !== 'custom') {
+      cfg = custCfgFromEditorSkin(sid);
+      saveCustomCfg(cfg, sc);
+    }
+    if (!String(nm || '').trim() || String(nm).trim() === getCustomName(sc) || String(nm).trim() === '自定义') nm = '';
+    const done = saveCustomSkin(nm, cfg, sc);
+    if (!done) { toast('最多保存 10 套自定义方案，可改名覆盖已有方案'); return; }
+    if (inp) inp.value = done;
     syncCustUI(); zwHistPush();
-    toast('已保存自定义方案：' + nm);
+    toast(ZW_LAST_DROPPED
+      ? '自定义方案已满 10 套，已清除最早一套「' + ZW_LAST_DROPPED + '」，保存「' + done + '」'
+      : '已保存自定义方案：' + done);
     return;
   }
   const pv = t.closest('[data-saved-preview]');
   if (pv) {
-    if (previewCustomSkin(pv.getAttribute('data-saved-preview'), document.body.getAttribute('data-mode'))) {
+    const sc = custScope(pv);
+    const md = sc === 'me' ? document.body.getAttribute('data-mode') : sc === 'dg' ? (DG.skinMode === 'd' ? 'dark' : 'light') : (PM_PAL_MODE === 'd' ? 'dark' : 'light');
+    if (previewCustomSkin(pv.getAttribute('data-saved-preview'), md, sc)) {
       syncCustUI(); zwHistPush();
-      toast('预览：' + getCustomName());
+      toast('预览：' + getCustomName(sc));
     }
     return;
   }
   const dl = t.closest('[data-saved-del]');
   if (dl) {
-    if (getSavedSkins().list.length <= 1) { toast('至少保留一套自定义方案'); return; }
+    const sc = custScope(dl);
+    if (getSavedSkins(sc).list.length <= 1) { toast('至少保留一套自定义方案'); return; }
     if (!window.confirm('删除这套自定义方案？')) return;
-    if (deleteCustomSkin(dl.getAttribute('data-saved-del'))) { syncCustUI(); zwHistPush(); toast('已删除自定义方案'); }
+    if (deleteCustomSkin(dl.getAttribute('data-saved-del'), sc)) { syncCustUI(); zwHistPush(); toast('已删除自定义方案'); }
     return;
   }
   if (t.closest('[data-hist="undo"]')) { zwHistUndo(); return; }
@@ -12834,7 +13268,24 @@ function setSkin(id, mode, save) {
   if (document.getElementById('skinRow')) { try { refreshSkinPanel(); } catch (e) {} }
 }
 function setTheme(t) { setSkin(t, SKIN_MODE_DEF[t] || 'light'); }   // 兼容旧调用：按该皮肤默认模式切（顶栏四主题菜单用）
-let ME_SKIN_PICK = '';
+function nearestBodySkin(sid, mode) {
+  if (sid === 'custom' || sid === 'theme') return sid;
+  const bare = sid.indexOf('zw-') === 0 ? sid.slice(3) : sid;
+  if (SKINS.indexOf(bare) >= 0) return bare;
+  const bm = mode === 'dark' ? 'd' : 'l';
+  const v = dgSkin(sid, bm, 'me');
+  const keys = ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'], w = [3, 1, 2, 1, 1, 1];
+  const hex = (c) => { const m = /^#([0-9a-f]{6})$/i.exec(String(c || '')); return m ? [parseInt(m[1].slice(0, 2), 16), parseInt(m[1].slice(2, 4), 16), parseInt(m[1].slice(4, 6), 16)] : [0, 0, 0]; };
+  let best = SKIN_DEFAULT, bd = Infinity;
+  SKINS.forEach((k) => {
+    const m = skinMetaOf(k, mode);
+    const cand = { primary: m.bar, accent: m.dot, bg: m.bg, line: m.line, ink: m.ink, ink2: m.ink };
+    let d = 0;
+    keys.forEach((f, i) => { const a = hex(v[f]), b = hex(cand[f]); d += w[i] * ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2); });
+    if (d < bd) { bd = d; best = k; }
+  });
+  return best;
+}
 function meSkinOfCur() {
   const id = curSkin();
   if (id === 'custom' || id === 'theme') return id;
@@ -12843,14 +13294,14 @@ function meSkinOfCur() {
 function skinPanelHTML() {
   const id = curSkin(), mode = curMode();
   const bm = mode === 'dark' ? 'd' : 'l';
-  const onId = ME_SKIN_PICK || meSkinOfCur();
-  const cards = DG_SKIN_ROW.map((sid) => dgSkinCardHTML(sid, 'data-me-skin', sid === onId, bm)).join('');
-  const cv = dgSkin(onId, bm);
+  const onId = meSkinOfCur();
+  const cards = DG_SKIN_ROW.map((sid) => dgSkinCardHTML(sid, 'data-me-skin', sid === onId, bm, 'me')).join('');
+  const cv = dgSkin(onId, bm, 'me');
   const inp = (k, label) => dgCustInp(k, esc(label), 'data-skin-c', cv[k]);
   const title = onId === 'custom' ? getCustomName() : '当前皮肤颜色 · ' + dgSkinLabel(cv);
   return '<div class="skin-panel">'
     + '<div class="skin-top"><b class="skin-title">皮肤</b></div>'
-    + '<p class="skin-sub">换主色和背景色调，深色、浅色模式下各有一套；选「自定义」可以自己调颜色</p>'
+    + '<p class="skin-sub">36 套主题与 36 张拟定色卡一一对应，深色、浅色模式下各有一套；选「自定义」可以自己调颜色</p>'
     + '<div class="skin-row" id="skinRow" style="grid-template-columns:repeat(10,max-content)" role="radiogroup" aria-label="皮肤">' + cards + '</div>'
     + '<div class="skin-modes" id="skinModes" role="group" aria-label="浅色 / 深色">'
     + '<button type="button" data-skin-mode="light" class="' + (mode === 'light' ? 'on' : '') + '">浅色</button>'
@@ -12859,7 +13310,7 @@ function skinPanelHTML() {
     + '<div class="skin-custom" id="skinCustom">'
     + '<div class="skin-custom-head"><span id="skinColorTitle">' + esc(title) + '</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>'
     + '<div class="skin-custom-grid">' + inp('primary', '主色') + inp('accent', '点缀色') + inp('bg', '背景') + inp('line', '线色') + inp('ink', '正文') + inp('ink2', '次文字') + '</div>'
-    + '<div class="skin-custom-foot">' + custBarHTML('me') + '<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="skinCustomReset">恢复默认</button></div>'
+    + '<div class="skin-custom-foot">' + custBarHTML('me', 'me') + '<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="skinCustomReset">恢复默认</button></div>'
     + '</div></div>';
 }
 function updateCustomThumb() { refreshSkinPanel(); }
@@ -12867,20 +13318,16 @@ function refreshSkinPanel() {
   const row = document.getElementById('skinRow');
   if (!row) return;
   const id = curSkin(), mode = curMode(), bm = mode === 'dark' ? 'd' : 'l';
-  const onId = ME_SKIN_PICK || meSkinOfCur();
+  const onId = meSkinOfCur();
   row.querySelectorAll('.skin-card').forEach((b) => {
     const k = b.getAttribute('data-me-skin'), on = k === onId;
     b.classList.toggle('on', on);
     b.setAttribute('aria-checked', on ? 'true' : 'false');
-    const v = dgSkin(k, bm), label = dgSkinLabel(v);
+    const v = dgSkin(k, bm, 'me'), label = dgSkinLabel(v);
     const th = b.querySelector('.skin-thumb'); if (th) th.style.background = v.bg;
     const cells = b.querySelectorAll('.skin-c5');
     if (cells.length) {
-      if (k === 'custom' || k === 'theme') {
-        ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'].forEach((f, i) => { if (cells[i]) cells[i].style.background = v[f]; });
-      } else {
-        dgPastel(v, k).forEach((col, i) => { if (cells[i]) cells[i].style.background = col; });
-      }
+      DG_CELL_KEYS.forEach((f, i) => { if (cells[i]) cells[i].style.background = v[f]; });
     }
     const pen = b.querySelector('.skin-pen'); if (pen) pen.setAttribute('stroke', v.accent);
     const nm = b.querySelector('.skin-name'); if (nm) nm.textContent = label;
@@ -12893,9 +13340,9 @@ function refreshSkinPanel() {
   });
   const box = document.getElementById('skinCustom');
   if (box) box.hidden = false;
-  const cv = dgSkin(onId, bm);
+  const cv = dgSkin(onId, bm, 'me');
   const ttl = document.getElementById('skinColorTitle');
-  if (ttl) ttl.textContent = onId === 'custom' ? getCustomName() : '当前皮肤颜色 · ' + dgSkinLabel(cv);
+  if (ttl) ttl.textContent = onId === 'custom' ? getCustomName('me') : '当前皮肤颜色 · ' + dgSkinLabel(cv);
   document.querySelectorAll('#skinCustom [data-skin-c]').forEach((inp) => {
     const k = inp.getAttribute('data-skin-c');
     if (cv[k]) {
@@ -12911,11 +13358,17 @@ function refreshSkinPanel() {
   try { mode = localStorage.getItem(MODE_KEY) || ''; } catch (e) {}
   try {
     const sp = new URLSearchParams(location.search);
-    const byShort = { j: 'jade', p: 'paper', b: 'blossom', n: 'night', r: 'red', u: 'blue', t: 'teal', g: 'green', v: 'violet', f: 'pink', a: 'amber', s: 'gray', q: 'sky', k: 'cayenne', i: 'ironman', e: 'chanel', x: 'chili', h: 'hermes', c: 'orange', o: 'sunny', z: 'hulk', w: 'wenjie', d: 'captain', l: 'ziwei', m: 'charm', y: 'mocha' };
+    const byShort = {};
+    Object.keys(SHARE_TC_LEGACY).forEach((k) => { byShort[SHARE_TC_LEGACY[k]] = k; });
+    Object.keys(SHARE_TC).forEach((k) => { byShort[SHARE_TC[k]] = k; });   // 38 双字符新码＋25 旧单字母码；旧 &t=t 仍回落默认
     const q = sp.get('theme') || byShort[sp.get('t') || ''] || '';
-    if (q === 'custom' || SKINS.includes(q)) { id = q; mode = ''; }   // 链接点名皮肤时，先按该皮肤默认模式，再看 &m
+    if (q === 'custom' || SKINS.includes(q)) { id = q; mode = ''; }   // 链接点名皮肤时，先按该皮肤默认模式，再看 &m；theme=theme 按跟随本机主题处理
     const mm = sp.get('m') || '';
     if (mm === 'd' || mm === 'dark') mode = 'dark'; else if (mm === 'l' || mm === 'light') mode = 'light';
+    if (id === 'custom') {
+      const ccfg = zwCustDecode(sp.get('c') || '');
+      if (ccfg) { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(ccfg)); } catch (e) {} }
+    }
   } catch (e) {}
   if (id !== 'custom' && !SKINS.includes(id)) id = SKIN_DEFAULT;
   if (mode !== 'light' && mode !== 'dark') mode = id === 'custom' ? 'light' : (SKIN_MODE_DEF[id] || 'light');
