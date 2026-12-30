@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.87';
+  var BUILD = '2.12.88';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1111,7 +1111,7 @@ body[data-mode="light"] .cm-dark{display:none}
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.87</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.88</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1198,7 +1198,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.87',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.88',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -6980,6 +6980,8 @@ function renderPromo() {
     if (box) {
       box.hidden = false;
       const v = dgSkin(PM_PAL, bm);
+      const ttl = document.getElementById('pmSkinColorTitle');
+      if (ttl) ttl.textContent = PM_PAL === 'custom' ? getCustomName() : '当前皮肤颜色 · ' + dgSkinLabel(v);
       box.querySelectorAll('[data-pm-c]').forEach((inp) => {
         const k = inp.getAttribute('data-pm-c');
         if (v[k] && inp.value !== v[k]) inp.value = v[k];
@@ -7449,10 +7451,11 @@ function pmCustomPanelHTML(attr, bm, show) {
   const v = dgSkin(PM_PAL, bm);
   const keys = ['primary', 'accent', 'bg', 'line', 'ink', 'ink2'];
   const names = ['主色', '点缀色', '背景', '线色', '正文', '次文字'];
+  const title = PM_PAL === 'custom' ? getCustomName() : '当前皮肤颜色 · ' + dgSkinLabel(v);
   return '<div class="skin-custom" id="pmSkinCustom"' + (show ? '' : ' hidden') + '>'
-    + '<div class="skin-custom-head"><span>自定义颜色</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>'
+    + '<div class="skin-custom-head"><span id="pmSkinColorTitle">' + esc(title) + '</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>'
     + '<div class="skin-custom-grid">' + keys.map((k, i) => dgCustInp(k, names[i], attr, v[k])).join('') + '</div>'
-    + '<div class="skin-custom-foot"><span>改任一色即同步设计页与「我的」页，深色／浅色各存一套</span><button type="button" class="btn ghost" id="pmSkinCustomReset">恢复默认</button></div>'
+    + '<div class="skin-custom-foot">' + custBarHTML('pm') + '<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="pmSkinCustomReset">恢复默认</button></div>'
     + '</div>';
 }
 function dgCurrentBM() {
@@ -10755,7 +10758,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.87'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.88'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -12146,7 +12149,7 @@ function bindMeTab() {
     };
   });
   document.querySelectorAll('[data-skin-mode]').forEach((b) => {
-    b.onclick = () => { setSkin(curSkin(), b.getAttribute('data-skin-mode'), true); zwHistPush(); };
+    b.onclick = () => { if (b.disabled) return; setSkin(curSkin(), b.getAttribute('data-skin-mode'), true); zwHistPush(); };
   });
   document.querySelectorAll('[data-skin-c]').forEach((inp) => {
     inp.oninput = () => {
@@ -12588,6 +12591,8 @@ function syncCustomName() {
   SKIN_NAMES.custom = nm;
   document.querySelectorAll('[data-me-skin="custom"] .skin-name').forEach((x) => { x.textContent = nm; });
   document.querySelectorAll('[data-me-skin="custom"]').forEach((x) => { x.setAttribute('title', nm); });
+  document.querySelectorAll('[data-pl="custom"] .skin-name').forEach((x) => { x.textContent = nm; });
+  document.querySelectorAll('[data-pl="custom"]').forEach((x) => { x.setAttribute('title', nm); });
 }
 const CUSTOM_SAVED_MAX = 10;
 function syncSkinAfterCustom() {
@@ -12881,8 +12886,10 @@ function refreshSkinPanel() {
     const nm = b.querySelector('.skin-name'); if (nm) nm.textContent = label;
     b.setAttribute('title', label);
   });
+  const isPair = onId === 'custom' || !!dgBody(onId);
   document.querySelectorAll('#skinModes button').forEach((b) => {
-    b.classList.toggle('on', b.getAttribute('data-skin-mode') === mode);
+    b.classList.toggle('on', isPair && b.getAttribute('data-skin-mode') === mode);
+    b.disabled = !isPair;
   });
   const box = document.getElementById('skinCustom');
   if (box) box.hidden = false;
