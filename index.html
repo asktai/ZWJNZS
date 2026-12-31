@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.170';
+  var BUILD = '2.12.175';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1217,6 +1217,7 @@ body[data-mode="light"] .cm-dark{display:none}
 .skin-picking .skin-saved-chip .sv::before{content:"○ ";color:var(--ink-3)}
 .skin-picking .skin-saved-chip.picked .sv::before{content:"✓ ";color:var(--teal);font-weight:900}
 .base7-note{font-size:11px;color:var(--ink-3);line-height:1.55;margin:8px 0 4px}
+.skin-goto-dg{display:flex;justify-content:flex-end;margin-top:10px}
 .skin-code-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field)}
 .skin-code-bar .btn{padding:4px 10px;font-size:11.5px}
 .zw-code-prev{display:grid;gap:8px;margin-top:8px}
@@ -1288,7 +1289,7 @@ textarea:focus,input[type=text]:focus,input[type=password]:focus,select:focus,
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.170</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.175</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1380,7 +1381,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.170',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.175',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -7125,32 +7126,7 @@ function renderPromo() {
       <p class="hint" style="margin:8px 0 0">第 5 格不填文案——固定放两枚二维码（用上面的入口链接）。配置单只存在本机浏览器，不上传。</p>
     </div>
 
-    <div class="sect"><h2>二、图模板（模型）× 色模板 → 推广图</h2><span class="sub">图 13 款 × 色模板；点选就重画</span></div>
-    <div class="panel">
-      <p class="hint" style="margin-top:0">图模板（13 款：单图 6 ＋ 多图 6 ＋ 总览 1）：</p>
-      <div class="chips slide" id="pmFigs" style="grid-template-columns:repeat(${PM_FIGS.length},max-content)">${PM_FIGS.map((f) => `<button class="chip${f.id === PM_FIG ? ' on' : ''}" type="button" data-fg="${f.id}">${f.name}</button>`).join('')}</div>
-      <div class="u-row" style="justify-content:space-between;align-items:center;gap:8px;margin:8px 0 0">
-        <span class="hint" style="margin:0">色卡编辑器统一在设计页，改色后回到本页自动同步</span>
-        <button type="button" class="btn ghost sm" data-pm-goto-design>去设计页编辑配色 →</button>
-      </div>
-      <div id="pmPals">${zwSplitRowsHTML('data-pl', PM_PAL, PM_PAL_MODE, 'pm')}</div>
-      <div class="skin-modes" id="pmPalModes" style="margin-top:8px" role="group" aria-label="浅色 / 深色">
-        <button type="button" data-pm="l" class="${PM_PAL_MODE === 'l' ? 'on' : ''}">浅色</button>
-        <button type="button" data-pm="d" class="${PM_PAL_MODE === 'd' ? 'on' : ''}">深色</button>
-      </div>
-      ${pmPalSummaryHTML()}
-      <div class="chips" id="pmCells"${fig0.kind === 'nine' ? '' : ' hidden'}>${Array.from({ length: fig0.cells || 9 }, (_, i) => `<button class="chip${i === PM_CELL ? ' on' : ''}" type="button" data-cl="${i}">格 ${i + 1}·${esc(pmCellMeta(PM, i, fig0).k)}</button>`).join('')}</div>
-      <p class="hint" style="margin:8px 0 0" id="pmFigNote"></p>
-      <div class="posterwrap"><img id="pmPoster" alt="推广图预览"></div>
-      <div class="btn-row">
-        <button class="btn teal" id="pmDlCur" type="button">下载当前图</button>
-        <button class="btn ghost" id="pmDlNine" type="button"${fig0.kind === 'nine' ? '' : ' hidden'}>下载全套九图</button>
-        <button class="btn ghost" id="pmPack" type="button">一键打包（图＋文案＋配置单）</button>
-      </div>
-      <p class="hint" style="margin:10px 0 0">多图按 1→N 顺序发，末格放双码（原 9 图仍是格 5 放码，保持不变）；九宫格总览只做预览。二维码永远纯白底青绿圆点码、静区 ≥4 模块。新增规格按画布宽高比自适应排版。</p>
-    </div>
-
-    <div class="sect"><h2>三、文模板（模型）→ 推广文案</h2><span class="sub">${PM_TONES.length} 套模板（${PM_TONES.length - 1} 预设＋自定义）；事实全部取自配置单</span></div>
+    <div class="sect"><h2>二、文模板（模型）→ 推广文案</h2><span class="sub">${PM_TONES.length} 套模板（${PM_TONES.length - 1} 预设＋自定义）；事实全部取自配置单</span></div>
     <div class="panel">
       <div class="chips slide ten" id="pmTones" style="grid-template-columns:repeat(10,max-content)">${PM_TONES_SORTED.map((t) => `<button class="chip${t.id === PM_TONE ? ' on' : ''}" type="button" data-tn="${t.id}">${t.name}</button>`).join('')}</div>
       <p class="hint" style="margin:8px 0 0" id="pmToneNote"></p>
@@ -7180,6 +7156,31 @@ function renderPromo() {
       </div>
       <p class="hint" id="pmAiNote" style="margin:8px 0 0"></p>
       <p class="hint" style="margin:10px 0 0">发布顺序参考：B 叙述式首发 → 3 天后 A 说明书式 → 1 周后 C 夸张式；D 短句式随时补发。换色区分批次，不靠换事实。C 夸张式只夸张语气，不夸张能力。</p>
+    </div>
+
+    <div class="sect"><h2>三、图模板（模型）× 色模板 → 推广图</h2><span class="sub">图 13 款 × 色模板；点选就重画</span></div>
+    <div class="panel">
+      <p class="hint" style="margin-top:0">图模板（13 款：单图 6 ＋ 多图 6 ＋ 总览 1）：</p>
+      <div class="chips slide" id="pmFigs" style="grid-template-columns:repeat(${PM_FIGS.length},max-content)">${PM_FIGS.map((f) => `<button class="chip${f.id === PM_FIG ? ' on' : ''}" type="button" data-fg="${f.id}">${f.name}</button>`).join('')}</div>
+      <div class="u-row" style="justify-content:space-between;align-items:center;gap:8px;margin:8px 0 0">
+        <span class="hint" style="margin:0">色卡编辑器统一在设计页，改色后回到本页自动同步</span>
+        <button type="button" class="btn ghost sm" data-pm-goto-design>去设计页编辑配色 →</button>
+      </div>
+      <div id="pmPals">${zwSplitRowsHTML('data-pl', PM_PAL, PM_PAL_MODE, 'pm')}</div>
+      <div class="skin-modes" id="pmPalModes" style="margin-top:8px" role="group" aria-label="浅色 / 深色">
+        <button type="button" data-pm="l" class="${PM_PAL_MODE === 'l' ? 'on' : ''}">浅色</button>
+        <button type="button" data-pm="d" class="${PM_PAL_MODE === 'd' ? 'on' : ''}">深色</button>
+      </div>
+      ${pmPalSummaryHTML()}
+      <div class="chips" id="pmCells"${fig0.kind === 'nine' ? '' : ' hidden'}>${Array.from({ length: fig0.cells || 9 }, (_, i) => `<button class="chip${i === PM_CELL ? ' on' : ''}" type="button" data-cl="${i}">格 ${i + 1}·${esc(pmCellMeta(PM, i, fig0).k)}</button>`).join('')}</div>
+      <p class="hint" style="margin:8px 0 0" id="pmFigNote"></p>
+      <div class="posterwrap"><img id="pmPoster" alt="推广图预览"></div>
+      <div class="btn-row">
+        <button class="btn teal" id="pmDlCur" type="button">下载当前图</button>
+        <button class="btn ghost" id="pmDlNine" type="button"${fig0.kind === 'nine' ? '' : ' hidden'}>下载全套九图</button>
+        <button class="btn ghost" id="pmPack" type="button">一键打包（图＋文案＋配置单）</button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">多图按 1→N 顺序发，末格放双码（原 9 图仍是格 5 放码，保持不变）；九宫格总览只做预览。二维码永远纯白底青绿圆点码、静区 ≥4 模块。新增规格按画布宽高比自适应排版。</p>
     </div>
 
     <div class="sect"><h2>四、出物料前自查</h2><span class="sub">可机械查的六条；判不了的写在明处</span></div>
@@ -7853,7 +7854,7 @@ function zwGradVal(v, key) {
   if (key === 'gradBgAngle' || key === 'gradBarAngle' || key === 'gradBtnAngle') return v && v.gradAngle != null ? Number(v.gradAngle) : 135;
   return 0;
 }
-function custGroupsHTML(attr, v) {
+function custGroupsHTML(attr, v, baseOnly) {
   const tg = String(v && v.gradTargets != null ? v.gradTargets : 'bg,bar,btn');
   const gAct = (id, label) => '<div class="skin-cust-acts"><button type="button" class="btn ghost sm" data-grp-reset="' + id + '">重置' + label + '</button></div>';
   const blocks = [['bg', '背景', 'Bg'], ['bar', '顶栏／底栏', 'Bar'], ['btn', '按钮组（6 色）', 'Btn']].map((b) => {
@@ -7863,8 +7864,10 @@ function custGroupsHTML(attr, v) {
       + '<label>角度<input type="range" data-g-n="grad' + b[2] + 'Angle" min="0" max="360" step="5" value="' + a + '"><span class="cust-num">' + a + '°</span></label>'
       + '<button type="button" class="tune-one" data-g-reset="' + b[0] + '" title="重置' + b[1] + '渐变">重置</button></div>';
   }).join('');
-  return '<div class="base7-note">基础 7 色＝主色、点缀色、背景、线色（此处 4 项）＋正文、次文字、提示文字（下方「字体设计」）；「重置基础 7 色」一并重置这 7 项。</div>'
-    + gAct('base', '基础 7 色')
+  const base = '<div class="base7-note">基础 7 色＝主色、点缀色、背景、线色（此处 4 项）＋正文、次文字、提示文字（下方「字体设计」）；「重置基础 7 色」一并重置这 7 项。</div>'
+    + gAct('base', '基础 7 色');
+  if (baseOnly) return base;
+  return base
     + ZW_EXTRA_GROUPS.map((g, gi) => '<details class="skin-cust-group"><summary>' + g[0] + '</summary><div class="skin-custom-grid">'
     + g[1].map((k) => dgCustInp(k, ZW_EXTRA_NAMES[k], attr, zwHexOf(v[k] || CUSTOM_DEF.light[k]))).join('') + '</div>'
     + gAct('g' + gi, '本组') + '</details>').join('')
@@ -8147,6 +8150,15 @@ function pmSyncFromDesign() {
 }
 document.addEventListener('click', (e) => {
   if (e.target && e.target.closest('[data-pm-goto-design]')) { PM_AUTO_ZOOM = true; location.hash = '#/design'; }
+  if (e.target && e.target.closest('[data-me-goto-design]')) {
+    location.hash = '#/design';
+    const go = () => {
+      const c = document.getElementById('dgColorEditorPanel');
+      if (c) c.scrollIntoView({behavior:'smooth', block:'start'});
+      else setTimeout(go, 60);
+    };
+    setTimeout(go, 60);
+  }
   if (e.target && e.target.closest('[data-dg-goto-me]')) {
     location.hash = '#/me';
     const go = () => {
@@ -9372,7 +9384,7 @@ function renderDesign() {
         <button type="button" data-sm="l" class="${bm0 === 'l' ? 'on' : ''}">浅色</button>
         <button type="button" data-sm="d" class="${bm0 === 'd' ? 'on' : ''}">深色</button>
       </div>
-      <div class="skin-code-bar"><span class="hint" style="margin:0">配色码（浅深双版）</span><button type="button" class="btn ghost sm" data-code-act="copy" data-pal-scope="dg">复制配色码</button><button type="button" class="btn ghost sm" data-code-act="paste" data-pal-scope="dg">粘贴配色码</button></div>
+      ${zwExportBarHTML('dg')}
       <div class="skin-custom" id="ceSkinCustom">
         <div class="skin-custom-head"><span id="ceSkinColorTitle">当前皮肤颜色</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>
         ${zwPreviewHTML('data-dg-c', v0)}
@@ -11892,7 +11904,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.170'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.175'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -13804,6 +13816,7 @@ const LANG_EN = {
   "深色、浅色各存一套，切上面的浅色 / 深色分别调":"Light and dark keep separate sets — switch above to edit the other",
   "恢复默认":"Reset to default",
   "已恢复默认自定义颜色":"Custom colors reset to default",
+  "20 张拟定色卡＋主题色与 5 个自定义色，深色、浅色模式下各有一套；配色编辑请到设计页":"20 curated palettes + theme color and 5 custom slots, each with light and dark versions; edit colors on the Design page",
   "20 张拟定色卡＋主题色与 5 个自定义色，深色、浅色模式下各有一套；选「自定义」可以自己调颜色":"20 curated swatches + theme color and 5 custom slots, one set each for light and dark; choose Custom to set your own colors",
   "Apply to（可多选）：":"Apply to (multiple):",
   "Color tweak（透明度／亮度／对比度）":"Color tweak (Opacity / Brightness / Contrast)",
@@ -14159,6 +14172,7 @@ const LANG_EN = {
   "配置单与参数自动保存在这台设备的浏览器里。":"Config and parameters are saved automatically in this browser.",
   "配置单自动保存在这台设备的浏览器里。":"Config is saved automatically in this browser.",
   "配置参数":"Config & params",
+  "导出区":"Export area",
   "配色码（浅深双版）":"Palette code (light + dark)",
   "里选，调圆角、密度、字号、字体、按钮、阴影参数，预览实时跟着变；选好了可导出 HTML、CSS 变量、配置单，或一键打包全部模型。":"pick one, tune radius, density, font size, font, buttons and shadows with live preview; export HTML, CSS variables, config, or one-click pack all models.",
   "重置亮度":"Reset brightness",
@@ -14230,7 +14244,7 @@ const LANG_EN = {
   "一键打包（全部模型＋tokens＋配置单）":"One-click pack (all models + tokens + config)",
   "一键打包（图＋文案＋配置单）":"One-click pack (images + copy + config)",
   "三、Theme × 配置参数":"III. Theme × Config params",
-  "三、文模板（模型）→ 推广文案":"III. Copy templates → Promo copy",
+  "二、文模板（模型）→ 推广文案":"II. Copy templates → Promo copy",
   "下载 tokens.css":"Download tokens.css",
   "下载全套九图":"Download all 9 images",
   "下载可点击原型 .html":"Download clickable prototype .html",
@@ -14252,7 +14266,7 @@ const LANG_EN = {
   "主链接":"Primary link",
   "九格文案（标题可两行；内容每行一条）":"9-cell copy (titles up to 2 lines; content one item per line)",
   "事实与数字只写配置单里有的":"Only state facts and numbers present in the config",
-  "二、图模板（模型）× 色模板 → 推广图":"II. Figure templates × color palettes → Promo images",
+  "三、图模板（模型）× 色模板 → 推广图":"III. Figure templates × color palettes → Promo images",
   "二、界面模型":"II. UI models",
   "二维码里就是配置单里的主／第二链接，域名与路径拼写逐字核对。":"QR codes hold the primary/secondary links from the config; verify domain and path character by character.",
   "五、导出":"V. Export",
@@ -14925,6 +14939,13 @@ function deleteCustomSkin(id, scope) {
   syncCustUI();
   return true;
 }
+function zwExportBarHTML(sc) {
+  return '<div class="skin-code-bar"><span class="hint" style="margin:0"><b>导出区</b></span>'
+    + '<button type="button" class="btn ghost sm" data-code-act="copy" data-pal-scope="' + sc + '">复制配色码</button>'
+    + '<button type="button" class="btn ghost sm" data-code-act="paste" data-pal-scope="' + sc + '">粘贴配色码</button>'
+    + '<button type="button" class="btn ghost sm" data-cust-pick data-pal-scope="' + sc + '">多选导出</button>'
+    + '<button type="button" class="btn ghost sm" data-cust-import data-pal-scope="' + sc + '">导入配色</button></div>';
+}
 function custBarHTML(prefix, scope, share) {
   const o = getSavedSkins(scope);
   return '<div class="skin-cust-bar">'
@@ -14932,7 +14953,6 @@ function custBarHTML(prefix, scope, share) {
     + '<button type="button" class="btn teal sm" data-cust-save>保存自定义</button>'
     + '<button type="button" class="btn ghost sm" data-hist="undo" title="返回">返回</button>'
     + '<button type="button" class="btn ghost sm" data-hist="redo" title="前进">前进</button>'
-    + (share ? '<button type="button" class="btn ghost sm" data-cust-pick data-pal-scope="' + (prefix === 'ce' ? 'dg' : prefix === 'pm' ? 'pm' : 'me') + '">多选导出</button><button type="button" class="btn ghost sm" data-cust-import data-pal-scope="' + (prefix === 'ce' ? 'dg' : prefix === 'pm' ? 'pm' : 'me') + '">导入配色</button>' : '')
     + '</div>'
     + '<div class="skin-saved-row" id="' + prefix + 'SavedRow" role="radiogroup" aria-label="已保存自定义方案">'
     + savedChipsHTML(o)
@@ -15602,29 +15622,16 @@ function skinPanelHTML() {
   const bm = mode === 'dark' ? 'd' : 'l';
   const onId = meSkinOfCur();
   const cards = zwSplitRowsHTML('data-me-skin', onId, bm, 'me');
-  const cv = dgSkin(onId, bm, 'me');
-  const inp = (k, label) => dgCustInp(k, esc(label), 'data-skin-c', cv[k]);
-  const title = onId === 'custom' ? getCustomName() : '当前皮肤颜色 · ' + dgSkinLabel(cv);
   return '<div class="skin-panel">'
     + '<div class="skin-top"><b class="skin-title">皮肤</b></div>'
-    + '<p class="skin-sub">20 张拟定色卡＋主题色与 5 个自定义色，深色、浅色模式下各有一套；选「自定义」可以自己调颜色</p>'
+    + '<p class="skin-sub">20 张拟定色卡＋主题色与 5 个自定义色，深色、浅色模式下各有一套；配色编辑请到设计页</p>'
     + '<div id="skinRow" role="radiogroup" aria-label="皮肤">' + cards + '</div>'
     + '<div class="skin-modes" id="skinModes" role="group" aria-label="日（浅色） / 夜（深色）">'
     + '<button type="button" data-skin-mode="light" class="' + (mode === 'light' ? 'on' : '') + '">日（浅色）</button>'
     + '<button type="button" data-skin-mode="dark" class="' + (mode === 'dark' ? 'on' : '') + '">夜（深色）</button>'
     + '</div>'
-    + '<div class="skin-code-bar"><span class="hint" style="margin:0">配色码（浅深双版）</span>'
-    + '<button type="button" class="btn ghost sm" data-code-act="copy" data-pal-scope="me">复制配色码</button>'
-    + '<button type="button" class="btn ghost sm" data-code-act="paste" data-pal-scope="me">粘贴配色码</button></div>'
-    + '<div class="skin-custom" id="skinCustom">'
-    + '<div class="skin-custom-head"><span id="skinColorTitle">' + esc(title) + '</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>'
-    + zwPreviewHTML('data-skin-c', cv)
-    + '<div class="skin-custom-grid">' + inp('primary', '主色') + inp('accent', '点缀色') + inp('bg', '背景') + inp('line', '线色') + inp('ink', '正文') + inp('ink2', '次文字') + inp('ph', '提示文字') + '</div>'
-    + custGroupsHTML('data-skin-c', cv)
-    + zwTuneHTML('data-skin-c', cv)
-    + '<div class="skin-custom-foot">' + custBarHTML('me', 'me', true) + '<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="skinCustomReset">恢复默认</button></div>'
-    + '<div id="mePickBar"></div><div class="skin-share-box" id="meShareBox" data-pal-scope="me" hidden></div><div class="skin-share-box" id="meCodeBox" data-pal-scope="me" hidden></div>'
-    + '</div></div>';
+    + '<div class="skin-goto-dg"><button type="button" class="btn teal sm" data-me-goto-design>去设计页编辑配色 →</button></div>'
+    + '</div>';
 }
 function updateCustomThumb() { refreshSkinPanel(); }
 function refreshSkinPanel() {
