@@ -12,7 +12,7 @@
 /* 破缓存：每次发版升 BUILD，旧 URL 自动换成带版本号的新 URL，强制重取页面。
    注意：缓存里的旧页面没有这段脚本，所以首次升级仍需手动点一次带 v= 的新链接。 */
 (function () {
-  var BUILD = '2.12.175';
+  var BUILD = '2.12.181';
   try {
     var u = new URL(location.href);
     if (u.searchParams.get('v') !== BUILD) {
@@ -1220,6 +1220,10 @@ body[data-mode="light"] .cm-dark{display:none}
 .skin-goto-dg{display:flex;justify-content:flex-end;margin-top:10px}
 .skin-code-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:9px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field)}
 .skin-code-bar .btn{padding:4px 10px;font-size:11.5px}
+.skin-code-paste{display:flex;align-items:flex-end;gap:8px;margin-top:7px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--field)}
+.skin-code-paste textarea{flex:1;min-width:0;min-height:52px;max-height:140px;padding:7px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:12px;resize:vertical;box-sizing:border-box}
+.skin-code-paste textarea:focus{color:var(--input-focus-ink,var(--ink))}
+.skin-code-paste .btn{padding:5px 12px;font-size:11.5px;flex:none}
 .zw-code-prev{display:grid;gap:8px;margin-top:8px}
 .zw-code-prev .row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-2)}
 .zw-code-prev .sw{display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10.5px}
@@ -1289,7 +1293,7 @@ textarea:focus,input[type=text]:focus,input[type=password]:focus,select:focus,
 <header class="topbar">
   <div class="brand" data-go="home" title="回首页" style="cursor:pointer"><span class="seal">薇</span><span>知薇工坊·知薇技能精灵</span></div>
   <div class="topright">
-    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.175</span>
+    <span class="ver" id="webVer" title="网页自身版本；判据取自技能本体 V16.7.0">V2.12.181</span>
     <div class="themewrap">
       <button class="who" id="themeBtn" type="button">主题</button>
       <div class="thememenu" id="themeMenu" hidden>
@@ -1381,7 +1385,7 @@ ${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name
 const APP_INFO = {
   name: '知薇工坊',
   skill: '知薇技能精灵',
-  webVer: 'V2.12.175',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
+  webVer: 'V2.12.181',     // 网页自身版本：与技能本体版本各走各的，改页面就升这里
   version: 'V16.7.0',    // 判据与流程所依据的技能本体版本
   date: '2026-12-23',
   tagline: '不会写代码，也能做出自己的工具',
@@ -7881,6 +7885,122 @@ function custGroupsHTML(attr, v, baseOnly) {
     + '<div class="skin-cust-acts all"><button type="button" class="btn ghost sm" data-grp-reset="all">重置全部颜色（含渐变）</button></div>';
 }
 
+/* ── 设计页组件域聚合（V2.12.181）：按页面从上到下，颜色＋形态就近合并 ── */
+const DG_BASE7 = ['primary', 'accent', 'bg', 'line', 'ink', 'ink2', 'ph'];
+const DG_PARAM_DEF = { radius: 12, density: 'normal', shadow: 'soft', fontSize: 15, font: 'sans', btn: 'solid', btnBorder: '', btnBorderW: 1, chk: 'box-solid', chkColor: '', chkBorder: '', chkBorderW: 1, chkSize: 18 };
+const DG_COMPONENTS = [
+  { id: 'bar', title: '顶栏／底栏', open: true, colors: ['barTop', 'barBot'] },
+  { id: 'bg', title: '背景与层次', open: true, colors: ['paper', 'field', 'shimmer'], params: { radius: 12, density: 'normal', shadow: 'soft' } },
+  { id: 'text', title: '文字与排版', open: true, colors: ['onGold', 'focusInk'], params: { fontSize: 15, font: 'sans' } },
+  { id: 'btn', title: '按钮', open: false, colors: ['btn1', 'btn2', 'btn3', 'btn4', 'btn5', 'btn6', 'onBtn1', 'onBtn2', 'onBtn3', 'onBtn4', 'onBtn5', 'onBtn6'], params: { btn: 'solid', btnBorder: '', btnBorderW: 1 } },
+  { id: 'form', title: '表单与勾选框', open: false, colors: ['ring'], params: { chk: 'box-solid', chkColor: '', chkBorder: '', chkBorderW: 1, chkSize: 18 } },
+  { id: 'state', title: '状态与辅助', open: false, colors: ['tealSoft', 'goldSoft', 'goldDeep', 'red', 'redSoft', 'redLine', 'amber', 'amberSoft', 'amberLine', 'ok', 'okSoft', 'foldArrow'] },
+  { id: 'fx', title: '渐变与微调', open: false, grad: true, tune: true }
+];
+function dgPChips(k, arr) {
+  return arr.map((x) => '<button class="chip' + (DG[k] === x[0] ? ' on' : '') + '" type="button" data-v="' + x[0] + '">' + x[1] + '</button>').join('');
+}
+function dgColorGrid(keys, v) {
+  return '<div class="skin-custom-grid">' + keys.map((k) => dgCustInp(k, ZW_CUST_NAMES[k], 'data-dg-c', zwHexOf(v[k] || CUSTOM_DEF.light[k]))).join('') + '</div>';
+}
+function dgComponentHTML(v) {
+  const C = DG;
+  const tg = String(v && v.gradTargets != null ? v.gradTargets : 'bg,bar,btn');
+  const gAct = (id, label) => '<div class="skin-cust-acts"><button type="button" class="btn ghost sm" data-dg-creset="' + id + '">重置' + label + '</button></div>';
+  const gradBlocks = [['bg', '背景', 'Bg'], ['bar', '顶栏／底栏', 'Bar'], ['btn', '按钮组（6 色）', 'Btn']].map((b) => {
+    const sv = zwGradVal(v, 'grad' + b[2] + 'Strength'), av = zwGradVal(v, 'grad' + b[2] + 'Angle');
+    return '<div class="grad-block" data-gb="' + b[0] + '"><b>' + b[1] + '</b>'
+      + '<label>强度<input type="range" data-g-n="grad' + b[2] + 'Strength" min="0" max="100" value="' + sv + '"><span class="cust-num">' + sv + '%</span></label>'
+      + '<label>角度<input type="range" data-g-n="grad' + b[2] + 'Angle" min="0" max="360" step="5" value="' + av + '"><span class="cust-num">' + av + '°</span></label>'
+      + '<button type="button" class="tune-one" data-g-reset="' + b[0] + '" title="重置' + b[1] + '渐变">重置</button></div>';
+  }).join('');
+  const def = CUSTOM_DEF.light;
+  const btnB = /^#[0-9a-fA-F]{6}$/.test(String(C.btnBorder || '')) ? C.btnBorder : (v.line || def.line);
+  const chkC = /^#[0-9a-fA-F]{6}$/.test(String(C.chkColor || '')) ? C.chkColor : (v.primary || def.primary);
+  const chkB = /^#[0-9a-fA-F]{6}$/.test(String(C.chkBorder || '')) ? C.chkBorder : chkC;
+  const body = {
+    bar: () => dgColorGrid(DG_COMPONENTS.find((c)=>c.id==='bar').colors, v),
+    bg: () => dgColorGrid(DG_COMPONENTS.find((c)=>c.id==='bg').colors, v)
+      + '<div class="grp">圆角</div><div class="dg-range"><input type="range" id="dgRad" min="0" max="24" step="2" value="' + C.radius + '" aria-label="圆角"><span class="v" id="dgRadTx">' + C.radius + 'px</span></div>'
+      + '<div class="grp">密度</div><div class="chips" data-pg="density">' + dgPChips('density', [['compact', '紧凑'], ['normal', '标准'], ['loose', '宽松']]) + '</div>'
+      + '<div class="grp">阴影</div><div class="chips" data-pg="shadow">' + dgPChips('shadow', [['none', '无'], ['soft', '轻'], ['strong', '明显']]) + '</div>',
+    text: () => dgColorGrid(DG_COMPONENTS.find((c)=>c.id==='text').colors, v)
+      + '<div class="grp">字号</div><div class="dg-range"><input type="range" id="dgFs" min="13" max="18" step="1" value="' + C.fontSize + '" aria-label="字号"><span class="v" id="dgFsV">' + C.fontSize + 'px</span></div>'
+      + '<div class="grp">字体</div><div class="chips" data-pg="font">' + dgPChips('font', [['sans', '无衬线'], ['serif', '衬线'], ['round', '圆润']]) + '</div>'
+      + '<div class="hint" style="margin:0">正文、次文字、提示文字在上方「基础 7 色」中统一调整</div>',
+    btn: () => dgColorGrid(DG_COMPONENTS.find((c)=>c.id==='btn').colors, v)
+      + '<div class="grp">按钮样式</div><div class="chips slide one-row" data-pg="btn">' + dgPChips('btn', DG_BTN_STYLES) + '</div>'
+      + '<div class="dg-range"><input type="range" data-dk="btnBorderW" min="0" max="3" step="1" value="' + C.btnBorderW + '" aria-label="按钮边框线宽"><span class="v" id="dgBwV">' + C.btnBorderW + 'px</span></div>'
+      + '<div class="skin-custom-grid dg-txt-grid"><label>按钮边框<input type="color" data-dk="btnBorder" value="' + btnB + '" aria-label="按钮边框"><span class="cust-hex">' + btnB.toUpperCase() + '</span></label></div>',
+    form: () => dgColorGrid(DG_COMPONENTS.find((c)=>c.id==='form').colors, v)
+      + '<div class="grp">勾选框样式</div><div class="chips slide one-row" data-pg="chk">' + dgPChips('chk', DG_CHK_STYLES) + '</div>'
+      + '<div class="dg-range"><input type="range" data-dk="chkSize" min="14" max="24" step="1" value="' + C.chkSize + '" aria-label="勾选框尺寸"><span class="v" id="dgChkSizeV">' + C.chkSize + 'px</span></div>'
+      + '<div class="dg-range"><input type="range" data-dk="chkBorderW" min="0" max="3" step="1" value="' + C.chkBorderW + '" aria-label="勾选框边框线宽"><span class="v" id="dgChkBwV">' + C.chkBorderW + 'px</span></div>'
+      + '<div class="skin-custom-grid dg-txt-grid"><label>勾选色<input type="color" data-dk="chkColor" value="' + chkC + '" aria-label="勾选色"><span class="cust-hex">' + chkC.toUpperCase() + '</span></label>'
+      + '<label>边框色<input type="color" data-dk="chkBorder" value="' + chkB + '" aria-label="勾选框边框色"><span class="cust-hex">' + chkB.toUpperCase() + '</span></label></div>',
+    state: () => dgColorGrid(DG_COMPONENTS.find((c)=>c.id==='state').colors, v),
+    fx: () => '<div class="skin-cust-sliders"><div class="grad-targets">作用对象（可多选）：'
+      + [['bg', '背景'], ['bar', '顶栏底栏'], ['btn', '按钮组']].map((x) => '<button type="button" class="chip' + (tg.indexOf(x[0]) >= 0 ? ' on' : '') + '" data-gt="' + x[0] + '">' + x[1] + '</button>').join('')
+      + '</div>' + gradBlocks
+      + '<div class="tune-acts"><button type="button" class="btn ghost sm" data-g-reset="all">重置全部渐变</button></div>'
+      + '<div class="hint" style="margin:0">三组对象各存一套强度／角度；不勾选的对象不施加渐变</div></div>'
+      + zwTuneHTML('data-dg-c', v, true)
+  };
+  const base = '<div class="dg-base7"><div class="base7-note">基础 7 色＝主色、点缀色、背景、线色、正文、次文字、提示文字；「重置基础 7 色」一并重置这 7 项。</div>'
+    + dgColorGrid(DG_BASE7, v)
+    + '<div class="skin-cust-acts"><button type="button" class="btn ghost sm" data-grp-reset="base">重置基础 7 色</button></div></div>';
+  const groups = DG_COMPONENTS.map((c) => '<details class="skin-cust-group dg-comp" data-dg-comp="' + c.id + '"' + (c.open ? ' open' : '') + '><summary>' + c.title + '</summary>'
+    + (body[c.id] ? body[c.id]() : '') + gAct(c.id, '本组件') + '</details>').join('');
+  return base + groups + '<div class="skin-cust-acts all"><button type="button" class="btn ghost sm" data-dg-creset="all">重置全部（颜色＋形态＋渐变）</button></div>';
+}
+function dgCompReset(id) {
+  const box = document.getElementById('ceSkinCustom'); if (!box) return;
+  const dm = zwSlotScopeCur('dg'), def = CUSTOM_DEF[dm] || CUSTOM_DEF.light;
+  const all = id === 'all';
+  const comps = all ? DG_COMPONENTS : DG_COMPONENTS.filter((c) => c.id === id);
+  if (!comps.length) return;
+  const colors = all ? DG_BASE7.concat(DG_COMPONENTS.reduce((a, c) => a.concat(c.colors || []), []))
+    : comps.reduce((a, c) => a.concat(c.colors || []), []);
+  const grad = all || comps.some((c) => c.grad);
+  const tune = all || comps.some((c) => c.tune);
+  const params = all ? Object.assign({}, DG_PARAM_DEF) : comps.reduce((a, c) => Object.assign(a, c.params || {}), {});
+  zwGradApply(box, 'dg', (m) => {
+    colors.forEach((k) => { m[k] = def[k]; });
+    if (grad) {
+      ['Bg', 'Bar', 'Btn'].forEach((x) => { m['grad' + x + 'Strength'] = 0; m['grad' + x + 'Angle'] = 135; });
+      m.gradTargets = 'bg,bar,btn';
+    }
+  });
+  if (tune) {
+    box.querySelectorAll('[data-dg-t="alpha"],[data-dg-t="bright"],[data-dg-t="contrast"]').forEach((inp) => {
+      inp.value = 100;
+      const v = inp.parentElement && inp.parentElement.querySelector('.tune-v');
+      if (v) v.textContent = '100%';
+    });
+    if (typeof zwTunePaint === 'function') zwTunePaint(box, 'dg');
+  }
+  box.querySelectorAll('[data-dg-c]').forEach((inp) => {
+    const k = inp.getAttribute('data-dg-c');
+    if (colors.indexOf(k) >= 0 && def[k]) {
+      inp.value = def[k];
+      const hx = inp.parentElement && inp.parentElement.querySelector('.cust-hex');
+      if (hx) hx.textContent = def[k].toUpperCase();
+    }
+  });
+  Object.keys(params).forEach((k) => { DG[k] = params[k]; });
+  if (typeof window.zwSyncDgParamsUI === 'function') window.zwSyncDgParamsUI();
+  if (typeof window.zwDgSaveSoon === 'function') window.zwDgSaveSoon();
+  if (typeof window.zwDgPaintSoon === 'function') window.zwDgPaintSoon();
+  if (typeof zwHistPush === 'function') zwHistPush();
+  toast(all ? '已重置全部（颜色＋形态＋渐变）' : '已重置：' + comps[0].title);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-dg-creset]');
+  if (!b) return;
+  if (!b.closest('#ceSkinCustom')) return;
+  dgCompReset(b.getAttribute('data-dg-creset'));
+});
+
 function zwGradTargets(tg) {
   const s = String(tg == null ? 'bg,bar,btn' : tg);
   return ['bg', 'bar', 'btn'].filter((x) => s.indexOf(x) >= 0).join(',');
@@ -7918,10 +8038,11 @@ document.addEventListener('input', (e) => {
   const k = t.getAttribute('data-g-n'), v = Number(t.value);
   zwGradApply(box, zwTuneScope(box), (m) => { m[k] = v; });
 });
-function zwSyncCustPickers(box, dm) {
+function zwSyncCustPickers(box, dm, onlyKeys) {
   const def = CUSTOM_DEF[dm] || CUSTOM_DEF.light;
   box.querySelectorAll('[data-skin-c],[data-dg-c],[data-pm-c]').forEach((inp) => {
     const k = inp.getAttribute('data-skin-c') || inp.getAttribute('data-dg-c') || inp.getAttribute('data-pm-c');
+    if (onlyKeys && onlyKeys.indexOf(k) < 0) return;
     if (def[k] && /^#[0-9a-fA-F]{6}$/.test(def[k])) {
       inp.value = def[k];
       const hex = inp.parentElement && inp.parentElement.querySelector('.cust-hex');
@@ -7944,7 +8065,7 @@ document.addEventListener('click', (e) => {
       : (keyMap[g] || []);
     if (!keys.length) return;
     zwGradApply(box, scope, (m) => { keys.forEach((k) => { m[k] = def[k]; }); });
-    zwSyncCustPickers(box, dm);
+    zwSyncCustPickers(box, dm, keys);
     toast(g === 'all' ? '已重置全部颜色（含渐变）' : '已重置：' + b.textContent);
     return;
   }
@@ -8007,17 +8128,17 @@ function zwTuneColor(hex, alpha, bright, contrast, bg) {
   if (alpha < 1) out = skinMix(zwHexOf(bg), out, alpha);
   return out.toUpperCase();
 }
-function zwTuneHTML(attr, v) {
+function zwTuneHTML(attr, v, bare) {
   const ta = attr === 'data-dg-c' ? 'data-dg-t' : attr === 'data-pm-c' ? 'data-pm-t' : 'data-skin-t';
   const opts = ZW_CUST_FIELDS.map((k) => '<option value="' + k + '">' + ZW_CUST_NAMES[k] + '</option>').join('');
-  return '<details class="skin-cust-group"><summary>色值微调（透明度／亮度／对比度）</summary><div class="skin-cust-tune">'
+  return (bare ? '' : '<details class="skin-cust-group"><summary>色值微调（透明度／亮度／对比度）</summary>') + '<div class="skin-cust-tune">'
     + '<div class="tune-row"><div class="tune-sel"><select ' + ta + '="key">' + opts + '</select><span class="tune-dd" aria-hidden="true">▾</span></div><i class="tune-prev"></i></div>'
     + '<div class="tune-line"><label>透明度<input type="range" ' + ta + '="alpha" min="0" max="100" value="100"><span class="tune-v">100%</span></label><button type="button" class="tune-one" data-tune-one="alpha" title="重置透明度">重置</button></div>'
     + '<div class="tune-line"><label>亮度<input type="range" ' + ta + '="bright" min="50" max="150" value="100"><span class="tune-v">100%</span></label><button type="button" class="tune-one" data-tune-one="bright" title="重置亮度">重置</button></div>'
     + '<div class="tune-line"><label>对比度<input type="range" ' + ta + '="contrast" min="50" max="150" value="100"><span class="tune-v">100%</span></label><button type="button" class="tune-one" data-tune-one="contrast" title="重置对比度">重置</button></div>'
     + '<div class="tune-acts"><button type="button" class="btn teal sm" data-tune-apply>写回色值</button><button type="button" class="btn ghost sm" data-tune-reset>重置滑杆</button></div>'
     + '<div class="hint" style="margin:0">按当前目标色微调后写回 6 位色值，不额外存数值参数；透明度按底色混合</div>'
-    + '</div></details>';
+    + '</div>' + (bare ? '' : '</details>');
 }
 function zwTuneScope(box) { return box && box.id === 'ceSkinCustom' ? 'dg' : box && box.id === 'pmSkinCustom' ? 'pm' : 'me'; }
 function zwTunePaint(box, scope) {
@@ -9375,7 +9496,7 @@ function renderDesign() {
       <div class="chips" style="margin-top:10px"><span class="hint" style="margin:0">模型只搭骨架：颜色、圆角、间距、字号、按钮、阴影全由下一节的皮肤与参数驱动。</span></div>
     </div>
 
-    <div class="sect dg-sect"><h2>三、主题皮肤 × 配置参数</h2><span class="sub">色卡编辑器＋6 组参数，改一处全模型跟着变</span></div>
+    <div class="sect dg-sect"><h2>三、主题皮肤 × 配置参数</h2><span class="sub">色卡编辑器＋9 组组件参数，改一处全模型跟着变</span></div>
     <div class="panel" id="dgColorEditorPanel">
       <div class="dg-sub">色卡编辑器</div>
       <label class="dg-follow-sw"><input type="checkbox" id="dgFollowMain" checked> 主题实时跟随主站 <em>颜色＋浅深同步</em></label>
@@ -9385,44 +9506,14 @@ function renderDesign() {
         <button type="button" data-sm="d" class="${bm0 === 'd' ? 'on' : ''}">深色</button>
       </div>
       ${zwExportBarHTML('dg')}
+      <div class="skin-share-box" id="ceCodeBox" data-pal-scope="dg" hidden></div>
+      <div id="cePickBar"></div>
       <div class="skin-custom" id="ceSkinCustom">
         <div class="skin-custom-head"><span id="ceSkinColorTitle">当前皮肤颜色</span><em>正在编辑：<span class="cm-light">浅色版</span><span class="cm-dark">深色版</span></em></div>
-        ${zwPreviewHTML('data-dg-c', v0)}
-        <div class="skin-custom-grid">${custInp('primary', '主色')}${custInp('accent', '点缀色')}${custInp('bg', '背景')}${custInp('line', '线色')}</div>
-        ${custGroupsHTML('data-dg-c', v0)}${zwTuneHTML('data-dg-c', v0)}
+        ${dgComponentHTML(v0)}
         <div class="skin-custom-foot">${custBarHTML('ce', 'dg', true)}<span>改任一色即以当前皮肤为底转成「自定义」，深色／浅色各存一套；点「预览」切换并载入已保存方案</span><button type="button" class="btn ghost" id="ceSkinCustomReset">恢复默认</button></div>
       </div>
-      <div id="cePickBar"></div>
       <div class="skin-share-box" id="ceShareBox" data-pal-scope="dg" hidden></div>
-      <div class="skin-share-box" id="ceCodeBox" data-pal-scope="dg" hidden></div>
-      <div class="dg-sub-sep"></div>
-      <div class="dg-sub">配置参数</div>
-      <div class="grp">圆角</div>
-      <div class="dg-range"><input type="range" id="dgRad" min="0" max="24" step="2" value="${C.radius}" aria-label="圆角"><span class="v" id="dgRadTx">${C.radius}px</span></div>
-      <div class="grp">字体设计</div>
-      <div class="dg-range"><input type="range" id="dgFs" min="13" max="18" step="1" value="${C.fontSize}" aria-label="字号"><span class="v" id="dgFsV">${C.fontSize}px</span></div>
-      <div class="chips" data-pg="font">${pChips('font', [['sans', '无衬线'], ['serif', '衬线'], ['round', '圆润']])}</div>
-      <div class="skin-custom-grid dg-txt-grid" id="dgFontGroup">${custInp('ink', '正文')}${custInp('ink2', '次文字')}${custInp('ph', '提示文字')}</div>
-      <div class="grp">密度</div>
-      <div class="chips" data-pg="density">${pChips('density', [['compact', '紧凑'], ['normal', '标准'], ['loose', '宽松']])}</div>
-      <div class="grp">按钮类</div>
-      <div class="chips slide one-row" data-pg="btn">${pChips('btn', DG_BTN_STYLES)}</div>
-      <div class="dg-range"><input type="range" data-dk="btnBorderW" min="0" max="3" step="1" value="${C.btnBorderW}" aria-label="按钮边框线宽"><span class="v" id="dgBwV">${C.btnBorderW}px</span></div>
-      <div class="skin-custom-grid dg-txt-grid" id="dgBtnGroup">
-        <label>按钮边框<input type="color" data-dk="btnBorder" value="${C.btnBorder || v0.line}" aria-label="按钮边框"><span class="cust-hex">${(C.btnBorder || v0.line).toUpperCase()}</span></label>
-        ${[1, 2, 3, 4, 5, 6].map((i) => custInp('onBtn' + i, '按钮' + i + '字色')).join('')}
-      </div>
-      <div class="grp">勾选框</div>
-      <div class="chips slide one-row" data-pg="chk">${pChips('chk', DG_CHK_STYLES)}</div>
-      <div class="dg-range"><input type="range" data-dk="chkSize" min="14" max="24" step="1" value="${C.chkSize}" aria-label="勾选框尺寸"><span class="v" id="dgChkSizeV">${C.chkSize}px</span></div>
-      <div class="dg-range"><input type="range" data-dk="chkBorderW" min="0" max="3" step="1" value="${C.chkBorderW}" aria-label="勾选框边框线宽"><span class="v" id="dgChkBwV">${C.chkBorderW}px</span></div>
-      <div class="skin-custom-grid dg-txt-grid" id="dgChkGroup">
-        <label>勾选色<input type="color" data-dk="chkColor" value="${/^#[0-9a-fA-F]{6}$/.test(String(C.chkColor || '')) ? C.chkColor : (v0.primary || '#D92B2B')}" aria-label="勾选色"><span class="cust-hex">${(/^#[0-9a-fA-F]{6}$/.test(String(C.chkColor || '')) ? C.chkColor : (v0.primary || '#D92B2B')).toUpperCase()}</span></label>
-        <label>边框色<input type="color" data-dk="chkBorder" value="${/^#[0-9a-fA-F]{6}$/.test(String(C.chkBorder || '')) ? C.chkBorder : (C.chkColor || v0.primary || '#D92B2B')}" aria-label="勾选框边框色"><span class="cust-hex">${(/^#[0-9a-fA-F]{6}$/.test(String(C.chkBorder || '')) ? C.chkBorder : (C.chkColor || v0.primary || '#D92B2B')).toUpperCase()}</span></label>
-      </div>
-      <div class="grp">阴影</div>
-      <div class="chips" data-pg="shadow">${pChips('shadow', [['none', '无'], ['soft', '轻'], ['strong', '明显']])}</div>
-
       <div class="grp">对比度自查（WCAG）</div>
       <div class="dg-cont" id="dgContrast"></div>
     </div>
@@ -9550,6 +9641,19 @@ function renderDesign() {
     const bw = document.getElementById('dgBwV'); if (bw) bw.textContent = (DG.btnBorderW == null ? 1 : DG.btnBorderW) + 'px';
     const cs = document.getElementById('dgChkSizeV'); if (cs) cs.textContent = (DG.chkSize == null ? 18 : DG.chkSize) + 'px';
     const cb = document.getElementById('dgChkBwV'); if (cb) cb.textContent = (DG.chkBorderW == null ? 1 : DG.chkBorderW) + 'px';
+    const dm = zwSlotScopeCur('dg'), def = CUSTOM_DEF[dm] || CUSTOM_DEF.light;
+    const skinNow = v0 || def;
+    const syncDkColor = (k, fallback) => {
+      const el = document.querySelector('#dgColorEditorPanel [data-dk="' + k + '"]');
+      if (!el) return;
+      const val = /^#[0-9a-fA-F]{6}$/.test(String(DG[k] || '')) ? DG[k] : fallback;
+      el.value = val;
+      const hx = el.parentElement && el.parentElement.querySelector('.cust-hex');
+      if (hx) hx.textContent = val.toUpperCase();
+    };
+    syncDkColor('btnBorder', skinNow.line || def.line);
+    syncDkColor('chkColor', skinNow.primary || def.primary);
+    syncDkColor('chkBorder', (/^#[0-9a-fA-F]{6}$/.test(String(DG.chkColor || '')) ? DG.chkColor : (skinNow.primary || def.primary)));
   };
 
   const onDgCfgInput = (e) => {
@@ -11904,7 +12008,7 @@ function sldClose() {
   var elRoot = null;
   var prev = { url: '', name: '' };
 
-  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.175'; }
+  function ver(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.webVer) return APP_INFO.webVer; }catch(e){} return 'V2.12.181'; }
   function kernelVer(){ try{ if(typeof APP_INFO !== 'undefined' && APP_INFO.version) return APP_INFO.version; }catch(e){} return 'V16.7.0'; }
   function pageUrl(){
     try{ if(/^https?:$/i.test(location.protocol) && location.host) return location.href.split('#')[0]; }catch(e){}
@@ -13912,6 +14016,9 @@ const LANG_EN = {
   "多图按 1→N 顺序发，末格放双码（原 9 图仍是格 5 放码，保持不变）；九宫格总览只做预览。二维码永远纯白底青绿圆点码、静区 ≥4 模块。新增规格按画布宽高比自适应排版。":"Post multi-image sets in 1→N order with dual QR codes in the last cell (original 9-grid keeps codes in cell 5); the overview grid is preview-only. QR codes are always cyan-green dot codes on pure white with ≥4-module quiet zone. New specs adapt to canvas aspect ratio.",
   "多图按 1→N 顺序发，末格是双码（原 9 图格 5 放码不变）；九宫格总览只是预览。":"Post multi-image sets in 1→N order with dual QR codes in the last cell (original 9-grid keeps codes in cell 5); the overview grid is preview-only.",
   "多选导出":"Export selected",
+  "多选重置":"Reset selected",
+  "重置选中":"Reset selected",
+  "仅已保存方案可重置":"Saved custom schemes only",
   "大字报式":"Big-character poster",
   "大标题，可两行（每行 ≤ 10 字最好看）":"Main title, up to 2 lines (≤10 chars per line looks best)",
   "夸张":"Exaggerated",
@@ -13931,6 +14038,7 @@ const LANG_EN = {
   "对比度自查（WCAG）":"Contrast check (WCAG)",
   "对比度过线":"Contrast passes",
   "对话页":"Chat page",
+  "导出配色":"Export palette",
   "导入配色":"Import palettes",
   "导出后在真机上扫一遍；码是纯白底青绿圆点码，静区 ≥4 模块，不叠底纹。":"Scan once on a real device after export; codes are cyan-green dot codes on pure white with ≥4-module quiet zone and no background texture.",
   "导出是独立文件，双击就能打开":"Exports are standalone files — double-click to open",
@@ -14109,6 +14217,7 @@ const LANG_EN = {
   "第二链接":"Second link",
   "管理看板":"Admin dashboard",
   "粘贴配色码":"Paste palette code",
+  "解析预览":"Parse & preview",
   "紧凑":"Compact",
   "紧迫":"Urgent",
   "结果页":"Result page",
@@ -14294,6 +14403,22 @@ const LANG_EN = {
   "一份体检报告与修订痕迹":"A checkup report with revision notes",
   "推广图、推广文案与发布说明":"Promo images, promo copy & release notes",
   "AI 写":"AI write",
+  "背景与层次": "Background & layers",
+  "文字与排版": "Text & typography",
+  "按钮": "Buttons",
+  "表单与勾选框": "Forms & checkboxes",
+  "状态与辅助": "Status & accents",
+  "渐变与微调": "Gradients & fine-tuning",
+  "重置本组件": "Reset component",
+  "重置全部（颜色＋形态＋渐变）": "Reset all (colors + shapes + gradients)",
+  "按钮样式": "Button style",
+  "勾选框样式": "Checkbox style",
+  "正文、次文字、提示文字在上方「基础 7 色」中统一调整": "Body, secondary and placeholder text are in Base 7 colors above",
+  "基础 7 色＝主色、点缀色、背景、线色、正文、次文字、提示文字；「重置基础 7 色」一并重置这 7 项。": "Base 7 colors = Primary, Accent, Background, Line, Body, Secondary and Placeholder; Reset Base 7 colors restores all 7.",
+  "色卡编辑器＋9 组组件参数，改一处全模型跟着变": "Color editor + 9 component groups; one change updates every model",
+  "已重置：": "Reset: ",
+  "已重置全部（颜色＋形态＋渐变）": "Reset all (colors + shapes + gradients)",
+  "字体": "Font",
 };
 const LANG_EN_KEYS = Object.keys(LANG_EN).sort((a, b) => b.length - a.length);
 function langEn(e) {
@@ -14940,11 +15065,15 @@ function deleteCustomSkin(id, scope) {
   return true;
 }
 function zwExportBarHTML(sc) {
+  const pid = (sc === 'me' ? 'me' : 'ce') + 'PasteInput';
   return '<div class="skin-code-bar"><span class="hint" style="margin:0"><b>导出区</b></span>'
     + '<button type="button" class="btn ghost sm" data-code-act="copy" data-pal-scope="' + sc + '">复制配色码</button>'
     + '<button type="button" class="btn ghost sm" data-code-act="paste" data-pal-scope="' + sc + '">粘贴配色码</button>'
-    + '<button type="button" class="btn ghost sm" data-cust-pick data-pal-scope="' + sc + '">多选导出</button>'
-    + '<button type="button" class="btn ghost sm" data-cust-import data-pal-scope="' + sc + '">导入配色</button></div>';
+    + '<button type="button" class="btn ghost sm" data-export-cur data-pal-scope="' + sc + '">导出配色</button>'
+    + '<button type="button" class="btn ghost sm" data-cust-import data-pal-scope="' + sc + '">导入配色</button></div>'
+    + '<div class="skin-code-paste" data-pal-scope="' + sc + '">'
+    + '<textarea id="' + pid + '" placeholder="粘贴配色码（a… / 旧版 9…）、ZWPAL1: 分享码，或 JSON 明文" aria-label="配色码内容"></textarea>'
+    + '<button type="button" class="btn teal sm" data-code-act="parse">解析预览</button></div>';
 }
 function custBarHTML(prefix, scope, share) {
   const o = getSavedSkins(scope);
@@ -14977,11 +15106,11 @@ function syncCustUI() {
 
 /* ── 设计页色卡编辑器：多选导出 / 导入（仅设计页 dg 域） ── */
 const ZW_PAL_KEYS = ZW_CUST_FIELDS;
-const ZW_PICK = { on: false, cards: new Set(), saved: new Set(), keep: null, exportItems: [], shareMode: '', scope: 'dg' };
+const ZW_PICK = { on: false, act: 'export', cards: new Set(), saved: new Set(), keep: null, exportItems: [], shareMode: '', scope: 'dg' };
 function zwPalEls(sc) {
   return sc === 'me'
-    ? { row: 'skinRow', srow: 'meSavedRow', bar: 'mePickBar', share: 'meShareBox', code: 'meCodeBox', cardsAttr: 'data-me-skin', label: '我的页' }
-    : { row: 'ceSkinRow', srow: 'ceSavedRow', bar: 'cePickBar', share: 'ceShareBox', code: 'ceCodeBox', cardsAttr: 'data-sk', label: '设计页' };
+    ? { row: 'skinRow', srow: 'meSavedRow', bar: 'mePickBar', share: 'meShareBox', code: 'meCodeBox', paste: 'mePasteInput', cardsAttr: 'data-me-skin', label: '我的页' }
+    : { row: 'ceSkinRow', srow: 'ceSavedRow', bar: 'cePickBar', share: 'ceShareBox', code: 'ceCodeBox', paste: 'cePasteInput', cardsAttr: 'data-sk', label: '设计页' };
 }
 function zwPalScopeOf(el) {
   const a = el && el.closest ? el.closest('[data-pal-scope]') : null;
@@ -15010,8 +15139,9 @@ function zwCfgFromCard(sid, sc) {
   if (sid === 'custom' || sid === 'theme' || (l.pair && d.pair)) return { light: norm(l), dark: norm(d) };
   return custCfgFromEditorSkin(sid);
 }
-function zwPickEnter(restore, sc) {
+function zwPickEnter(restore, sc, act) {
   const want = sc || 'dg';
+  ZW_PICK.act = act || ZW_PICK.act || 'export';
   if (ZW_PICK.scope !== want) { ZW_PICK.cards.clear(); ZW_PICK.saved.clear(); ZW_PICK.keep = null; }
   ZW_PICK.scope = want;
   if (restore && ZW_PICK.keep) {
@@ -15030,6 +15160,7 @@ function zwPickExit() {
 }
 function zwPickToggle(kind, id) {
   if (!id) return;
+  if (ZW_PICK.act === 'reset' && kind !== 'saved') { toast('仅已保存方案可重置，预设皮肤卡不受影响'); return; }
   const set = kind === 'saved' ? ZW_PICK.saved : ZW_PICK.cards;
   if (set.has(id)) set.delete(id); else set.add(id);
   zwPickPaint();
@@ -15050,13 +15181,15 @@ function zwPickPaint() {
     });
   }
   if (bar) {
-    const n = ZW_PICK.cards.size + ZW_PICK.saved.size;
+    const isReset = ZW_PICK.act === 'reset';
+    const n = isReset ? ZW_PICK.saved.size : ZW_PICK.cards.size + ZW_PICK.saved.size;
     bar.innerHTML = ZW_PICK.on
-      ? '<div class="skin-pick-bar"><b>多选导出</b><span>已选 ' + n + ' 套</span>'
+      ? '<div class="skin-pick-bar"><b>' + (isReset ? '多选重置' : '多选导出') + '</b><span>已选 ' + n + ' 套</span>'
         + '<button type="button" class="btn ghost sm" data-pick-act="all">全选</button>'
         + '<button type="button" class="btn ghost sm" data-pick-act="none">清空</button>'
-        + '<button type="button" class="btn teal sm" data-pick-act="export"' + (n ? '' : ' disabled') + '>导出选中</button>'
+        + '<button type="button" class="btn teal sm" data-pick-act="' + (isReset ? 'reset' : 'export') + '"' + (n ? '' : ' disabled') + '>' + (isReset ? '重置选中' : '导出选中') + '</button>'
         + '<button type="button" class="btn ghost sm" data-pick-act="exit">退出</button></div>'
+        + (isReset ? '<p class="skin-share-note">仅已保存方案可重置</p>' : '')
       : '';
   }
 }
@@ -15064,7 +15197,7 @@ function zwPickAction(act) {
   if (act === 'exit') { zwPickExit(); return; }
   if (act === 'all') {
     const sc = ZW_PICK.scope, els = zwPalEls(sc), row = document.getElementById(els.row);
-    if (row) row.querySelectorAll('.skin-card').forEach((b) => {
+    if (ZW_PICK.act !== 'reset' && row) row.querySelectorAll('.skin-card').forEach((b) => {
       const id = b.getAttribute(els.cardsAttr); if (id) ZW_PICK.cards.add(id);
     });
     getSavedSkins(sc).list.forEach((x) => ZW_PICK.saved.add(x.id));
@@ -15078,6 +15211,30 @@ function zwPickAction(act) {
     ZW_PICK.keep = { cards: Array.from(ZW_PICK.cards), saved: Array.from(ZW_PICK.saved) };
     zwPickExit();
     zwShareOpen('export');
+  }
+  if (act === 'reset') {
+    const sc = ZW_PICK.scope, ids = ZW_PICK.saved;
+    if (!ids.size) { toast('请先勾选要重置的已保存方案'); return; }
+    const o = getSavedSkins(sc);
+    let n = 0;
+    o.list.forEach((x) => {
+      if (!ids.has(x.id)) return;
+      x.light = Object.assign({}, CUSTOM_DEF.light);
+      x.dark = Object.assign({}, CUSTOM_DEF.dark);
+      n++;
+    });
+    saveSavedSkins(o, sc);
+    const usingCustom = sc === 'dg' ? DG.skin === 'custom' : curSkin() === 'custom';
+    if (ids.has(o.active) && usingCustom) {
+      const cfg = { light: Object.assign({}, CUSTOM_DEF.light), dark: Object.assign({}, CUSTOM_DEF.dark) };
+      saveCustomCfg(cfg, sc);
+      if (sc === 'me') { paintCustomCss(cfg); syncSkinAfterCustom(sc); }
+      else if (sc === 'dg' && typeof renderDesign === 'function') renderDesign();
+      else if (sc === 'pm' && typeof syncPmPalUI === 'function') syncPmPalUI();
+    }
+    zwPickExit();
+    syncCustUI();
+    toast('已重置 ' + n + ' 套已保存方案为出厂配色');
   }
 }
 function zwPickCollect() {
@@ -15159,6 +15316,14 @@ function zwSaveJson(name, text) {
   document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
 }
+function zwExportCurrent(btn) {
+  const sc = zwPalScopeOf(btn);
+  const cfg = zwCodeCurCfg(sc);
+  ZW_PICK.scope = sc;
+  ZW_PICK.exportItems = [{ from: 'current', name: '当前配色',
+    light: zwNormCfg(cfg.light, 'light'), dark: zwNormCfg(cfg.dark, 'dark') }];
+  zwShareOpen('export', sc);
+}
 function zwShareOpen(mode, sc) {
   if (sc) ZW_PICK.scope = sc;
   ZW_PICK.shareMode = mode;
@@ -15178,9 +15343,9 @@ function zwShareRender() {
     const items = ZW_PICK.exportItems || [];
     const list = items.map((x) => '<span class="skin-share-item">'
       + '<i style="background:' + x.light.primary + '"></i><i style="background:' + x.light.bg + '"></i><i style="background:' + x.light.accent + '"></i>'
-      + esc(x.name) + '<small>' + (x.from === 'card' ? '色卡' : '自定义') + '</small></span>').join('');
+      + esc(x.name) + '<small>' + (x.from === 'card' ? '色卡' : x.from === 'current' ? '当前' : '自定义') + '</small></span>').join('');
     box.innerHTML = '<div class="skin-share-head"><span>导出配色包（' + items.length + ' 套 · 浅深双版）</span>'
-      + '<button type="button" class="btn ghost sm" data-share-act="back">返回选择</button></div>'
+      + '<button type="button" class="btn ghost sm" data-share-act="cancel">关闭</button></div>'
       + '<div class="skin-share-list">' + list + '</div>'
       + '<div class="skin-share-acts">'
       + '<button type="button" class="btn teal sm" data-share-act="download">下载 .json</button>'
@@ -15302,13 +15467,9 @@ function zwCodeRender() {
       + '<button type="button" class="btn ghost sm" data-code-act="cancel">取消</button></div>';
   } else {
     ZW_CODE.mode = 'paste';
-    box.innerHTML = '<div class="skin-share-head"><span>粘贴配色码</span>'
-      + '<button type="button" class="btn ghost sm" data-code-act="cancel">关闭</button></div>'
-      + '<textarea id="ceCodeText" placeholder="粘贴配色码（a… / 旧版 9…）、ZWPAL1: 分享码，或 JSON 明文" aria-label="配色码内容"></textarea>'
-      + '<div class="skin-share-acts" style="margin-top:8px">'
-      + '<button type="button" class="btn teal sm" data-code-act="parse">解析预览</button>'
-      + '<button type="button" class="btn ghost sm" data-code-act="cancel">取消</button></div>'
-      + '<p class="skin-share-note">解析后先看浅深配色预览，再选「套用到当前配色」或「存为自定义方案」；多套配色包默认取第 1 套，完整导入请用「导入配色」。</p>';
+    box.hidden = true; box.innerHTML = '';
+    const ta = document.getElementById(zwPalEls(ZW_CODE.scope).paste);
+    if (ta) { ta.focus(); ta.select(); }
   }
 }
 function zwCodeCurCfg(sc) {
@@ -15333,10 +15494,17 @@ function zwCodeAction(act, btn) {
     if (!code) { toast('复制失败：当前配色不完整'); return; }
     copyText(code, btn); toast('已复制配色码（浅深双版，含指示箭头色）'); return;
   }
-  if (act === 'paste') { ZW_CODE.scope = sc; ZW_CODE.item = null; zwCodeRender(); return; }
+  if (act === 'paste') {
+    ZW_CODE.scope = sc; ZW_CODE.item = null;
+    zwCodeClose();
+    const ta = document.getElementById(zwPalEls(sc).paste);
+    if (ta) { ta.focus(); ta.select(); }
+    else zwCodeRender();
+    return;
+  }
   if (act === 'parse') {
     ZW_CODE.scope = sc;
-    const ta = document.getElementById('ceCodeText');
+    const ta = document.getElementById(zwPalEls(sc).paste) || document.getElementById('ceCodeText');
     try { ZW_CODE.item = zwCodeParse(ta ? ta.value : ''); }
     catch (err) { toast('解析失败：' + err.message); return; }
     ZW_CODE.mode = 'preview'; zwCodeRender(); return;
@@ -15454,7 +15622,7 @@ document.addEventListener('click', (e) => {
     const box = el && el.closest ? el.closest('.skin-custom') : null;
     return box && box.id === 'ceSkinCustom' ? 'dg' : box && box.id === 'pmSkinCustom' ? 'pm' : 'me';
   };
-  if (t.closest('[data-cust-pick]')) { zwPickEnter(false, zwPalScopeOf(t)); return; }
+  if (t.closest('[data-export-cur]')) { zwExportCurrent(t); return; }
   if (t.closest('[data-cust-import]')) { zwShareOpen('import', zwPalScopeOf(t)); return; }
   if (typeof ZW_PICK !== 'undefined' && ZW_PICK.on && t.closest((ZW_PICK.scope === 'me' ? '#skinCustom' : '#ceSkinCustom') + ' .skin-saved-chip')) {
     const chip = t.closest('.skin-saved-chip');
@@ -15653,10 +15821,9 @@ function refreshSkinPanel() {
     const nm = b.querySelector('.skin-name'); if (nm) nm.textContent = label;
     b.setAttribute('title', label);
   });
-  const isPair = onId === 'custom' || !!dgBody(onId);
   document.querySelectorAll('#skinModes button').forEach((b) => {
-    b.classList.toggle('on', isPair && b.getAttribute('data-skin-mode') === mode);
-    b.disabled = !isPair;
+    b.classList.toggle('on', b.getAttribute('data-skin-mode') === mode);
+    b.disabled = false;
   });
   const box = document.getElementById('skinCustom');
   if (box) box.hidden = false;
